@@ -8,8 +8,13 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+.next
+out
+build
 dist
 dist-ssr
+next-env.d.ts
+*.tsbuildinfo
 *.local
 
 # Editor directories and files
@@ -22,3 +27,17 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# agentic-senior-core: local backup artifacts
+.agentic-backup/
+
+# agentic-senior-core: local runtime artifacts
+.agent-context/state/token-saver/
+.agent-context/state/token-optimization-report.json
+
+# agentic-senior-core: local-only governance files
+.agent-context/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+mcp.json
