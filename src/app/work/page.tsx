@@ -4,7 +4,7 @@ import { WorkListView } from '@/components/views/WorkListView';
 export const metadata: Metadata = {
   title: 'Work',
   description:
-    'Selected UI/UX design, frontend architecture, and interactive WebGL projects by Mochamad Danu Rizkyarto.',
+    'Selected web development (Laravel & React), copyright-registered software, machine learning publication, and IT infrastructure projects by Mochamad Danu Rizkyarto.',
 };
 
 export default function WorkPage() {

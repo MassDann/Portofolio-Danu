@@ -11,20 +11,20 @@ export const metadata: Metadata = {
     template: `${PROFILE.nickname} | %s`,
   },
   description:
-    'Interactive 3D portfolio of Mochamad Danu Rizkyarto (Danu) — UI/UX designer, visual designer, and frontend web developer based in Depok, Indonesia.',
+    'Interactive portfolio of Mochamad Danu Rizkyarto (Danu) — Web Developer (Laravel & React), IT Infrastructure & Data Center specialist, and IT undergraduate (GPA 3.91) based in Depok, Indonesia.',
   authors: [{ name: PROFILE.fullName, url: PROFILE.githubUrl }],
   creator: PROFILE.fullName,
   openGraph: {
     title: `${PROFILE.nickname} / ${PROFILE.fullName}`,
     description:
-      'Interactive 3D & graphic portfolio of Mochamad Danu Rizkyarto (Danu).',
+      'Interactive 3D portfolio of Mochamad Danu Rizkyarto (Danu) — Laravel, React, Python, and IT Infrastructure.',
     type: 'website',
     locale: 'id_ID',
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#f3f2f9',
+  themeColor: '#f0f2ec',
   width: 'device-width',
   initialScale: 1,
 };

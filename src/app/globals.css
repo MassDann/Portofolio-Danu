@@ -1,27 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --bg-page: #f3f2f9;
-  --ink-page: #606887;
-  --ink-hero: #606887;
-  --ink-subtle: rgba(96, 104, 135, 0.72);
-  --selection-bg: #78ffd1;
-  --selection-ink: #606887;
+  --bg-page: #f0f2ec;
+  --ink-page: #334139;
+  --ink-hero: #334139;
+  --ink-subtle: rgba(51, 65, 57, 0.72);
+  --selection-bg: #e4f28a;
+  --selection-ink: #334139;
   --noise-opacity: 0.22;
   --header-blend: multiply;
   --cursor-blend: multiply;
   --radius-editorial: 48px;
   --border-width: 2px;
-  --wave-stroke: %23606887;
 }
 
 html[data-theme="dark"] {
-  --bg-page: #2b2b33;
-  --ink-page: #f3f2f9;
-  --ink-hero: #aab2d1;
-  --ink-subtle: rgba(243, 242, 249, 0.74);
-  --selection-bg: #606887;
-  --selection-ink: #f3f2f9;
+  --bg-page: #1e2420;
+  --ink-page: #f0f2ec;
+  --ink-hero: #a8bfb0;
+  --ink-subtle: rgba(240, 242, 236, 0.74);
+  --selection-bg: #485c50;
+  --selection-ink: #f0f2ec;
   --noise-opacity: 0.16;
   --header-blend: difference;
   --cursor-blend: difference;
@@ -130,13 +129,13 @@ html[data-theme="dark"] {
   pointer-events: none;
   background-repeat: repeat-x;
   background-size: 42px 10px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='10' viewBox='0 0 42 10'%3E%3Cpath d='M0 5 Q10.5 1 21 5 T42 5' fill='none' stroke='%23606887' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='10' viewBox='0 0 42 10'%3E%3Cpath d='M0 5 Q10.5 1 21 5 T42 5' fill='none' stroke='%23334139' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
   animation: waveSlide 4.5s linear infinite;
 }
 
 html[data-theme="dark"] .hero-solid-name::after {
   opacity: 0.3;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='10' viewBox='0 0 42 10'%3E%3Cpath d='M0 5 Q10.5 1 21 5 T42 5' fill='none' stroke='%23aab2d1' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='10' viewBox='0 0 42 10'%3E%3Cpath d='M0 5 Q10.5 1 21 5 T42 5' fill='none' stroke='%23a8bfb0' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 @keyframes waveSlide {

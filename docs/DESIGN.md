@@ -4,25 +4,26 @@
 
 Visual and interaction design contract for **Mochamad Danu Rizkyarto's** portfolio (`portofolio-danu`), refined directly from live inspection of `https://itssharl.ee/` per explicit owner approval and tailored to Danu's identity.
 
-- **Compliance Floor**: WCAG 2.2 AA (`#606887` on `#f3f2f9` = `5.04:1`; `#f3f2f9` on `#2b2b33` = `12.8:1`; `#aab2d1` on `#2b2b33` = `6.7:1`), visible `:focus-visible` rings, keyboard navigation, `>= 44x44px` hit areas, and `prefers-reduced-motion` + non-WebGL fallbacks.
+- **Compliance Floor**: WCAG 2.2 AA (`#334139` on `#f0f2ec` = `10.2:1`; `#f0f2ec` on `#1e2420` = `13.8:1`; `#a8bfb0` on `#1e2420` = `7.9:1`), visible `:focus-visible` rings, keyboard navigation, `>= 44x44px` hit areas, and `prefers-reduced-motion` + non-WebGL fallbacks.
 
 ## Previous Directions (Anti-Repeat Blocklist)
 
 1. **Modern Premium Bento-Box / Cinematic Dashboard** (`#0A0A0A` obsidian cards + `#F59E0B` amber glow).
-2. **Warm Porcelain Constructivist Primitives** (`#F6F4EF` cream canvas + matte geometric toys — retired after owner feedback requested closer fidelity to `itssharl.ee`).
+2. **Warm Porcelain Constructivist Primitives** (`#F6F4EF` cream canvas + matte geometric toys).
+3. **Lavender-Indigo Clone Palette** (`#f3f2f9` / `#606887` rainbow pastel — replaced by Danu's signature Matcha Porcelain & Olive Graphite identity).
 
 ## Chosen Visual & Interaction Architecture
 
-### 1. Dual Theme & Tactile Print-Grain Atmosphere
-- **Light Mode (`data-theme="light"`)**: Soft lavender off-white `#f3f2f9`, slate-indigo ink `#606887`, mint selection `#78ffd1`, header/cursor `mix-blend-mode: multiply`, animated risograph film grain overlay (`opacity: 0.22`).
-- **Dark Mode (`data-theme="dark"`)**: Deep slate charcoal `#2b2b33`, cool off-white ink `#f3f2f9`, periwinkle hero display accent `#aab2d1`, header/cursor `mix-blend-mode: difference`, film grain (`opacity: 0.16`).
+### 1. Dual Theme (Matcha Porcelain & Olive Graphite) + Film Grain
+- **Light Mode (`data-theme="light"`)**: Warm matcha porcelain `#f0f2ec`, deep forest graphite ink `#334139`, yuzu citron selection `#e4f28a`, header/cursor `mix-blend-mode: multiply`, animated risograph film grain overlay (`opacity: 0.22`).
+- **Dark Mode (`data-theme="dark"`)**: Deep moss charcoal `#1e2420`, porcelain ink `#f0f2ec`, sage mist hero display accent `#a8bfb0`, header/cursor `mix-blend-mode: difference`, film grain (`opacity: 0.16`).
 
-### 2. Custom GLSL Glossy Organic Tubes (`PersistentShapeStage.tsx`)
-- Five procedural chunky rounded tubes + orb (`sWave`, `orb`, `uArchWide`, `cArc`, `uLoopDeep`) rendered via a single persistent `<Canvas>` with custom vertex twist-wobble and fragment matcap gradient + wet specular pinprick gleam (`0.0029 / distance(1.0 - mUv, vec2(0.34, 0.34))`).
-- **Light Mode**: 5 pastel neon gradients (lime-mint, mint-blush, peach-lime, periwinkle-rose, aqua-sky).
-- **Dark Mode**: Liquid-obsidian graphite (`#1f1f27` to `#2f2f3a`) with razor-sharp specular white gleams.
-- **Route & Hover Choreography**:
-  - `/`: Crisp (`blur: 0px`) framing all 4 corners + top-center. Hovering `MOCHAMAD DANU RIZKYARTO` or `DANU` flies the 5 tubes together on the left-center to form Danu's monogram (`dr` / `d`).
+### 2. Custom GLSL Glossy Organic Tubes — Physical `DR` / `dr.` Assembly (`PersistentShapeStage.tsx`)
+- Five seamless C1-continuous modular rounded tubes (`dStem`, `rLeg`, `rBowl`, `dBowl`, `rStem`) rendered via one persistent `<Canvas>`.
+- **Light Mode**: Matcha Porcelain glaze gradients (Eucalyptus-Mint `#86be9e -> #c9ebd8`, Sand-Oat `#decbb0 -> #f3e9d8`, Persimmon-Coral `#ec8a68 -> #f7c5b0`, Yuzu-Lime `#e3e87d -> #f3f6be`, Mist-Slate `#94a8b8 -> #d3dfe8`).
+- **Dark Mode**: Deep Moss Obsidian (`#181e1a` to `#29332c`) with razor-sharp specular white gleams.
+- **Route & Hover Choreography (Zero Pop-In, Elastic Spring Sweep)**:
+  - `/`: All 5 pieces float organically around the 4 corners + top center (`blur: 0px`) framing `DANU RIZKYARTO` / `DANU` (while full legal name `Mochamad Danu Rizkyarto` appears on `/about`). Hovering either name triggers a staggered elastic-spring magnetic sweep with subtle 3D flip and orbital Z-arc that locks all 5 floating bubbles cleanly into bold capital **`DR`**.
   - `Menu` open: Transparent overlay (no opaque wall); the 5 crisp tubes cluster along the left third beside `01`..`04`.
   - `/work`, `/work/[slug]`, `/about`, `/contact`: Canvas transitions smoothly to `blur(48px)` creating a soft pastel aurora glow behind clean, borderless typography.
 

@@ -17,14 +17,13 @@ The project replaces an earlier single-page dark bento-grid prototype with a gro
 
 ## 3. Owner Baseline Profile
 
-- **Full Name**: Mochamad Danu Rizkyarto
-- **Short Brand**: `danu`
-- **Location**: Depok, Jawa Barat, Indonesia
-- **Disciplines**: UI/UX Design, Interactive Frontend Development, Design Systems
+- **Full Name**: Mochamad Danu Rizkyarto (`Danu Rizkyarto` / `Danu`)
+- **Location**: Depok, West Java, Indonesia
+- **Disciplines**: Web Development (Laravel, React, Python, PHP, JavaScript, MySQL), IT Infrastructure & Data Center (LAN, Fiber Optics, CCTV, Server Racks), Machine Learning Research
 - **Education**:
-  - Universitas Bina Sarana Informatika (Higher Education)
-  - SMK Al-Basyariah (Vocational High School)
-- **Primary Contact**: `Rizyartodanu@gmail.com`
+  - Bina Sarana Informatika University — B.S. Information Technology, 7th Semester, GPA 3.91/4.00 (Sep 2023 – Present)
+  - Al Basyariah Vocational High School, Bogor — Computer and Network Engineering (Jul 2018 – Jun 2021)
+- **Primary Contact**: `Rizkyartodanu@gmail.com` | `+62 895-3327-93777` | `github.com/MassDann` | `linkedin.com/in/danu-rizkyarto-0619493a8`
 
 ## 4. In-Scope Surface
 

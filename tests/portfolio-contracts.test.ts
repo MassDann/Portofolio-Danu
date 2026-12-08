@@ -52,9 +52,15 @@ test('resolveScenePreset returns deterministic 5-shape formations and blur state
   assert.equal(home.shapes.length, 5);
   assert.equal(home.blurPx, 0);
 
-  const monogram = resolveScenePreset('/', { heroHover: 'full' });
-  assert.equal(monogram.key, 'monogramFull');
-  assert.equal(monogram.blurPx, 0);
+  const hoverFull = resolveScenePreset('/', { heroHover: 'full' });
+  assert.equal(hoverFull.key, 'monogramDr');
+  assert.equal(hoverFull.shapes.length, 5);
+  assert.equal(hoverFull.blurPx, 0);
+
+  const hoverNick = resolveScenePreset('/', { heroHover: 'nick' });
+  assert.equal(hoverNick.key, 'monogramDr');
+  assert.equal(hoverNick.shapes.length, 5);
+  assert.equal(hoverNick.blurPx, 0);
 
   const menu = resolveScenePreset('/work', { isMenuOpen: true });
   assert.equal(menu.key, 'menu');
@@ -77,9 +83,20 @@ test('resolveScenePreset returns deterministic 5-shape formations and blur state
   }
 });
 
-test('PROFILE and DICTIONARY contain verified owner identity without placeholder tokens', () => {
+test('PROFILE and DICTIONARY contain verified CV identity without placeholder tokens', () => {
   assert.equal(PROFILE.fullName, 'Mochamad Danu Rizkyarto');
-  assert.equal(PROFILE.email, 'Rizyartodanu@gmail.com');
+  assert.equal(PROFILE.displayName, 'Danu Rizkyarto');
+  assert.equal(PROFILE.email, 'Rizkyartodanu@gmail.com');
+  assert.ok(PROFILE.experience.length >= 3);
+  assert.ok(PROFILE.education.length >= 2);
+  assert.ok(PROFILE.publications.length >= 1);
+  assert.equal(PROFILE.certifications.length, 11);
+  for (const cert of PROFILE.certifications) {
+    assert.match(cert.url, /^https:\/\/drive\.google\.com\/file\/d\/.+\/view$/);
+    assert.ok(cert.title.id.trim().length > 0);
+    assert.ok(cert.title.en.trim().length > 0);
+  }
+  assert.ok(PROFILE.achievements.length >= 2);
 
   for (const locale of ['id', 'en'] as const) {
     const serialized = JSON.stringify(DICTIONARY[locale]);

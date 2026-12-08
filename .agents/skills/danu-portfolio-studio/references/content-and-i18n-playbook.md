@@ -7,9 +7,8 @@ Reference guide for updating Mochamad Danu Rizkyarto's profile, resume metadata,
 `profile.ts` exports a strongly typed ` PROFILE` constant containing:
 - Full name (`Mochamad Danu Rizkyarto`), short handle (`Danu`), and domain brand (`danu / mochamad danu rizkyarto`).
 - Location (`Depok, Jawa Barat, Indonesia`).
-- Direct email (`Rizyartodanu@gmail.com`).
-- Education entries (Universitas Bina Sarana Informatika, SMK Al-Basyariah).
-- Social links (`GitHub`, `LinkedIn`, `Instagram`) with explicit `href` and external indicator metadata.
+- Direct email (`Rizkyartodanu@gmail.com`), phone (`+62 895-3327-93777`), GitHub (`@MassDann`), and LinkedIn (`danu-rizkyarto-0619493a8`).
+- Education, professional experience, leadership, publications (DOI), registered copyright achievements, certifications, and technical skill groups matching Danu's verified CV.
 - Resume path (`/resume-mochamad-danu-rizkyarto.pdf` or printable `/about` summary trigger).
 
 ## 2. Project Schema (`src/content/projects.ts`)

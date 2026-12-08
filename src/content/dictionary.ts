@@ -42,8 +42,16 @@ export interface UiDictionary {
     heading: string;
     introParagraph: string;
     detailParagraph: string;
+    experienceHeading: string;
     educationHeading: string;
-    disciplinesHeading: string;
+    leadershipHeading: string;
+    publicationsHeading: string;
+    achievementsHeading: string;
+    certificationsHeading: string;
+    openDriveFolderCta: string;
+    viewCertificateLabel: string;
+    skillsHeading: string;
+    languagesHeading: string;
     printResumeCta: string;
     contactCta: string;
     badgeRingText: string;
@@ -84,8 +92,8 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     home: {
       prefixFull: 'HAI, SAYA ',
       prefixNick: 'BIASA DIPANGGIL ',
-      subtitleLine1: 'Saya seorang desainer grafis, desainer UI/UX',
-      subtitleLine2: '& pengembang frontend web',
+      subtitleLine1: 'Pengembang Web (Laravel & React), Infrastruktur TI',
+      subtitleLine2: '& mahasiswa Teknologi Informasi (IPK 3.91)',
       ctaWork: 'lihat karya saya',
       ctaAbout: 'lebih lanjut tentang saya',
     },
@@ -99,30 +107,38 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       stackLabel: 'TEKNOLOGI',
       challengeLabel: 'TANTANGAN',
       outcomeLabel: 'HASIL',
-      liveLinkLabel: 'kunjungi situs',
+      liveLinkLabel: 'buka publikasi / tautan',
       repoLinkLabel: 'lihat repositori',
       nextProjectLabel: 'proyek berikutnya',
     },
     about: {
       heading: 'TENTANG',
       introParagraph:
-        'Halo, nama saya Mochamad Danu Rizkyarto dan saya biasa dipanggil Danu. Saya seorang desainer UI/UX dan pengembang frontend web yang berbasis di Depok, Jawa Barat.',
+        'Halo, saya Mochamad Danu Rizkyarto (biasa dipanggil Danu), mahasiswa S1 Teknologi Informasi semester 7 di Universitas Bina Sarana Informatika (IPK 3.91/4.00) berbasis di Depok, Jawa Barat.',
       detailParagraph:
-        'Saya menyukai proses menerjemahkan masalah produk menjadi antarmuka yang jernih, interaktif, dan terstruktur, serta selalu antusias mengeksplorasi teknologi web modern dan creative coding.',
+        'Berpengalaman mengembangkan aplikasi web internal dengan Laravel dan React saat magang di Digital Transformation Office (DTO) Kementerian Perindustrian, serta memiliki pengalaman lapangan di infrastruktur TI, jaringan LAN, dukungan fiber optik, sistem CCTV, dan data center. Tersertifikasi Python (PCAP) dan OpenCV (100%).',
+      experienceHeading: 'PENGALAMAN PROFESIONAL',
       educationHeading: 'PENDIDIKAN',
-      disciplinesHeading: 'KEAHLIAN',
-      printResumeCta: 'resume',
+      leadershipHeading: 'ORGANISASI & RELAWAN',
+      publicationsHeading: 'PUBLIKASI ILMIAH',
+      achievementsHeading: 'PENCAPAIAN & HKI',
+      certificationsHeading: 'SERTIFIKASI & DOKUMEN',
+      openDriveFolderCta: 'buka folder drive',
+      viewCertificateLabel: 'lihat',
+      skillsHeading: 'KEAHLIAN TEKNIS',
+      languagesHeading: 'BAHASA',
+      printResumeCta: 'cetak / simpan cv',
       contactCta: 'hubungi saya',
-      badgeRingText: '• creative coding • ui/ux • frontend • depok ',
+      badgeRingText: '• laravel & react • it infra • python • depok ',
     },
     contact: {
       heading: 'KONTAK',
       mailHeading: 'MAIL',
-      socialHeading: 'SOSIAL MEDIA',
+      socialHeading: 'KANAL & SOSIAL',
       copyEmailCta: 'salin',
       copiedFeedback: 'surel disalin',
       copyFailedFeedback: 'klik tautan surel langsung',
-      locationNote: 'Depok, Jawa Barat — Indonesia',
+      locationNote: 'Depok, Jawa Barat, Indonesia — +62 895-3327-93777',
     },
     notFound: {
       heading: 'HALAMAN TIDAK DITEMUKAN',
@@ -149,8 +165,8 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
     home: {
       prefixFull: "HEY, I'M ",
       prefixNick: 'BUT YOU CAN CALL ME ',
-      subtitleLine1: "I'm a graphic designer, UI/UX designer",
-      subtitleLine2: '& front-end web developer',
+      subtitleLine1: 'Web Developer (Laravel & React), IT Infrastructure',
+      subtitleLine2: '& Information Technology undergraduate (GPA 3.91)',
       ctaWork: 'see my projects',
       ctaAbout: 'more about me',
     },
@@ -164,30 +180,38 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       stackLabel: 'STACK',
       challengeLabel: 'CHALLENGE',
       outcomeLabel: 'OUTCOME',
-      liveLinkLabel: 'visit live site',
+      liveLinkLabel: 'open publication / link',
       repoLinkLabel: 'view repository',
       nextProjectLabel: 'next project',
     },
     about: {
       heading: 'ABOUT',
       introParagraph:
-        "Hey, my name is Mochamad Danu Rizkyarto and I go by Danu. I'm a UI/UX designer & front-end web developer based in Depok, West Java, Indonesia.",
+        "Hello, I'm Mochamad Danu Rizkyarto (Danu), a seventh-semester Information Technology undergraduate at Bina Sarana Informatika University (GPA 3.91/4.00) based in Depok, West Java, Indonesia.",
       detailParagraph:
-        "I enjoy turning complex product problems into calm, interactive, and structured digital interfaces, and I'm always curious to explore new web technologies and creative coding.",
+        'Experienced in building internal web applications with Laravel and React as an intern at the Ministry of Industry Digital Transformation Office (DTO), backed by hands-on field work in IT infrastructure, LAN deployment, fiber-optic support, CCTV systems, and data center operations. Certified in Python (PCAP) and OpenCV (100%).',
+      experienceHeading: 'PROFESSIONAL EXPERIENCE',
       educationHeading: 'EDUCATION',
-      disciplinesHeading: 'DISCIPLINES',
-      printResumeCta: 'resume',
+      leadershipHeading: 'ORGANIZATION & VOLUNTEER',
+      publicationsHeading: 'PUBLICATIONS',
+      achievementsHeading: 'ACHIEVEMENTS & COPYRIGHT',
+      certificationsHeading: 'CERTIFICATIONS & CREDENTIALS',
+      openDriveFolderCta: 'open drive folder',
+      viewCertificateLabel: 'view',
+      skillsHeading: 'TECHNICAL SKILLS',
+      languagesHeading: 'LANGUAGES',
+      printResumeCta: 'print / save resume',
       contactCta: 'get in touch',
-      badgeRingText: '• creative coding • ui/ux • frontend • depok ',
+      badgeRingText: '• laravel & react • it infra • python • depok ',
     },
     contact: {
       heading: 'CONTACT',
       mailHeading: 'MAIL',
-      socialHeading: 'SOCIAL MEDIAS',
+      socialHeading: 'CHANNELS & SOCIALS',
       copyEmailCta: 'copy',
       copiedFeedback: 'email copied',
       copyFailedFeedback: 'use the direct mail link',
-      locationNote: 'Depok, West Java — Indonesia',
+      locationNote: 'Depok, West Java, Indonesia — +62 895-3327-93777',
     },
     notFound: {
       heading: 'PAGE NOT FOUND',

@@ -54,33 +54,39 @@ export function HomeView() {
       aria-labelledby="home-hero-heading"
       className="flex min-h-dvh w-full flex-col items-center justify-center px-6 py-24 text-center"
     >
-      <div className="mx-auto w-full max-w-[1120px]">
+      <div className="mx-auto w-full max-w-[1040px]">
         <motion.h1
           id="home-hero-heading"
           {...motionProps(0.06)}
-          className="text-[20px] uppercase leading-[1.38] tracking-[0.03em] sm:text-[26px] md:text-[31px] lg:text-[35px] xl:text-[38px]"
+          className="text-[22px] uppercase leading-[1.38] tracking-[0.035em] sm:text-[28px] md:text-[34px] lg:text-[40px] xl:text-[42px]"
         >
           <span className="block md:whitespace-nowrap">
             <span className="hero-outline-text">{dict.home.prefixFull}</span>
-            <span
+            <button
+              type="button"
               data-cursor="interactive"
               onMouseEnter={() => activateHover('full')}
               onMouseLeave={scheduleClearHover}
-              className="hero-solid-name"
+              onFocus={() => activateHover('full')}
+              onBlur={scheduleClearHover}
+              className="hero-solid-name border-0 bg-transparent p-0 uppercase tracking-[inherit]"
             >
-              {PROFILE.fullName.toUpperCase()}
-            </span>
+              {PROFILE.displayName.toUpperCase()}
+            </button>
           </span>
           <span className="mt-1 block md:whitespace-nowrap">
             <span className="hero-outline-text">{dict.home.prefixNick}</span>
-            <span
+            <button
+              type="button"
               data-cursor="interactive"
               onMouseEnter={() => activateHover('nick')}
               onMouseLeave={scheduleClearHover}
-              className="hero-solid-name"
+              onFocus={() => activateHover('nick')}
+              onBlur={scheduleClearHover}
+              className="hero-solid-name border-0 bg-transparent p-0 uppercase tracking-[inherit]"
             >
               {PROFILE.nickname.toUpperCase()}
-            </span>
+            </button>
           </span>
         </motion.h1>
 

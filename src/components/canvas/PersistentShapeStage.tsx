@@ -11,6 +11,7 @@ import { usePathname } from 'next/navigation';
 import * as THREE from 'three';
 import { usePortfolio, type ThemeMode } from '@/context/portfolio-context';
 import {
+  LIGHT_GRADIENTS,
   resolveScenePreset,
   type OrganicShapeKind,
   type OrganicShapeTarget,
@@ -66,7 +67,6 @@ const SHIFTING_FRAGMENT_SHADER = /* glsl */ `
     vec2 mUv = vec2(dot(xAxis, n), dot(yAxis, n)) * 0.495 + 0.5;
     mUv = clamp(mUv, 0.0, 1.0);
 
-    // Satin-wet specular pinprick highlight + luminous soft pastel matcap shading
     float pinprick = clamp(0.0022 / max(distance(1.0 - mUv, vec2(0.35, 0.35)), 0.007), 0.0, 0.92) * uGlossBoost;
     float softSheen = max(0.0, 0.52 - distance(mUv, vec2(0.5))) * 0.14;
     float rimFade = pow(1.0 - max(dot(n, viewDir), 0.0), 2.5) * 0.07;
@@ -108,8 +108,7 @@ function getBodySnapshot(): HTMLElement {
 
 /**
  * Generates a single unified BufferGeometry along a 3D spline with mathematically
- * C1-continuous hemispherical end-caps so there is zero visible seam or crease
- * between the cylindrical body and rounded ends.
+ * C1-continuous hemispherical end-caps (zero visible seam or crease).
  */
 function createSeamlessRoundedTubeGeometry(
   curve: THREE.CatmullRomCurve3,
@@ -172,31 +171,27 @@ function createSeamlessRoundedTubeGeometry(
     }
   };
 
-  // Start hemispherical dome (phi from PI/2 down to ~0, excluding 0 which body starts with)
   const startPoint = curve.getPointAt(0);
   const startT = frames.tangents[0];
   const startN = frames.normals[0];
   const startB = frames.binormals[0];
 
   for (let i = 0; i < capRings; i++) {
-    const frac = i / capRings; // 0 at pole -> approaching 1 at seam
+    const frac = i / capRings;
     const phi = (1 - frac) * (Math.PI / 2);
-    const ringRadius = radius * Math.cos(phi);
-    const axialOffset = -radius * Math.sin(phi);
     pushRing(
       startPoint,
       startN,
       startB,
       startT,
-      ringRadius,
-      axialOffset,
+      radius * Math.cos(phi),
+      -radius * Math.sin(phi),
       -Math.sin(phi),
       Math.cos(phi),
       0,
     );
   }
 
-  // Main continuous tube body
   for (let i = 0; i <= tubularSegments; i++) {
     const t = i / tubularSegments;
     curve.getPointAt(t, center);
@@ -213,7 +208,6 @@ function createSeamlessRoundedTubeGeometry(
     );
   }
 
-  // End hemispherical dome (phi from >0 up to PI/2)
   const endPoint = curve.getPointAt(1);
   const endT = frames.tangents[tubularSegments];
   const endN = frames.normals[tubularSegments];
@@ -222,22 +216,19 @@ function createSeamlessRoundedTubeGeometry(
   for (let i = 1; i <= capRings; i++) {
     const frac = i / capRings;
     const phi = frac * (Math.PI / 2);
-    const ringRadius = radius * Math.cos(phi);
-    const axialOffset = radius * Math.sin(phi);
     pushRing(
       endPoint,
       endN,
       endB,
       endT,
-      ringRadius,
-      axialOffset,
+      radius * Math.cos(phi),
+      radius * Math.sin(phi),
       Math.sin(phi),
       Math.cos(phi),
       1,
     );
   }
 
-  // Stitch triangle strip indices across all rings
   for (let ring = 0; ring < totalRings - 1; ring++) {
     const rowA = ring * vertsPerRing;
     const rowB = (ring + 1) * vertsPerRing;
@@ -259,71 +250,64 @@ function createSeamlessRoundedTubeGeometry(
   return geometry;
 }
 
+/**
+ * Five modular plump rounded-tube pieces that float organically around the viewport
+ * and physically fly together to lock into both capital "DR" and lowercase "dr."
+ * with zero extra pop-in objects.
+ */
 function buildOrganicGeometry(kind: OrganicShapeKind): THREE.BufferGeometry {
-  if (kind === 'orb') {
-    return new THREE.SphereGeometry(0.84, 56, 56);
-  }
-
-  // Smooth circular/sinusoidal control points prevent any boxy corners or bends
+  const uniformRadius = 0.34;
   let points: THREE.Vector3[];
-  let radius: number;
 
   switch (kind) {
-    case 'sWave': {
-      // Fluid graceful S-wave ribbon
-      points = Array.from({ length: 9 }, (_, i) => {
-        const t = i / 8;
-        const x = (t - 0.5) * 3.1;
-        const y = Math.sin(t * Math.PI * 2 - Math.PI * 0.45) * 0.44;
-        const z = Math.cos(t * Math.PI * 2) * 0.1;
-        return new THREE.Vector3(x, y, z);
-      });
-      radius = 0.41;
+    case 'dStem':
+    case 'rStem': {
+      // Straight vertical rounded capsule stem (height ~2.58 with dome caps)
+      points = [
+        new THREE.Vector3(0, -0.95, 0),
+        new THREE.Vector3(0, -0.32, 0),
+        new THREE.Vector3(0, 0.32, 0),
+        new THREE.Vector3(0, 0.95, 0),
+      ];
       break;
     }
-    case 'uArchWide': {
-      // Smooth wide circular U-arch (200-degree horseshoe)
+    case 'dBowl': {
+      // Full-height 180-degree right semicircular bowl of D (flips 180 deg for lowercase d)
       points = Array.from({ length: 11 }, (_, i) => {
-        const angle = -Math.PI * 0.08 - (i / 10) * Math.PI * 0.84;
+        const angle = Math.PI / 2 - (i / 10) * Math.PI;
         return new THREE.Vector3(
-          Math.cos(angle) * 1.15,
-          Math.sin(angle) * 1.05 + 0.35,
-          Math.sin(angle * 2) * 0.06,
+          Math.cos(angle) * 1.12,
+          Math.sin(angle) * 0.95,
+          Math.cos(angle) * 0.05,
         );
       });
-      radius = 0.43;
       break;
     }
-    case 'cArc': {
-      // Soft sweeping rainbow arc (155 degrees)
-      points = Array.from({ length: 9 }, (_, i) => {
-        const angle = Math.PI * 0.92 - (i / 8) * Math.PI * 0.84;
+    case 'rBowl': {
+      // Compact upper-half 180-degree loop of R (rotates into curved top hook of lowercase r)
+      points = Array.from({ length: 11 }, (_, i) => {
+        const angle = Math.PI / 2 - (i / 10) * Math.PI;
         return new THREE.Vector3(
-          Math.cos(angle) * 1.25,
-          Math.sin(angle) * 1.1 - 0.35,
-          Math.cos(angle) * 0.06,
+          Math.cos(angle) * 0.86,
+          Math.sin(angle) * 0.48,
+          Math.cos(angle) * 0.04,
         );
       });
-      radius = 0.45;
       break;
     }
-    case 'uLoopDeep': {
-      // Deep continuous U-loop (230-degree smooth circular curve)
-      points = Array.from({ length: 13 }, (_, i) => {
-        const angle = Math.PI * 0.14 - (i / 12) * Math.PI * 1.28;
-        return new THREE.Vector3(
-          Math.cos(angle) * 1.08,
-          Math.sin(angle) * 1.12 + 0.08,
-          Math.sin(angle) * 0.07,
-        );
-      });
-      radius = 0.44;
+    case 'rLeg': {
+      // Compact chunky rounded capsule leg of R (and top-center floating pebble on Home)
+      points = [
+        new THREE.Vector3(0, -0.5, 0),
+        new THREE.Vector3(0, 0, 0),
+        new THREE.Vector3(0, 0.5, 0),
+      ];
       break;
     }
   }
 
   const curve = new THREE.CatmullRomCurve3(points, false, 'centripetal');
-  return createSeamlessRoundedTubeGeometry(curve, radius, 80, 36, 14);
+  return createSeamlessRoundedTubeGeometry(curve, uniformRadius, 68, 36, 14);
 }
 
 class WebGLErrorBoundary extends Component<
@@ -369,11 +353,11 @@ function FirstFrameHandshake({ onReady }: { onReady: () => void }) {
 }
 
 const INITIAL_LIGHT_COLORS: Record<OrganicShapeKind, readonly [string, string]> = {
-  sWave: ['#eaf8a8', '#96f6d8'],
-  orb: ['#a8f0d8', '#f4bccb'],
-  uArchWide: ['#f7bec9', '#f4f6a8'],
-  cArc: ['#a8baf7', '#f3bcd5'],
-  uLoopDeep: ['#86f5e0', '#a6c2f9'],
+  dStem: LIGHT_GRADIENTS.eucalyptusMint,
+  rLeg: LIGHT_GRADIENTS.sandOat,
+  rBowl: LIGHT_GRADIENTS.persimmonCoral,
+  dBowl: LIGHT_GRADIENTS.yuzuLime,
+  rStem: LIGHT_GRADIENTS.mistSlate,
 };
 
 const GEOMETRY_CACHE = new Map<OrganicShapeKind, THREE.BufferGeometry>();
@@ -386,6 +370,28 @@ function getSharedOrganicGeometry(kind: OrganicShapeKind): THREE.BufferGeometry 
   return created;
 }
 
+// Staggered spring cadence so "D" locks in smoothly ahead of "R" with gentle tactile settle
+const SPRING_CADENCE: readonly { stiffness: number; damping: number }[] = [
+  { stiffness: 132, damping: 12.4 }, // dStem (arrives first)
+  { stiffness: 86, damping: 10.8 },  // rLeg (finishing kick of R)
+  { stiffness: 102, damping: 11.4 }, // rBowl
+  { stiffness: 120, damping: 12.0 }, // dBowl (completes D)
+  { stiffness: 110, damping: 11.6 }, // rStem (starts R)
+];
+
+function stepSpring(
+  current: number,
+  target: number,
+  velocity: number,
+  stiffness: number,
+  damping: number,
+  dt: number,
+): [number, number] {
+  const force = (target - current) * stiffness;
+  const nextVel = (velocity + force * dt) * Math.exp(-damping * dt);
+  return [current + nextVel * dt, nextVel];
+}
+
 function OrganicTubeMesh({
   target,
   theme,
@@ -393,6 +399,7 @@ function OrganicTubeMesh({
   projectColors,
   reducedMotion,
   isCompactViewport,
+  isAssembled,
   index,
 }: {
   target: OrganicShapeTarget;
@@ -401,12 +408,20 @@ function OrganicTubeMesh({
   projectColors: readonly [string, string];
   reducedMotion: boolean;
   isCompactViewport: boolean;
+  isAssembled: boolean;
   index: number;
 }) {
   const meshRef = useRef<THREE.Mesh>(null);
   const initializedRef = useRef(false);
   const spinImpulseRef = useRef(0);
   const hoveredRef = useRef(false);
+  const prevAssembledRef = useRef(isAssembled);
+  const velPosRef = useRef<[number, number, number]>([0, 0, 0]);
+  const velRotRef = useRef<[number, number, number]>([0, 0, 0]);
+  const velScaleRef = useRef(0);
+  const basePosRef = useRef<[number, number, number]>([0, 0, 0]);
+  const baseRotRef = useRef<[number, number, number]>([0, 0, 0]);
+  const baseScaleRef = useRef(1);
 
   const geometry = useMemo(() => getSharedOrganicGeometry(target.kind), [target.kind]);
 
@@ -420,7 +435,7 @@ function OrganicTubeMesh({
       uniforms: {
         uTime: { value: 0 },
         uOffset: { value: target.wobbleOffset },
-        uWobble: { value: 0.2 },
+        uWobble: { value: 0.16 },
         uColor1: { value: new THREE.Color(initialC1) },
         uColor2: { value: new THREE.Color(initialC2) },
         uGlossBoost: { value: 1.0 },
@@ -463,9 +478,11 @@ function OrganicTubeMesh({
 
     const mat = mesh.material as THREE.ShaderMaterial;
 
-    // Initialize transform once on first frame so React re-renders never teleport the mesh
     if (!initializedRef.current) {
       initializedRef.current = true;
+      basePosRef.current = [posX, posY, posZ];
+      baseRotRef.current = [target.rotation[0], target.rotation[1], target.rotation[2]];
+      baseScaleRef.current = target.scale * compactScale;
       mesh.position.set(posX, posY, posZ);
       mesh.rotation.set(target.rotation[0], target.rotation[1], target.rotation[2]);
       mesh.scale.setScalar(target.scale * compactScale);
@@ -477,14 +494,30 @@ function OrganicTubeMesh({
       return;
     }
 
+    // Add a subtle celebratory 3D flip impulse when locking into or releasing from "DR"
+    if (prevAssembledRef.current !== isAssembled) {
+      prevAssembledRef.current = isAssembled;
+      if (!reducedMotion) {
+        const direction = index % 2 === 0 ? 1 : -1;
+        velRotRef.current[1] += isAssembled ? direction * 5.2 : -direction * 3.2;
+        velPosRef.current[2] += isAssembled ? 2.6 : -1.4;
+      }
+    }
+
     mat.uniforms.uTime.value = reducedMotion ? 0 : elapsed;
-    mat.uniforms.uWobble.value = reducedMotion ? 0 : 0.2;
+    const desiredWobble = reducedMotion ? 0 : isAssembled ? 0.045 : 0.16;
+    mat.uniforms.uWobble.value = THREE.MathUtils.damp(
+      mat.uniforms.uWobble.value as number,
+      desiredWobble,
+      5.0,
+      dt,
+    );
     mat.uniforms.uGlossBoost.value = theme === 'dark' ? 1.15 : 0.95;
 
     const nextOpacity = THREE.MathUtils.damp(
       mat.uniforms.uOpacity.value as number,
       target.opacity,
-      4.5,
+      4.8,
       dt,
     );
     mat.uniforms.uOpacity.value = nextOpacity;
@@ -498,44 +531,98 @@ function OrganicTubeMesh({
     const idleY = reducedMotion
       ? 0
       : Math.sin(elapsed * target.floatSpeed + index * 1.45) * target.floatAmplitude;
-    const idleRotZ = reducedMotion
-      ? 0
-      : Math.cos(elapsed * 0.42 + index * 1.1) * 0.07;
+    const idleRotZ =
+      reducedMotion || isAssembled
+        ? 0
+        : Math.cos(elapsed * 0.42 + index * 1.1) * 0.06;
 
     spinImpulseRef.current = THREE.MathUtils.damp(spinImpulseRef.current, 0, 3.0, dt);
 
-    const glideLambda = reducedMotion ? 16 : 4.2;
-    mesh.position.x = THREE.MathUtils.damp(mesh.position.x, posX, glideLambda, dt);
-    mesh.position.y = THREE.MathUtils.damp(mesh.position.y, posY + idleY, glideLambda, dt);
-    mesh.position.z = THREE.MathUtils.damp(mesh.position.z, posZ, glideLambda, dt);
+    const cadence = SPRING_CADENCE[index % SPRING_CADENCE.length];
+    const stiffness = reducedMotion ? 220 : cadence.stiffness;
+    const damping = reducedMotion ? 28 : cadence.damping;
+    const subSteps = dt > 0.016 ? 2 : 1;
+    const stepDt = dt / subSteps;
 
-    mesh.rotation.x = THREE.MathUtils.damp(
-      mesh.rotation.x,
-      target.rotation[0] + spinImpulseRef.current * 0.4,
-      glideLambda,
-      dt,
-    );
-    mesh.rotation.y = THREE.MathUtils.damp(
-      mesh.rotation.y,
-      target.rotation[1] + spinImpulseRef.current,
-      glideLambda,
-      dt,
-    );
-    mesh.rotation.z = THREE.MathUtils.damp(
-      mesh.rotation.z,
-      target.rotation[2] + idleRotZ,
-      glideLambda,
-      dt,
-    );
+    const hoverBoost = hoveredRef.current && !reducedMotion && !isAssembled ? 1.06 : 1.0;
+    const desiredScale = target.scale * compactScale * hoverBoost;
 
-    const hoverBoost = hoveredRef.current && !reducedMotion ? 1.06 : 1.0;
-    const nextScale = THREE.MathUtils.damp(
-      mesh.scale.x,
-      target.scale * compactScale * hoverBoost,
-      5.0,
-      dt,
+    for (let s = 0; s < subSteps; s++) {
+      [basePosRef.current[0], velPosRef.current[0]] = stepSpring(
+        basePosRef.current[0],
+        posX,
+        velPosRef.current[0],
+        stiffness,
+        damping,
+        stepDt,
+      );
+      [basePosRef.current[1], velPosRef.current[1]] = stepSpring(
+        basePosRef.current[1],
+        posY,
+        velPosRef.current[1],
+        stiffness,
+        damping,
+        stepDt,
+      );
+      [basePosRef.current[2], velPosRef.current[2]] = stepSpring(
+        basePosRef.current[2],
+        posZ,
+        velPosRef.current[2],
+        stiffness,
+        damping,
+        stepDt,
+      );
+
+      [baseRotRef.current[0], velRotRef.current[0]] = stepSpring(
+        baseRotRef.current[0],
+        target.rotation[0],
+        velRotRef.current[0],
+        stiffness * 0.92,
+        damping,
+        stepDt,
+      );
+      [baseRotRef.current[1], velRotRef.current[1]] = stepSpring(
+        baseRotRef.current[1],
+        target.rotation[1],
+        velRotRef.current[1],
+        stiffness * 0.92,
+        damping,
+        stepDt,
+      );
+      [baseRotRef.current[2], velRotRef.current[2]] = stepSpring(
+        baseRotRef.current[2],
+        target.rotation[2],
+        velRotRef.current[2],
+        stiffness * 0.92,
+        damping,
+        stepDt,
+      );
+
+      [baseScaleRef.current, velScaleRef.current] = stepSpring(
+        baseScaleRef.current,
+        desiredScale,
+        velScaleRef.current,
+        stiffness * 1.05,
+        damping * 1.15,
+        stepDt,
+      );
+    }
+
+    // Orbital 3D depth arc proportional to flight speed so bubbles swoop gracefully in 3D
+    const flightSpeed = Math.hypot(velPosRef.current[0], velPosRef.current[1]);
+    const orbitalLiftZ = reducedMotion ? 0 : Math.min(flightSpeed * 0.09, 0.55);
+
+    mesh.position.set(
+      basePosRef.current[0],
+      basePosRef.current[1] + idleY,
+      basePosRef.current[2] + orbitalLiftZ,
     );
-    mesh.scale.setScalar(nextScale);
+    mesh.rotation.set(
+      baseRotRef.current[0] + spinImpulseRef.current * 0.4,
+      baseRotRef.current[1] + spinImpulseRef.current,
+      baseRotRef.current[2] + idleRotZ,
+    );
+    mesh.scale.setScalar(Math.max(0.05, baseScaleRef.current));
   });
 
   return (
@@ -575,6 +662,7 @@ function ShiftingSceneCluster({
   const rootRef = useRef<THREE.Group>(null);
   const viewportWidth = useThree((s) => s.viewport.width);
   const isCompactViewport = viewportWidth < 7.2;
+  const isAssembled = preset.key === 'monogramDr';
   const projectColors = useMemo<readonly [string, string]>(
     () => [preset.primaryAccent, preset.secondaryAccent],
     [preset.primaryAccent, preset.secondaryAccent],
@@ -606,8 +694,9 @@ function ShiftingSceneCluster({
     const root = rootRef.current;
     if (!root) return;
 
-    const pointerX = reducedMotion ? 0 : state.pointer.x * 0.2;
-    const pointerY = reducedMotion ? 0 : -state.pointer.y * 0.14;
+    const pointerScale = isAssembled ? 0.1 : 0.2;
+    const pointerX = reducedMotion ? 0 : state.pointer.x * pointerScale;
+    const pointerY = reducedMotion ? 0 : -state.pointer.y * (pointerScale * 0.7);
 
     root.rotation.y = THREE.MathUtils.damp(root.rotation.y, pointerX, 3.4, dt);
     root.rotation.x = THREE.MathUtils.damp(root.rotation.x, pointerY, 3.4, dt);
@@ -625,6 +714,7 @@ function ShiftingSceneCluster({
           projectColors={projectColors}
           reducedMotion={reducedMotion}
           isCompactViewport={isCompactViewport}
+          isAssembled={isAssembled}
         />
       ))}
     </group>
@@ -632,8 +722,8 @@ function ShiftingSceneCluster({
 }
 
 function StaticPastelFallback({ preset, theme }: { preset: ScenePreset; theme: ThemeMode }) {
-  const orb1 = theme === 'dark' ? '#3a3a48' : preset.primaryAccent;
-  const orb2 = theme === 'dark' ? '#2e2e3a' : preset.secondaryAccent;
+  const orb1 = theme === 'dark' ? '#29332c' : preset.primaryAccent;
+  const orb2 = theme === 'dark' ? '#1f2922' : preset.secondaryAccent;
 
   return (
     <div
