@@ -21,7 +21,7 @@ export function PreloaderCurtain() {
             },
           }}
           aria-live="polite"
-          className="fixed inset-0 z-[80] flex flex-col items-center justify-between bg-page py-12 text-ink pointer-events-none no-print"
+          className="preloader-curtain fixed inset-0 z-[80] flex flex-col items-center justify-between bg-page py-12 text-ink pointer-events-none no-print"
         >
           <span aria-hidden="true" />
           <div className="flex flex-col items-center gap-4">

@@ -162,7 +162,7 @@ const PRESETS: Record<FormationKey, ScenePreset> = {
       { position: [4.18, -2.72, 0.25], rotation: [0.16, -0.22, 0.34], scale: 1.38 },
     ]),
   },
-  // Hovering "MOCHAMAD DANU RIZKYARTO" -> 5 shapes converge left-center into 'dr' monogram
+  // Hovering "MOCHAMAD DANU RIZKYARTO" -> 5 shapes glide cleanly to left side forming 'dr' monogram
   monogramFull: {
     key: 'monogramFull',
     cameraPosition: [0, 0, 8.6],
@@ -171,14 +171,19 @@ const PRESETS: Record<FormationKey, ScenePreset> = {
     primaryAccent: '#a8baf7',
     secondaryAccent: '#96f6d8',
     shapes: makeShapes([
-      { position: [-2.45, 0.15, 0.45], rotation: [0, 0.1, 1.54], scale: 0.88 },
-      { position: [-4.35, 0.05, 0.4], rotation: [0, 0, 0], scale: 0.4 },
-      { position: [-3.4, -0.88, 0.38], rotation: [0.1, 0.15, -1.65], scale: 0.8 },
-      { position: [-3.4, 0.88, 0.36], rotation: [-0.1, 0.15, 1.58], scale: 0.8 },
-      { position: [-1.45, -0.32, 0.5], rotation: [0.12, -0.18, 0.38], scale: 0.84 },
+      // Vertical stem of 'd'
+      { position: [-2.65, 0.2, 0.35], rotation: [0, 0.08, 1.56], scale: 0.78 },
+      // Dot accent linking the left arc of 'd'
+      { position: [-4.55, 0.02, 0.42], rotation: [0, 0, 0], scale: 0.36 },
+      // Lower bowl curve of 'd'
+      { position: [-3.65, -0.78, 0.3], rotation: [0.06, 0.12, -1.62], scale: 0.72 },
+      // Upper bowl curve of 'd'
+      { position: [-3.65, 0.78, 0.28], rotation: [-0.06, 0.12, 1.58], scale: 0.72 },
+      // Rounded 'r' curve to the right of 'd'
+      { position: [-1.58, -0.25, 0.4], rotation: [0.08, -0.14, 0.32], scale: 0.76 },
     ]),
   },
-  // Hovering "DANU" -> compact sculptural 'D' emblem on left-center
+  // Hovering "DANU" -> compact sculptural 'd' cluster on left side
   monogramNick: {
     key: 'monogramNick',
     cameraPosition: [0, 0, 8.6],
@@ -187,11 +192,11 @@ const PRESETS: Record<FormationKey, ScenePreset> = {
     primaryAccent: '#86f5e0',
     secondaryAccent: '#f7bec9',
     shapes: makeShapes([
-      { position: [-3.35, 0.05, 0.45], rotation: [0, 0.15, 1.56], scale: 0.92 },
-      { position: [-2.3, 1.35, 0.42], rotation: [0, 0, 0], scale: 0.44 },
-      { position: [-2.2, 0.65, 0.36], rotation: [0.1, -0.2, -0.95], scale: 0.8 },
-      { position: [-2.2, -0.7, 0.4], rotation: [-0.1, 0.2, 0.85], scale: 0.84 },
-      { position: [-1.72, 0.02, 0.52], rotation: [0.15, -0.15, -1.55], scale: 0.82 },
+      { position: [-3.45, 0.12, 0.35], rotation: [0, 0.1, 1.56], scale: 0.82 },
+      { position: [-2.25, 1.32, 0.4], rotation: [0, 0, 0], scale: 0.4 },
+      { position: [-2.35, 0.62, 0.28], rotation: [0.08, -0.15, -0.92], scale: 0.7 },
+      { position: [-2.35, -0.68, 0.32], rotation: [-0.08, 0.15, 0.85], scale: 0.74 },
+      { position: [-1.82, -0.02, 0.42], rotation: [0.1, -0.12, -1.55], scale: 0.72 },
     ]),
   },
   // Menu open -> refined smaller left-third cluster leaving brand & 01-04 breathing room

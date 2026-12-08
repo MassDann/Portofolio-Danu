@@ -2,7 +2,6 @@
 
 import React, {
   Component,
-  useEffect,
   useMemo,
   useRef,
   useSyncExternalStore,
@@ -369,6 +368,24 @@ function FirstFrameHandshake({ onReady }: { onReady: () => void }) {
   return null;
 }
 
+const INITIAL_LIGHT_COLORS: Record<OrganicShapeKind, readonly [string, string]> = {
+  sWave: ['#eaf8a8', '#96f6d8'],
+  orb: ['#a8f0d8', '#f4bccb'],
+  uArchWide: ['#f7bec9', '#f4f6a8'],
+  cArc: ['#a8baf7', '#f3bcd5'],
+  uLoopDeep: ['#86f5e0', '#a6c2f9'],
+};
+
+const GEOMETRY_CACHE = new Map<OrganicShapeKind, THREE.BufferGeometry>();
+
+function getSharedOrganicGeometry(kind: OrganicShapeKind): THREE.BufferGeometry {
+  const cached = GEOMETRY_CACHE.get(kind);
+  if (cached) return cached;
+  const created = buildOrganicGeometry(kind);
+  GEOMETRY_CACHE.set(kind, created);
+  return created;
+}
+
 function OrganicTubeMesh({
   target,
   theme,
@@ -387,13 +404,15 @@ function OrganicTubeMesh({
   index: number;
 }) {
   const meshRef = useRef<THREE.Mesh>(null);
+  const initializedRef = useRef(false);
   const spinImpulseRef = useRef(0);
   const hoveredRef = useRef(false);
 
-  const geometry = useMemo(() => buildOrganicGeometry(target.kind), [target.kind]);
+  const geometry = useMemo(() => getSharedOrganicGeometry(target.kind), [target.kind]);
 
-  const shaderMaterial = useMemo(() => {
-    return new THREE.ShaderMaterial({
+  const shaderArgs = useMemo(() => {
+    const [initialC1, initialC2] = INITIAL_LIGHT_COLORS[target.kind];
+    return {
       vertexShader: SHIFTING_VERTEX_SHADER,
       fragmentShader: SHIFTING_FRAGMENT_SHADER,
       transparent: true,
@@ -402,20 +421,13 @@ function OrganicTubeMesh({
         uTime: { value: 0 },
         uOffset: { value: target.wobbleOffset },
         uWobble: { value: 0.2 },
-        uColor1: { value: new THREE.Color(target.lightColors[0]) },
-        uColor2: { value: new THREE.Color(target.lightColors[1]) },
+        uColor1: { value: new THREE.Color(initialC1) },
+        uColor2: { value: new THREE.Color(initialC2) },
         uGlossBoost: { value: 1.0 },
-        uOpacity: { value: target.opacity },
+        uOpacity: { value: 1.0 },
       },
-    });
-  }, [target.lightColors, target.opacity, target.wobbleOffset]);
-
-  useEffect(() => {
-    return () => {
-      shaderMaterial.dispose();
-      geometry.dispose();
     };
-  }, [geometry, shaderMaterial]);
+  }, [target.kind, target.wobbleOffset]);
 
   const targetColor1 = useMemo(() => {
     if (theme === 'dark') {
@@ -444,7 +456,27 @@ function OrganicTubeMesh({
     const dt = Math.min(delta, 0.05);
     const elapsed = state.clock.elapsedTime;
 
+    const compactScale = isCompactViewport ? 0.54 : 1;
+    const posX = isCompactViewport ? target.position[0] * 0.46 : target.position[0];
+    const posY = isCompactViewport ? target.position[1] * 0.72 : target.position[1];
+    const posZ = target.position[2];
+
     const mat = mesh.material as THREE.ShaderMaterial;
+
+    // Initialize transform once on first frame so React re-renders never teleport the mesh
+    if (!initializedRef.current) {
+      initializedRef.current = true;
+      mesh.position.set(posX, posY, posZ);
+      mesh.rotation.set(target.rotation[0], target.rotation[1], target.rotation[2]);
+      mesh.scale.setScalar(target.scale * compactScale);
+      mat.uniforms.uOpacity.value = target.opacity;
+      mat.depthWrite = target.opacity > 0.85;
+      (mat.uniforms.uColor1.value as THREE.Color).copy(targetColor1);
+      (mat.uniforms.uColor2.value as THREE.Color).copy(targetColor2);
+      mesh.visible = target.opacity > 0.01;
+      return;
+    }
+
     mat.uniforms.uTime.value = reducedMotion ? 0 : elapsed;
     mat.uniforms.uWobble.value = reducedMotion ? 0 : 0.2;
     mat.uniforms.uGlossBoost.value = theme === 'dark' ? 1.15 : 0.95;
@@ -452,20 +484,16 @@ function OrganicTubeMesh({
     const nextOpacity = THREE.MathUtils.damp(
       mat.uniforms.uOpacity.value as number,
       target.opacity,
-      4.8,
+      4.5,
       dt,
     );
     mat.uniforms.uOpacity.value = nextOpacity;
+    mat.depthWrite = nextOpacity > 0.85;
     mesh.visible = nextOpacity > 0.01;
 
     const colorStep = 1 - Math.exp(-5.0 * dt);
     (mat.uniforms.uColor1.value as THREE.Color).lerp(targetColor1, colorStep);
     (mat.uniforms.uColor2.value as THREE.Color).lerp(targetColor2, colorStep);
-
-    const compactScale = isCompactViewport ? 0.54 : 1;
-    const posX = isCompactViewport ? target.position[0] * 0.46 : target.position[0];
-    const posY = isCompactViewport ? target.position[1] * 0.72 : target.position[1];
-    const posZ = target.position[2];
 
     const idleY = reducedMotion
       ? 0
@@ -476,26 +504,27 @@ function OrganicTubeMesh({
 
     spinImpulseRef.current = THREE.MathUtils.damp(spinImpulseRef.current, 0, 3.0, dt);
 
-    mesh.position.x = THREE.MathUtils.damp(mesh.position.x, posX, 3.8, dt);
-    mesh.position.y = THREE.MathUtils.damp(mesh.position.y, posY + idleY, 3.8, dt);
-    mesh.position.z = THREE.MathUtils.damp(mesh.position.z, posZ, 3.8, dt);
+    const glideLambda = reducedMotion ? 16 : 4.2;
+    mesh.position.x = THREE.MathUtils.damp(mesh.position.x, posX, glideLambda, dt);
+    mesh.position.y = THREE.MathUtils.damp(mesh.position.y, posY + idleY, glideLambda, dt);
+    mesh.position.z = THREE.MathUtils.damp(mesh.position.z, posZ, glideLambda, dt);
 
     mesh.rotation.x = THREE.MathUtils.damp(
       mesh.rotation.x,
       target.rotation[0] + spinImpulseRef.current * 0.4,
-      3.8,
+      glideLambda,
       dt,
     );
     mesh.rotation.y = THREE.MathUtils.damp(
       mesh.rotation.y,
       target.rotation[1] + spinImpulseRef.current,
-      3.8,
+      glideLambda,
       dt,
     );
     mesh.rotation.z = THREE.MathUtils.damp(
       mesh.rotation.z,
       target.rotation[2] + idleRotZ,
-      3.8,
+      glideLambda,
       dt,
     );
 
@@ -503,7 +532,7 @@ function OrganicTubeMesh({
     const nextScale = THREE.MathUtils.damp(
       mesh.scale.x,
       target.scale * compactScale * hoverBoost,
-      5.2,
+      5.0,
       dt,
     );
     mesh.scale.setScalar(nextScale);
@@ -513,10 +542,6 @@ function OrganicTubeMesh({
     <mesh
       ref={meshRef}
       geometry={geometry}
-      material={shaderMaterial}
-      position={target.position}
-      rotation={target.rotation}
-      scale={target.scale}
       onPointerOver={(event) => {
         event.stopPropagation();
         hoveredRef.current = true;
@@ -530,7 +555,9 @@ function OrganicTubeMesh({
           spinImpulseRef.current += 1.35;
         }
       }}
-    />
+    >
+      <shaderMaterial args={[shaderArgs]} />
+    </mesh>
   );
 }
 

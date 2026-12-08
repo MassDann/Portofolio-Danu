@@ -1,13 +1,40 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import { PROFILE } from '@/content/profile';
-import { usePortfolio } from '@/context/portfolio-context';
+import { usePortfolio, type HeroHoverMode } from '@/context/portfolio-context';
 
 export function HomeView() {
   const { dict, prefersReducedMotion, setHeroHover } = usePortfolio();
+  const leaveTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (leaveTimerRef.current !== null) {
+        window.clearTimeout(leaveTimerRef.current);
+      }
+    };
+  }, []);
+
+  const activateHover = (mode: Exclude<HeroHoverMode, null>) => {
+    if (leaveTimerRef.current !== null) {
+      window.clearTimeout(leaveTimerRef.current);
+      leaveTimerRef.current = null;
+    }
+    setHeroHover(mode);
+  };
+
+  const scheduleClearHover = () => {
+    if (leaveTimerRef.current !== null) {
+      window.clearTimeout(leaveTimerRef.current);
+    }
+    leaveTimerRef.current = window.setTimeout(() => {
+      setHeroHover(null);
+      leaveTimerRef.current = null;
+    }, 90);
+  };
 
   const motionProps = (delay: number) =>
     prefersReducedMotion
@@ -37,8 +64,8 @@ export function HomeView() {
             <span className="hero-outline-text">{dict.home.prefixFull}</span>
             <span
               data-cursor="interactive"
-              onMouseEnter={() => setHeroHover('full')}
-              onMouseLeave={() => setHeroHover(null)}
+              onMouseEnter={() => activateHover('full')}
+              onMouseLeave={scheduleClearHover}
               className="hero-solid-name"
             >
               {PROFILE.fullName.toUpperCase()}
@@ -48,8 +75,8 @@ export function HomeView() {
             <span className="hero-outline-text">{dict.home.prefixNick}</span>
             <span
               data-cursor="interactive"
-              onMouseEnter={() => setHeroHover('nick')}
-              onMouseLeave={() => setHeroHover(null)}
+              onMouseEnter={() => activateHover('nick')}
+              onMouseLeave={scheduleClearHover}
               className="hero-solid-name"
             >
               {PROFILE.nickname.toUpperCase()}

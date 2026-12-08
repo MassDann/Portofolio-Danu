@@ -176,6 +176,18 @@ html[data-theme="dark"] .hero-solid-name::after {
   90% { transform: translate(-3%, 4%); }
 }
 
+/* Pure-CSS failsafe: even if client JS is blocked or delayed, preloader never traps SSR HTML */
+@keyframes preloaderFailsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.preloader-curtain {
+  animation: preloaderFailsafe 420ms ease 1.5s forwards;
+}
+
 /* Rotating circular badge text on About */
 @keyframes slowSpin {
   from { transform: rotate(0deg); }

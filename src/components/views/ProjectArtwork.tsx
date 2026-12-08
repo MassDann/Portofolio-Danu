@@ -115,10 +115,10 @@ export function ProjectArtwork({
 
       {showCenterTitle && (
         <span
-          className="relative z-10 px-8 text-center text-3xl uppercase type-wide-bold tracking-tight sm:text-5xl"
+          className="relative z-10 max-w-[54%] px-4 text-center text-2xl uppercase type-wide-bold leading-tight tracking-tight sm:text-3xl"
           style={{
             color:
-              project.artworkTheme === 'slate' ? 'rgba(243,242,249,0.88)' : p.titleColor,
+              project.artworkTheme === 'slate' ? 'rgba(243,242,249,0.9)' : p.titleColor,
           }}
         >
           {title}
