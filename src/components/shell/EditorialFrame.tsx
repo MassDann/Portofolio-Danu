@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
@@ -109,8 +109,26 @@ function ThemeIcon({ theme }: { theme: 'light' | 'dark' }) {
   );
 }
 
+function subscribeScroll(onStoreChange: () => void): () => void {
+  window.addEventListener('scroll', onStoreChange, { passive: true });
+  return () => window.removeEventListener('scroll', onStoreChange);
+}
+
+function getScrolledSnapshot(): boolean {
+  return window.scrollY > 36;
+}
+
+function getServerScrolledSnapshot(): boolean {
+  return false;
+}
+
 export function EditorialFrame() {
   const pathname = usePathname();
+  const isScrolled = useSyncExternalStore(
+    subscribeScroll,
+    getScrolledSnapshot,
+    getServerScrolledSnapshot,
+  );
   const {
     locale,
     dict,
@@ -125,6 +143,7 @@ export function EditorialFrame() {
 
   const isHome = pathname === '/';
   const showUtilityControls = isHome || isMenuOpen;
+  const showScrolledBar = isScrolled && !isMenuOpen;
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -159,9 +178,15 @@ export function EditorialFrame() {
       </a>
 
       <header
-        className="fixed inset-x-0 top-7 z-40 px-6 pointer-events-none sm:px-12 md:top-16 md:px-20 lg:top-20 lg:px-24 no-print"
+        className={`fixed inset-x-0 z-40 px-6 transition-all duration-300 sm:px-12 md:px-20 lg:px-24 no-print ${
+          showScrolledBar
+            ? 'pointer-events-auto top-0 border-b border-ink/15 bg-page/90 py-2.5 backdrop-blur-md'
+            : 'pointer-events-none top-5 md:top-8 lg:top-10'
+        }`}
         style={{
-          mixBlendMode: 'var(--header-blend)' as React.CSSProperties['mixBlendMode'],
+          mixBlendMode: showScrolledBar
+            ? 'normal'
+            : ('var(--header-blend)' as React.CSSProperties['mixBlendMode']),
         }}
       >
         <div className="flex items-center justify-between">
@@ -186,8 +211,12 @@ export function EditorialFrame() {
             </span>
           </Link>
 
-          <div className="pointer-events-auto flex items-center gap-5 sm:gap-6 text-ink">
-            <div className="flex items-center gap-5 overflow-hidden sm:gap-6">
+          <div className="pointer-events-auto flex items-center gap-4 sm:gap-6 text-ink">
+            <div
+              className={`flex items-center gap-4 overflow-hidden sm:gap-5 ${
+                showUtilityControls ? 'pointer-events-auto' : 'pointer-events-none'
+              }`}
+            >
               <button
                 type="button"
                 onClick={toggleLocale}
@@ -225,8 +254,11 @@ export function EditorialFrame() {
               aria-expanded={isMenuOpen}
               aria-controls="editorial-menu-overlay"
               aria-label={isMenuOpen ? dict.nav.close : dict.nav.menu}
-              className="inline-flex h-12 w-12 items-center justify-center text-ink transition-transform duration-300 hover:scale-105"
+              className="inline-flex min-h-12 items-center gap-2 text-ink transition-transform duration-300 hover:scale-105"
             >
+              <span className="type-wide-medium text-xs lowercase tracking-wide">
+                {isMenuOpen ? dict.nav.closeShort : dict.nav.menuShort}
+              </span>
               <NineDotsMenuIcon open={isMenuOpen} />
             </button>
           </div>
@@ -275,9 +307,8 @@ export function EditorialFrame() {
                             {item.index}
                           </span>
                           <span
-                            className={`menu-wide-link text-5xl uppercase leading-[1.06] tracking-tight sm:text-6xl md:text-[72px] ${
-                              active ? 'opacity-100' : 'opacity-90 group-hover:opacity-100'
-                            }`}
+                            className={`menu-wide-link text-5xl uppercase leading-[1.06] tracking-tight sm:text-6xl md:text-[72px] ${active ? 'opacity-100' : 'opacity-90 group-hover:opacity-100'
+                              }`}
                           >
                             {item.label}
                           </span>

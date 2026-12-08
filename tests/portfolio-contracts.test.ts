@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PROFILE, parseLocale } from '../src/content/profile.ts';
+import fs from 'node:fs';
+import path from 'node:path';
+import { PROFILE, getCertificationById, parseLocale } from '../src/content/profile.ts';
 import { DICTIONARY } from '../src/content/dictionary.ts';
 import { PROJECTS, getAdjacentProject, getProjectBySlug } from '../src/content/projects.ts';
 import { resolveScenePreset } from '../src/lib/scene-presets.ts';
@@ -91,15 +93,64 @@ test('PROFILE and DICTIONARY contain verified CV identity without placeholder to
   assert.ok(PROFILE.education.length >= 2);
   assert.ok(PROFILE.publications.length >= 1);
   assert.equal(PROFILE.certifications.length, 11);
+  const publicDir = path.resolve(process.cwd(), 'public');
+  const portraitPath = path.join(publicDir, PROFILE.photoUrl.replace(/^\//, ''));
+  assert.equal(fs.existsSync(portraitPath), true, `Missing portrait image: ${portraitPath}`);
+  const referencedPreviewFiles = new Set<string>();
+
+  const assertPreviewWebp = (url: string) => {
+    assert.match(url, /^\/certificates\/[a-z0-9-]+\.webp$/);
+    const filePath = path.join(publicDir, url.replace(/^\//, ''));
+    assert.equal(fs.existsSync(filePath), true, `Missing certificate preview file: ${filePath}`);
+    const data = fs.readFileSync(filePath);
+    assert.ok(data.length > 1024, `Preview file unexpectedly small: ${url}`);
+    assert.equal(data.subarray(0, 4).toString('ascii'), 'RIFF', `Invalid RIFF header: ${url}`);
+    assert.equal(data.subarray(8, 12).toString('ascii'), 'WEBP', `Invalid WEBP signature: ${url}`);
+    referencedPreviewFiles.add(path.basename(filePath));
+  };
+
   for (const cert of PROFILE.certifications) {
-    assert.match(cert.url, /^https:\/\/drive\.google\.com\/file\/d\/.+\/view$/);
+    assert.ok(cert.previewPages.length >= 1, `Missing preview pages for ${cert.id}`);
+    for (const pageUrl of cert.previewPages) {
+      assertPreviewWebp(pageUrl);
+    }
     assert.ok(cert.title.id.trim().length > 0);
     assert.ok(cert.title.en.trim().length > 0);
   }
   assert.ok(PROFILE.achievements.length >= 2);
+  for (const achievement of PROFILE.achievements) {
+    if (achievement.certificateId) {
+      assert.ok(
+        getCertificationById(achievement.certificateId),
+        `Unknown achievement certificateId: ${achievement.certificateId}`,
+      );
+    }
+  }
+  for (const project of PROJECTS) {
+    if (project.certificateId) {
+      assert.ok(
+        getCertificationById(project.certificateId),
+        `Unknown project certificateId: ${project.certificateId}`,
+      );
+    }
+    if (project.liveUrl) {
+      assert.doesNotMatch(project.liveUrl, /\.pdf$/i, 'Public project links must not expose raw downloadable PDFs');
+    }
+  }
+
+  const diskCertFiles = fs.readdirSync(path.join(publicDir, 'certificates')).sort();
+  for (const filename of diskCertFiles) {
+    assert.doesNotMatch(filename, /\.(pdf|zip)$/i, `Raw downloadable archive/PDF forbidden in public/certificates: ${filename}`);
+  }
+  assert.deepEqual(diskCertFiles, Array.from(referencedPreviewFiles).sort());
 
   for (const locale of ['id', 'en'] as const) {
     const serialized = JSON.stringify(DICTIONARY[locale]);
     assert.doesNotMatch(serialized, /lorem ipsum|todo|tbd/i);
+    assert.doesNotMatch(serialized, /895-3327|tel:/i, 'Personal phone number must not appear in public copy');
+    assert.doesNotMatch(serialized, /\u2014/, 'Em-dash slop forbidden in DICTIONARY');
   }
+  assert.doesNotMatch(JSON.stringify(PROFILE), /\u2014/, 'Em-dash slop forbidden in PROFILE');
+  assert.doesNotMatch(JSON.stringify(PROJECTS), /\u2014/, 'Em-dash slop forbidden in PROJECTS');
+  assert.doesNotMatch(JSON.stringify(PROFILE.socials), /tel:|phone|895-3327/i);
 });

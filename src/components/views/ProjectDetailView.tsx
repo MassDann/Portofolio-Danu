@@ -6,6 +6,8 @@ import { motion } from 'motion/react';
 import type { PortfolioProject } from '@/content/projects';
 import { usePortfolio } from '@/context/portfolio-context';
 import { ProjectArtwork } from '@/components/views/ProjectArtwork';
+import { BackLink } from '@/components/shell/BackLink';
+import { SiteFooter } from '@/components/shell/SiteFooter';
 
 export function ProjectDetailView({
   project,
@@ -14,7 +16,8 @@ export function ProjectDetailView({
   project: PortfolioProject;
   nextProject?: PortfolioProject;
 }) {
-  const { locale, dict, prefersReducedMotion, setAccentOverride } = usePortfolio();
+  const { locale, dict, prefersReducedMotion, setAccentOverride, openCertificatePreview } =
+    usePortfolio();
   const localized = project.copy[locale];
 
   useEffect(() => {
@@ -37,15 +40,20 @@ export function ProjectDetailView({
         transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
         className="h-[320px] w-full overflow-hidden rounded-b-[48px] sm:h-[440px] md:h-[520px]"
       >
-        <ProjectArtwork project={project} title={localized.title} />
+        <ProjectArtwork
+          project={project}
+          title={localized.title}
+          badge={localized.credentialBadge}
+        />
       </motion.div>
 
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="mt-14"
+        className="mt-7"
       >
+        <BackLink href="/work" label={dict.work.backToWork} className="mb-3" />
         <h1
           id="project-title"
           className="border-b-2 border-ink pb-3 text-3xl uppercase type-wide-bold leading-none text-ink sm:text-[48px]"
@@ -107,8 +115,18 @@ export function ProjectDetailView({
               <p>{localized.outcome}</p>
             </div>
 
-            {(project.liveUrl || project.repoUrl) && (
+            {(project.certificateId || project.liveUrl || project.repoUrl) && (
               <div className="flex flex-wrap gap-6 pt-2">
+                {project.certificateId && (
+                  <button
+                    type="button"
+                    onClick={() => openCertificatePreview(project.certificateId!)}
+                    className="type-wide-medium inline-flex min-h-11 items-center gap-1.5 text-lg lowercase underline underline-offset-4 transition-opacity hover:opacity-75"
+                  >
+                    <span aria-hidden="true">&#8594;</span>
+                    <span>{localized.proofLabel ?? dict.about.viewCertificateLabel}</span>
+                  </button>
+                )}
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
@@ -117,7 +135,7 @@ export function ProjectDetailView({
                     className="type-wide-medium inline-flex min-h-11 items-center gap-1.5 text-lg lowercase"
                   >
                     <span aria-hidden="true">&#8599;</span>
-                    <span>{dict.work.liveLinkLabel}</span>
+                    <span>{localized.proofLabel ?? dict.work.liveLinkLabel}</span>
                   </a>
                 )}
                 {project.repoUrl && (
@@ -171,6 +189,8 @@ export function ProjectDetailView({
             </Link>
           )}
         </div>
+
+        <SiteFooter className="mt-16" />
       </motion.div>
     </article>
   );

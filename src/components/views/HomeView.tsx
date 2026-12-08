@@ -4,11 +4,15 @@ import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import { PROFILE } from '@/content/profile';
+import { PROJECTS } from '@/content/projects';
 import { usePortfolio, type HeroHoverMode } from '@/context/portfolio-context';
+import { ProjectArtwork } from '@/components/views/ProjectArtwork';
+import { SiteFooter } from '@/components/shell/SiteFooter';
 
 export function HomeView() {
-  const { dict, prefersReducedMotion, setHeroHover } = usePortfolio();
+  const { locale, dict, prefersReducedMotion, setHeroHover } = usePortfolio();
   const leaveTimerRef = useRef<number | null>(null);
+  const featuredProjects = PROJECTS.slice(0, 3);
 
   useEffect(() => {
     return () => {
@@ -50,85 +54,181 @@ export function HomeView() {
         };
 
   return (
-    <section
-      aria-labelledby="home-hero-heading"
-      className="flex min-h-dvh w-full flex-col items-center justify-center px-6 py-24 text-center"
-    >
-      <div className="mx-auto w-full max-w-[1040px]">
-        <motion.h1
-          id="home-hero-heading"
-          {...motionProps(0.06)}
-          className="text-[22px] uppercase leading-[1.38] tracking-[0.035em] sm:text-[28px] md:text-[34px] lg:text-[40px] xl:text-[42px]"
-        >
-          <span className="block md:whitespace-nowrap">
-            <span className="hero-outline-text">{dict.home.prefixFull}</span>
-            <button
-              type="button"
-              data-cursor="interactive"
-              onMouseEnter={() => activateHover('full')}
-              onMouseLeave={scheduleClearHover}
-              onFocus={() => activateHover('full')}
-              onBlur={scheduleClearHover}
-              className="hero-solid-name border-0 bg-transparent p-0 uppercase tracking-[inherit]"
-            >
-              {PROFILE.displayName.toUpperCase()}
-            </button>
-          </span>
-          <span className="mt-1 block md:whitespace-nowrap">
-            <span className="hero-outline-text">{dict.home.prefixNick}</span>
-            <button
-              type="button"
-              data-cursor="interactive"
-              onMouseEnter={() => activateHover('nick')}
-              onMouseLeave={scheduleClearHover}
-              onFocus={() => activateHover('nick')}
-              onBlur={scheduleClearHover}
-              className="hero-solid-name border-0 bg-transparent p-0 uppercase tracking-[inherit]"
-            >
-              {PROFILE.nickname.toUpperCase()}
-            </button>
-          </span>
-        </motion.h1>
+    <div className="w-full">
+      {/* Hero Section */}
+      <section
+        aria-labelledby="home-hero-heading"
+        className="flex min-h-[82dvh] w-full flex-col items-center justify-between px-6 pt-28 pb-10 text-center sm:px-12 md:pt-32"
+      >
+        <div aria-hidden="true" className="h-2" />
 
-        <motion.p
-          {...motionProps(0.16)}
-          className="mx-auto mt-5 max-w-xl text-base leading-[1.55] type-body text-ink sm:text-[18px]"
-        >
-          <span className="block">{dict.home.subtitleLine1}</span>
-          <span className="block">{dict.home.subtitleLine2}</span>
-        </motion.p>
+        <div className="mx-auto my-auto w-full max-w-[1080px] py-8">
+          <motion.h1
+            id="home-hero-heading"
+            {...motionProps(0.06)}
+            className="text-[24px] uppercase leading-[1.34] tracking-[0.03em] sm:text-[30px] md:text-[36px] lg:text-[42px] xl:text-[46px]"
+          >
+            <span className="block md:whitespace-nowrap">
+              <span className="hero-outline-text">{dict.home.prefixFull}</span>
+              <button
+                type="button"
+                data-cursor="interactive"
+                onMouseEnter={() => activateHover('full')}
+                onMouseLeave={scheduleClearHover}
+                onFocus={() => activateHover('full')}
+                onBlur={scheduleClearHover}
+                className="hero-solid-name border-0 bg-transparent p-0 uppercase tracking-[inherit]"
+              >
+                {PROFILE.displayName.toUpperCase()}
+              </button>
+            </span>
 
-        <motion.div
-          {...motionProps(0.24)}
-          className="mt-7 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-ink"
-        >
+            <span className="mt-1.5 block md:whitespace-nowrap">
+              <span className="hero-outline-text">{dict.home.prefixNick}</span>
+              <button
+                type="button"
+                data-cursor="interactive"
+                onMouseEnter={() => activateHover('nick')}
+                onMouseLeave={scheduleClearHover}
+                onFocus={() => activateHover('nick')}
+                onBlur={scheduleClearHover}
+                className="hero-solid-name border-0 bg-transparent p-0 uppercase tracking-[inherit]"
+              >
+                {PROFILE.nickname.toUpperCase()}
+              </button>
+            </span>
+          </motion.h1>
+
+          <motion.p
+            {...motionProps(0.16)}
+            className="mx-auto mt-6 max-w-xl text-sm leading-relaxed type-body text-ink-subtle sm:text-base md:text-[17px]"
+          >
+            {dict.home.subtitle}
+          </motion.p>
+
+          <motion.div
+            {...motionProps(0.24)}
+            className="mt-9 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-ink sm:gap-x-14"
+          >
+            <Link
+              href="/work"
+              className="group type-wide-medium inline-flex min-h-11 items-center gap-2.5 border-b-[1.5px] border-ink/40 pb-0.5 text-lg lowercase whitespace-nowrap transition-colors hover:border-ink sm:text-[20px]"
+            >
+              <span
+                aria-hidden="true"
+                className="inline-block transition-transform duration-300 group-hover:translate-x-1"
+              >
+                &#8594;
+              </span>
+              <span>{dict.home.ctaWork}</span>
+            </Link>
+
+            <Link
+              href="/about"
+              className="group type-wide-medium inline-flex min-h-11 items-center gap-2.5 border-b-[1.5px] border-ink/40 pb-0.5 text-lg lowercase whitespace-nowrap transition-colors hover:border-ink sm:text-[20px]"
+            >
+              <span
+                aria-hidden="true"
+                className="inline-block transition-transform duration-300 group-hover:translate-x-1"
+              >
+                &#8594;
+              </span>
+              <span>{dict.home.ctaAbout}</span>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Featured Work Preview Section */}
+      <section
+        id="featured-work"
+        aria-labelledby="featured-work-heading"
+        className="mx-auto w-full max-w-[1060px] px-6 pt-12 pb-20 sm:px-12 lg:px-8"
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b-2 border-ink pb-3">
+          <h2
+            id="featured-work-heading"
+            className="text-2xl uppercase type-wide-bold leading-none text-ink sm:text-[32px]"
+          >
+            {dict.home.featuredHeading}
+          </h2>
+
           <Link
             href="/work"
-            className="group type-wide-medium inline-flex min-h-11 items-center gap-2 text-lg lowercase whitespace-nowrap sm:text-[20px]"
+            className="group type-wide-medium inline-flex min-h-10 items-center gap-2 text-sm lowercase text-ink-subtle transition-colors hover:text-ink sm:text-base"
           >
+            <span>
+              {dict.home.viewAllWorkCta} ({PROJECTS.length})
+            </span>
             <span
               aria-hidden="true"
               className="inline-block transition-transform duration-300 group-hover:translate-x-1"
             >
               &#8594;
             </span>
-            <span>{dict.home.ctaWork}</span>
           </Link>
+        </div>
 
-          <Link
-            href="/about"
-            className="group type-wide-medium inline-flex min-h-11 items-center gap-2 text-lg lowercase whitespace-nowrap sm:text-[20px]"
-          >
-            <span
-              aria-hidden="true"
-              className="inline-block transition-transform duration-300 group-hover:translate-x-1"
-            >
-              &#8594;
-            </span>
-            <span>{dict.home.ctaAbout}</span>
-          </Link>
-        </motion.div>
-      </div>
-    </section>
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {featuredProjects.map((project) => {
+            const localized = project.copy[locale];
+            return (
+              <Link
+                key={project.slug}
+                href={`/work/${project.slug}`}
+                className="group flex flex-col overflow-hidden rounded-[24px] border border-ink/25 bg-page/82 backdrop-blur-md transition-colors hover:border-ink/60"
+              >
+                <div className="h-[176px] w-full shrink-0 overflow-hidden">
+                  <ProjectArtwork
+                    project={project}
+                    title={localized.title}
+                    badge={localized.credentialBadge}
+                    compact
+                  />
+                </div>
+
+                <div className="flex flex-1 flex-col justify-between p-5 text-ink">
+                  <div>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="type-writer text-xs text-ink-subtle">
+                        {project.indexLabel} · {project.year}
+                      </span>
+                      <span className="text-xs type-body text-ink-subtle">
+                        {localized.category}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-2 text-lg lowercase type-wide-bold leading-snug text-ink">
+                      {localized.title}
+                    </h3>
+
+                    <p className="mt-2 text-xs leading-relaxed type-body text-ink-subtle sm:text-sm">
+                      {localized.tagline}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-ink/20 pt-3.5">
+                    <span className="truncate type-writer text-[11px] text-ink-subtle">
+                      {project.stack.slice(0, 3).join(' · ')}
+                    </span>
+                    <span className="type-wide-medium inline-flex shrink-0 items-center gap-1 text-xs lowercase text-ink">
+                      <span>{dict.work.readCaseStudyCta}</span>
+                      <span
+                        aria-hidden="true"
+                        className="inline-block transition-transform duration-300 group-hover:translate-x-0.5"
+                      >
+                        &#8594;
+                      </span>
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+
+        <SiteFooter className="mt-20" />
+      </section>
+    </div>
   );
 }

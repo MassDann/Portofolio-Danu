@@ -23,7 +23,7 @@ The project replaces an earlier single-page dark bento-grid prototype with a gro
 - **Education**:
   - Bina Sarana Informatika University — B.S. Information Technology, 7th Semester, GPA 3.91/4.00 (Sep 2023 – Present)
   - Al Basyariah Vocational High School, Bogor — Computer and Network Engineering (Jul 2018 – Jun 2021)
-- **Primary Contact**: `Rizkyartodanu@gmail.com` | `+62 895-3327-93777` | `github.com/MassDann` | `linkedin.com/in/danu-rizkyarto-0619493a8`
+- **Primary Contact**: `Rizkyartodanu@gmail.com` | `github.com/MassDann` | `linkedin.com/in/danu-rizkyarto-0619493a8`
 
 ## 4. In-Scope Surface
 

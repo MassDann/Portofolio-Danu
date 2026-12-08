@@ -28,6 +28,9 @@ next-env.d.ts
 *.sln
 *.sw?
 
+# Private non-public raw certificate backups (only preview WebP images live in public/certificates/)
+private/
+
 # agentic-senior-core: local backup artifacts
 .agentic-backup/
 

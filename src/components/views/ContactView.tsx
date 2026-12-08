@@ -1,9 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { motion } from 'motion/react';
 import { PROFILE } from '@/content/profile';
 import { usePortfolio } from '@/context/portfolio-context';
+import { BackLink } from '@/components/shell/BackLink';
+import { SiteFooter } from '@/components/shell/SiteFooter';
 
 export function ContactView() {
   const { dict, prefersReducedMotion } = usePortfolio();
@@ -23,88 +26,174 @@ export function ContactView() {
   return (
     <section
       aria-labelledby="contact-heading"
-      className="mx-auto min-h-dvh w-full max-w-[960px] px-6 pt-40 pb-24 sm:px-12 lg:px-0 lg:pt-56"
+      className="mx-auto min-h-dvh w-full max-w-[920px] px-6 pt-20 pb-24 sm:px-12 md:pt-24 lg:px-0 lg:pt-28 xl:pt-[44px]"
     >
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
       >
-        <h1
-          id="contact-heading"
-          className="border-b-2 border-ink pb-3 text-4xl uppercase type-wide-bold leading-none text-ink sm:text-[48px]"
-        >
-          {dict.contact.heading}
-        </h1>
+        <BackLink href="/" label={dict.nav.backLabel} className="mb-3" />
 
-        <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-2">
-          {/* Left MAIL column */}
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:gap-8">
-            <h2 className="shrink-0 text-lg uppercase type-wide-bold text-ink sm:text-[20px]">
-              {dict.contact.mailHeading}
-            </h2>
-            <div className="space-y-2">
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="type-wide-medium inline-flex min-h-11 items-center gap-2 text-lg break-all text-ink sm:text-[20px]"
+        {/* Editorial Title Bar */}
+        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b-2 border-ink pb-3">
+          <h1
+            id="contact-heading"
+            className="text-4xl uppercase type-wide-bold leading-none text-ink sm:text-[48px]"
+          >
+            {dict.contact.heading}
+          </h1>
+          <span className="type-writer text-xs lowercase text-ink-subtle sm:text-sm">
+            {dict.contact.availabilityBadge}
+          </span>
+        </div>
+
+        <p className="mt-5 max-w-[620px] text-sm leading-relaxed type-body text-ink-subtle sm:text-base">
+          {dict.contact.leadCopy}
+        </p>
+
+        {/* Primary Direct Email Focal Row */}
+        <div className="mt-9 border-t-[1.5px] border-ink pt-7 pb-8">
+          <p className="type-writer text-xs uppercase text-ink-subtle">
+            {dict.contact.mailHeading}
+          </p>
+
+          <div className="mt-3 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="group inline-flex min-h-11 items-baseline gap-2.5 text-2xl lowercase type-wide-bold tracking-tight break-all text-ink transition-opacity hover:opacity-80 sm:text-3xl md:text-[38px]"
+            >
+              <span>{PROFILE.email.toLowerCase()}</span>
+              <span
+                aria-hidden="true"
+                className="inline-block text-xl transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:text-2xl"
               >
-                <span aria-hidden="true">&#8599;</span>
-                <span>{PROFILE.email.toLowerCase()}</span>
-              </a>
+                &#8599;
+              </span>
+            </a>
 
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="type-body inline-flex min-h-9 items-center border-b border-ink/60 text-sm lowercase text-ink-subtle transition-colors hover:border-ink hover:text-ink"
-                >
-                  {dict.contact.copyEmailCta}
-                </button>
-                <span
-                  role="status"
-                  aria-live="polite"
-                  className="text-xs type-body text-ink"
-                >
-                  {copyState === 'copied'
-                    ? dict.contact.copiedFeedback
-                    : copyState === 'failed'
-                      ? dict.contact.copyFailedFeedback
-                      : ''}
-                </span>
-              </div>
+            <div className="flex shrink-0 items-center gap-3">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className={`type-wide-medium inline-flex min-h-11 items-center justify-center rounded-full border-[1.5px] px-5 text-sm lowercase transition-colors ${
+                  copyState === 'copied'
+                    ? 'border-ink bg-ink text-page'
+                    : 'border-ink/55 text-ink hover:border-ink hover:bg-ink hover:text-page'
+                }`}
+              >
+                {copyState === 'copied'
+                  ? dict.contact.copiedFeedback
+                  : dict.contact.copyEmailCta}
+              </button>
+              <span
+                role="status"
+                aria-live="polite"
+                className="sr-only"
+              >
+                {copyState === 'copied'
+                  ? dict.contact.copiedFeedback
+                  : copyState === 'failed'
+                    ? dict.contact.copyFailedFeedback
+                    : ''}
+              </span>
             </div>
           </div>
 
-          {/* Right SOCIAL MEDIAS column */}
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:gap-8">
-            <h2 className="shrink-0 text-lg uppercase type-wide-bold text-ink sm:text-[20px]">
-              {dict.contact.socialHeading}
-            </h2>
-            <ul className="space-y-1">
-              {PROFILE.socials.map((social) => (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target={social.href.startsWith('http') ? '_blank' : undefined}
-                    rel={
-                      social.href.startsWith('http')
-                        ? 'noopener noreferrer'
-                        : undefined
-                    }
-                    className="type-wide-medium inline-flex min-h-11 items-center gap-2 text-lg lowercase text-ink sm:text-[20px]"
-                  >
-                    <span aria-hidden="true">&#8599;</span>
-                    <span>{social.label.toLowerCase()}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {copyState === 'failed' && (
+            <p className="mt-2 text-xs type-body text-ink-subtle">
+              {dict.contact.copyFailedFeedback}
+            </p>
+          )}
         </div>
 
-        <p className="mt-14 text-sm type-body text-ink-subtle">
-          {dict.contact.locationNote}
-        </p>
+        {/* Structured Channels & Location Ledger */}
+        <div className="border-t-[1.5px] border-ink">
+          <ul className="divide-y divide-ink/45 border-b border-ink/45">
+            {PROFILE.socials.map((social, idx) => (
+              <li key={social.label}>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-baseline justify-between gap-6 py-5 text-ink transition-opacity hover:opacity-80"
+                >
+                  <span className="flex items-baseline gap-4">
+                    <span className="type-writer text-xs text-ink-subtle">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="text-lg lowercase type-wide-bold sm:text-xl">
+                      {social.label.toLowerCase()}
+                    </span>
+                  </span>
+
+                  <span className="flex items-baseline gap-3">
+                    <span className="type-writer text-xs text-ink-subtle sm:text-sm">
+                      {social.handle}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="text-base transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    >
+                      &#8599;
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+
+            <li className="flex flex-wrap items-baseline justify-between gap-4 py-5 text-ink">
+              <span className="flex items-baseline gap-4">
+                <span className="type-writer text-xs text-ink-subtle">
+                  {String(PROFILE.socials.length + 1).padStart(2, '0')}
+                </span>
+                <span className="text-lg lowercase type-wide-bold sm:text-xl">
+                  {dict.contact.locationHeading.toLowerCase()}
+                </span>
+              </span>
+
+              <span className="flex items-baseline gap-3 text-right">
+                <span className="text-sm type-body text-ink sm:text-base">
+                  {dict.contact.locationNote}
+                </span>
+                <span className="type-writer text-xs text-ink-subtle">
+                  {dict.contact.timezoneLabel}
+                </span>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        {/* Grounded Cross-Navigation */}
+        <div className="mt-10 flex flex-wrap items-center gap-8 text-ink">
+          <Link
+            href="/work"
+            className="group type-wide-medium inline-flex min-h-11 items-center gap-2 text-base lowercase sm:text-lg"
+          >
+            <span
+              aria-hidden="true"
+              className="inline-block transition-transform duration-300 group-hover:translate-x-1"
+            >
+              &#8594;
+            </span>
+            <span>{dict.home.ctaWork}</span>
+          </Link>
+
+          <Link
+            href="/about"
+            className="group type-wide-medium inline-flex min-h-11 items-center gap-2 text-base lowercase sm:text-lg"
+          >
+            <span
+              aria-hidden="true"
+              className="inline-block transition-transform duration-300 group-hover:translate-x-1"
+            >
+              &#8594;
+            </span>
+            <span>{dict.home.ctaAbout}</span>
+          </Link>
+        </div>
+
+        <SiteFooter className="mt-16" />
       </motion.div>
     </section>
   );

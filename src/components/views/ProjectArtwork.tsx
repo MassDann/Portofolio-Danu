@@ -6,40 +6,48 @@ import type { PortfolioProject } from '@/content/projects';
 export function ProjectArtwork({
   project,
   title,
+  badge,
   showCenterTitle = true,
+  compact = false,
 }: {
   project: PortfolioProject;
   title: string;
+  badge?: string;
   showCenterTitle?: boolean;
+  compact?: boolean;
 }) {
   const palettes = {
     slate: {
-      bg: '#425249',
-      blobA: '#a3d9b8',
-      blobB: '#f2e7d5',
-      blobC: '#eb8563',
-      titleColor: '#f0f2ec',
+      bg: '#334139',
+      accentA: '#86be9e',
+      accentB: '#e3e87d',
+      ink: '#f0f2ec',
+      subtle: 'rgba(240, 242, 236, 0.72)',
+      stroke: 'rgba(240, 242, 236, 0.22)',
     },
     teal: {
-      bg: '#5f9c82',
-      blobA: '#f0f2ec',
-      blobB: '#cdebd9',
-      blobC: '#3d705c',
-      titleColor: '#3f7861',
+      bg: '#4d826c',
+      accentA: '#e3e87d',
+      accentB: '#f0f2ec',
+      ink: '#f0f2ec',
+      subtle: 'rgba(240, 242, 236, 0.76)',
+      stroke: 'rgba(240, 242, 236, 0.24)',
     },
     periwinkle: {
-      bg: '#748a99',
-      blobA: '#f0f2ec',
-      blobB: '#e3e87d',
-      blobC: '#4d616e',
-      titleColor: '#334139',
+      bg: '#536775',
+      accentA: '#e3e87d',
+      accentB: '#c9ebd8',
+      ink: '#f0f2ec',
+      subtle: 'rgba(240, 242, 236, 0.76)',
+      stroke: 'rgba(240, 242, 236, 0.22)',
     },
     coral: {
-      bg: '#d98468',
-      blobA: '#f3f5be',
-      blobB: '#f0f2ec',
-      blobC: '#b36147',
-      titleColor: '#334139',
+      bg: '#b8684e',
+      accentA: '#f3f6be',
+      accentB: '#f0f2ec',
+      ink: '#f0f2ec',
+      subtle: 'rgba(240, 242, 236, 0.8)',
+      stroke: 'rgba(240, 242, 236, 0.24)',
     },
   } as const;
 
@@ -47,82 +55,107 @@ export function ProjectArtwork({
 
   return (
     <div
-      className="relative flex h-full w-full items-center justify-center overflow-hidden select-none"
-      style={{ backgroundColor: p.bg }}
+      className="relative flex h-full w-full flex-col justify-between overflow-hidden select-none"
+      style={{
+        backgroundColor: p.bg,
+        color: p.ink,
+        padding: compact ? '24px 28px' : '36px 44px',
+      }}
     >
+      {/* Subtle architectural schematic graphic unique to each project discipline */}
       <svg
-        viewBox="0 0 800 640"
+        viewBox="0 0 800 480"
         preserveAspectRatio="xMidYMid slice"
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-90"
       >
         <defs>
-          <linearGradient id={`grad-a-${project.slug}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor={p.blobA} stopOpacity="0.95" />
-            <stop offset="100%" stopColor={p.blobB} stopOpacity="0.92" />
-          </linearGradient>
-          <linearGradient id={`grad-b-${project.slug}`} x1="100%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor={p.blobC} stopOpacity="0.88" />
-            <stop offset="100%" stopColor={p.blobA} stopOpacity="0.85" />
-          </linearGradient>
+          <radialGradient id={`glow-${project.slug}`} cx="78%" cy="24%" r="58%">
+            <stop offset="0%" stopColor={p.accentA} stopOpacity="0.34" />
+            <stop offset="100%" stopColor={p.bg} stopOpacity="0" />
+          </radialGradient>
         </defs>
+        <rect width="800" height="480" fill={`url(#glow-${project.slug})`} />
 
-        {project.artworkTheme === 'slate' ? (
-          <>
-            <circle cx="370" cy="145" r="44" fill={`url(#grad-a-${project.slug})`} />
-            <path
-              d="M170 250 C240 165, 345 340, 445 275"
-              stroke={`url(#grad-a-${project.slug})`}
-              strokeWidth="62"
-              strokeLinecap="round"
-              fill="none"
-            />
-            <path
-              d="M465 110 C455 245, 610 255, 620 155"
-              stroke="#ffd4a8"
-              strokeWidth="62"
-              strokeLinecap="round"
-              fill="none"
-            />
-            <path
-              d="M210 475 C235 375, 355 385, 365 510"
-              stroke="#d6b4ff"
-              strokeWidth="62"
-              strokeLinecap="round"
-              fill="none"
-            />
-            <path
-              d="M450 415 C425 535, 615 555, 610 405"
-              stroke={`url(#grad-b-${project.slug})`}
-              strokeWidth="64"
-              strokeLinecap="round"
-              fill="none"
-            />
-          </>
-        ) : (
-          <>
-            <circle cx="95" cy="140" r="145" fill={p.blobB} fillOpacity="0.28" />
-            <circle cx="145" cy="590" r="175" fill={p.blobB} fillOpacity="0.24" />
-            <circle cx="760" cy="270" r="150" fill={p.blobB} fillOpacity="0.22" />
-            <path
-              d="M400 135 C525 130, 600 225, 585 335 C570 450, 480 515, 375 505 C265 495, 200 410, 215 300 C230 190, 305 140, 400 135 Z"
-              fill={p.blobA}
-              fillOpacity="0.94"
-            />
-          </>
+        {project.filterGroup === 'web' && project.artworkTheme === 'slate' && (
+          <g stroke={p.stroke} strokeWidth="2" fill="none">
+            <rect x="440" y="64" width="290" height="190" rx="22" />
+            <line x1="440" y1="112" x2="730" y2="112" />
+            <circle cx="470" cy="88" r="6" fill={p.accentA} stroke="none" />
+            <circle cx="492" cy="88" r="6" fill={p.accentB} stroke="none" />
+            <rect x="468" y="138" width="110" height="84" rx="12" stroke={p.accentA} />
+            <rect x="596" y="138" width="106" height="36" rx="10" />
+            <rect x="596" y="186" width="106" height="36" rx="10" />
+            <path d="M510 290 C560 360, 680 360, 740 280" stroke={p.accentA} strokeWidth="14" strokeLinecap="round" opacity="0.45" />
+          </g>
+        )}
+
+        {project.filterGroup === 'web' && project.artworkTheme === 'teal' && (
+          <g stroke={p.stroke} strokeWidth="2" fill="none">
+            <circle cx="615" cy="215" r="132" />
+            <circle cx="615" cy="215" r="88" stroke={p.accentA} strokeDasharray="10 10" />
+            <path d="M560 215 A55 55 0 1 1 670 215" stroke={p.accentA} strokeWidth="18" strokeLinecap="round" opacity="0.55" />
+            <circle cx="615" cy="215" r="22" fill={p.accentB} stroke="none" opacity="0.85" />
+          </g>
+        )}
+
+        {project.filterGroup === 'research' && (
+          <g stroke={p.stroke} strokeWidth="2" fill="none">
+            <line x1="450" y1="320" x2="740" y2="320" />
+            <line x1="450" y1="90" x2="450" y2="320" />
+            <path d="M465 290 Q540 230 605 180 T730 108" stroke={p.accentA} strokeWidth="5" strokeLinecap="round" />
+            <circle cx="495" cy="265" r="8" fill={p.accentB} stroke="none" />
+            <circle cx="555" cy="218" r="9" fill={p.accentA} stroke="none" />
+            <circle cx="620" cy="175" r="8" fill={p.accentB} stroke="none" />
+            <circle cx="690" cy="128" r="10" fill={p.accentA} stroke="none" />
+          </g>
+        )}
+
+        {project.filterGroup === 'infrastructure' && (
+          <g stroke={p.stroke} strokeWidth="2" fill="none">
+            <rect x="465" y="72" width="240" height="58" rx="12" />
+            <rect x="465" y="148" width="240" height="58" rx="12" />
+            <rect x="465" y="224" width="240" height="58" rx="12" />
+            <circle cx="496" cy="101" r="6" fill={p.accentA} stroke="none" />
+            <circle cx="496" cy="177" r="6" fill={p.accentA} stroke="none" />
+            <circle cx="496" cy="253" r="6" fill={p.accentB} stroke="none" />
+            <line x1="525" y1="101" x2="675" y2="101" stroke={p.accentA} strokeWidth="4" strokeLinecap="round" opacity="0.65" />
+            <line x1="525" y1="177" x2="640" y2="177" stroke={p.accentB} strokeWidth="4" strokeLinecap="round" opacity="0.65" />
+            <line x1="525" y1="253" x2="665" y2="253" stroke={p.accentA} strokeWidth="4" strokeLinecap="round" opacity="0.65" />
+          </g>
         )}
       </svg>
 
-      {showCenterTitle && (
-        <span
-          className="relative z-10 max-w-[54%] px-4 text-center text-2xl uppercase type-wide-bold leading-tight tracking-tight sm:text-3xl"
-          style={{
-            color:
-              project.artworkTheme === 'slate' ? 'rgba(243,242,249,0.9)' : p.titleColor,
-          }}
-        >
-          {title}
+      {/* Top row: project index & credential stamp */}
+      <div className="relative z-10 flex items-center justify-between gap-3">
+        <span className="type-writer text-sm" style={{ color: p.subtle }}>
+          {project.indexLabel} / {project.year}
         </span>
+        {badge && (
+          <span
+            className="rounded-full border px-3 py-1 text-[11px] uppercase tracking-wider type-body"
+            style={{
+              borderColor: p.stroke,
+              backgroundColor: 'rgba(20, 26, 22, 0.22)',
+              color: p.ink,
+            }}
+          >
+            {badge}
+          </span>
+        )}
+      </div>
+
+      {/* Bottom display headline */}
+      {showCenterTitle && (
+        <div className="relative z-10 max-w-[85%]">
+          <p
+            className={`uppercase type-wide-bold leading-[1.08] tracking-tight ${
+              compact ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-5xl'
+            }`}
+          >
+            {title}
+          </p>
+        </div>
       )}
     </div>
   );

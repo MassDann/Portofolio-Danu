@@ -6,6 +6,7 @@ import { PersistentShapeStage } from '@/components/canvas/PersistentShapeStage';
 import { PreloaderCurtain } from '@/components/shell/PreloaderCurtain';
 import { EditorialFrame } from '@/components/shell/EditorialFrame';
 import { CustomCursor } from '@/components/shell/CustomCursor';
+import { CertificatePreviewModal } from '@/components/shell/CertificatePreviewModal';
 
 function ShellViewport({ children }: { children: React.ReactNode }) {
   const { isMenuOpen } = usePortfolio();
@@ -17,6 +18,7 @@ function ShellViewport({ children }: { children: React.ReactNode }) {
       <PreloaderCurtain />
       <PersistentShapeStage />
       <EditorialFrame />
+      <CertificatePreviewModal />
       <main
         id="main-content"
         aria-hidden={isMenuOpen || undefined}

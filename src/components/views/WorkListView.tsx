@@ -1,62 +1,153 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'motion/react';
-import { PROJECTS, type PortfolioProject } from '@/content/projects';
+import {
+  PROJECTS,
+  type PortfolioProject,
+  type ProjectFilterGroup,
+} from '@/content/projects';
 import { usePortfolio } from '@/context/portfolio-context';
 import { ProjectArtwork } from '@/components/views/ProjectArtwork';
+import { BackLink } from '@/components/shell/BackLink';
+
+type FilterValue = 'all' | ProjectFilterGroup;
 
 export function WorkListView() {
-  const { locale, dict, prefersReducedMotion, setAccentOverride } = usePortfolio();
-  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
+  const { locale, dict, prefersReducedMotion, setAccentOverride, openCertificatePreview } =
+    usePortfolio();
+  const [activeFilter, setActiveFilter] = useState<FilterValue>('all');
+  const [selectedSlug, setSelectedSlug] = useState<string>(PROJECTS[0]?.slug ?? '');
 
-  const handleEnterProject = (project: PortfolioProject) => {
-    setHoveredSlug(project.slug);
+  const filteredProjects = useMemo(() => {
+    if (activeFilter === 'all') return PROJECTS;
+    return PROJECTS.filter((project) => project.filterGroup === activeFilter);
+  }, [activeFilter]);
+
+  // Always keep a valid active showcase project so the left editorial panel is never empty
+  const activeProject: PortfolioProject | undefined =
+    filteredProjects.find((p) => p.slug === selectedSlug) ?? filteredProjects[0];
+
+  const activateProject = (project: PortfolioProject) => {
+    setSelectedSlug(project.slug);
     setAccentOverride({
       primary: project.accentHex,
       secondary: project.secondaryHex,
     });
   };
 
-  const handleLeaveList = () => {
-    setHoveredSlug(null);
-    setAccentOverride(null);
+  const handleFilterChange = (nextFilter: FilterValue) => {
+    setActiveFilter(nextFilter);
+    const nextList =
+      nextFilter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter((project) => project.filterGroup === nextFilter);
+    if (nextList[0]) {
+      activateProject(nextList[0]);
+    }
   };
 
-  return (
-    <section
-      aria-labelledby="work-heading"
-      onMouseLeave={handleLeaveList}
-      className="min-h-dvh w-full"
-    >
-      {/* Left flush bottom-left cover preview (rounded top-right 48px only) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed bottom-0 left-0 top-[210px] z-20 hidden h-[calc(100dvh-210px)] w-[46vw] max-w-[680px] overflow-hidden rounded-tr-[48px] lg:block"
-      >
-        {PROJECTS.map((project) => {
-          const isActive = hoveredSlug === project.slug;
-          return (
-            <div
-              key={project.slug}
-              className="absolute inset-0 h-full w-full transition-all duration-400 ease-out"
-              style={{
-                opacity: isActive ? 1 : 0,
-                transform: isActive ? 'scale(1)' : 'scale(1.04)',
-              }}
-            >
-              <ProjectArtwork
-                project={project}
-                title={project.copy[locale].title}
-              />
-            </div>
-          );
-        })}
-      </div>
+  const filters: { key: FilterValue; label: string }[] = [
+    { key: 'all', label: dict.work.filterAll },
+    { key: 'web', label: dict.work.filterWeb },
+    { key: 'research', label: dict.work.filterResearch },
+    { key: 'infrastructure', label: dict.work.filterInfra },
+  ];
 
-      {/* Right editorial project index */}
-      <div className="px-6 pt-36 pb-24 sm:px-12 lg:ml-[49vw] lg:mr-16 lg:px-0 lg:pt-56 xl:mr-[132px]">
+  const activeCopy = activeProject?.copy[locale];
+
+  return (
+    <section aria-labelledby="work-heading" className="min-h-dvh w-full">
+      {/* Left ALWAYS-ACTIVE Editorial Spec Showcase (flush bottom-left, rounded-tr-[48px]) */}
+      {activeProject && activeCopy && (
+        <aside
+          aria-label={activeCopy.title}
+          className="fixed bottom-0 left-0 top-[104px] z-20 hidden h-[calc(100dvh-104px)] w-[45vw] max-w-[650px] flex-col overflow-hidden rounded-tr-[48px] border-t-[1.5px] border-r-[1.5px] border-ink/25 bg-page/90 backdrop-blur-md lg:flex"
+        >
+          {/* Upper graphic spec poster */}
+          <div className="h-[38%] w-full shrink-0 overflow-hidden">
+            <ProjectArtwork
+              project={activeProject}
+              title={activeCopy.title}
+              badge={activeCopy.credentialBadge}
+              compact
+            />
+          </div>
+
+          {/* Lower engineering dossier summary */}
+          <div className="flex flex-1 flex-col justify-between gap-3 overflow-y-auto px-7 py-4 text-ink">
+            <div className="space-y-2.5">
+              <p className="text-sm leading-relaxed type-body text-ink sm:text-[15px]">
+                {activeCopy.summary}
+              </p>
+
+              <ul className="space-y-1.5 text-xs leading-relaxed type-body text-ink-subtle sm:text-[13px]">
+                {activeCopy.highlights.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink/55"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {activeProject.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-ink/35 px-2.5 py-0.5 text-[11px] type-body text-ink"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-ink/30 pt-4">
+              <Link
+                href={`/work/${activeProject.slug}`}
+                className="group type-wide-medium inline-flex min-h-10 items-center gap-2 text-base lowercase text-ink"
+              >
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-300 group-hover:translate-x-1"
+                >
+                  &#8594;
+                </span>
+                <span>{dict.work.readCaseStudyCta}</span>
+              </Link>
+
+              {activeProject.certificateId ? (
+                <button
+                  type="button"
+                  onClick={() => openCertificatePreview(activeProject.certificateId!)}
+                  className="type-wide-medium inline-flex min-h-10 items-center gap-1.5 text-sm lowercase text-ink-subtle underline underline-offset-4 transition-colors hover:text-ink"
+                >
+                  <span aria-hidden="true">&#8594;</span>
+                  <span>{activeCopy.proofLabel ?? dict.about.viewCertificateLabel}</span>
+                </button>
+              ) : activeProject.liveUrl ? (
+                <a
+                  href={activeProject.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="type-wide-medium inline-flex min-h-10 items-center gap-1.5 text-sm lowercase text-ink-subtle underline underline-offset-4 transition-colors hover:text-ink"
+                >
+                  <span aria-hidden="true">&#8599;</span>
+                  <span>{activeCopy.proofLabel ?? dict.work.liveLinkLabel}</span>
+                </a>
+              ) : null}
+            </div>
+          </div>
+        </aside>
+      )}
+
+      {/* Right editorial index & filter rail */}
+      <div className="px-6 pt-20 pb-24 sm:px-12 md:pt-24 lg:ml-[48vw] lg:mr-14 lg:px-0 lg:pt-[44px] xl:mr-[120px]">
+        <BackLink href="/" label={dict.nav.backLabel} className="mb-3" />
         <div className="flex items-baseline justify-between border-b-2 border-ink pb-3">
           <h1
             id="work-heading"
@@ -64,15 +155,49 @@ export function WorkListView() {
           >
             {dict.work.heading}
           </h1>
-          <span className="type-writer text-2xl text-ink">{PROJECTS.length}</span>
+          <span className="type-writer text-2xl text-ink">
+            {filteredProjects.length}
+          </span>
         </div>
 
-        {PROJECTS.length === 0 ? (
+        <p className="mt-4 max-w-xl text-sm leading-relaxed type-body text-ink-subtle sm:text-[15px]">
+          {dict.work.subtitle}
+        </p>
+
+        {/* Minimalist category filter strip */}
+        <div
+          role="group"
+          aria-label="Filter projects by category"
+          className="mt-5 flex flex-wrap items-center gap-5 border-b border-ink/40 pb-3"
+        >
+          {filters.map((filter) => {
+            const isCurrent = activeFilter === filter.key;
+            return (
+              <button
+                key={filter.key}
+                type="button"
+                aria-pressed={isCurrent}
+                onClick={() => handleFilterChange(filter.key)}
+                className={`min-h-10 text-sm lowercase transition-all ${
+                  isCurrent
+                    ? 'type-wide-bold text-ink underline decoration-2 underline-offset-8'
+                    : 'type-body text-ink-subtle hover:text-ink'
+                }`}
+              >
+                {filter.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {filteredProjects.length === 0 ? (
           <p className="py-10 text-base text-ink-subtle">{dict.work.emptyState}</p>
         ) : (
           <ul className="divide-y-[1.5px] divide-ink border-b-[1.5px] border-ink">
-            {PROJECTS.map((project, index) => {
+            {filteredProjects.map((project, index) => {
               const localized = project.copy[locale];
+              const isSelected = activeProject?.slug === project.slug;
+
               return (
                 <motion.li
                   key={project.slug}
@@ -80,34 +205,57 @@ export function WorkListView() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
                     delay: prefersReducedMotion ? 0 : 0.05 * index,
-                    duration: 0.38,
+                    duration: 0.36,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  onMouseEnter={() => handleEnterProject(project)}
-                  onPointerEnter={() => handleEnterProject(project)}
+                  onMouseEnter={() => activateProject(project)}
+                  onPointerEnter={() => activateProject(project)}
                 >
                   <Link
                     href={`/work/${project.slug}`}
-                    onMouseEnter={() => handleEnterProject(project)}
-                    onPointerEnter={() => handleEnterProject(project)}
-                    onFocus={() => handleEnterProject(project)}
-                    className="group flex items-baseline justify-between gap-4 py-6 text-ink"
+                    onMouseEnter={() => activateProject(project)}
+                    onPointerEnter={() => activateProject(project)}
+                    onFocus={() => activateProject(project)}
+                    className="group block py-6 text-ink"
                   >
-                    <span className="flex min-w-0 items-baseline overflow-hidden">
-                      <span
-                        aria-hidden="true"
-                        className="inline-block w-0 shrink-0 overflow-hidden pr-0 opacity-0 transition-all duration-300 ease-out group-hover:w-7 group-hover:pr-2 group-hover:opacity-100 group-focus-visible:w-7 group-focus-visible:pr-2 group-focus-visible:opacity-100"
-                      >
-                        &#8594;
+                    <div className="flex items-baseline justify-between gap-4">
+                      <span className="flex min-w-0 items-baseline gap-2.5 overflow-hidden">
+                        <span className="type-writer text-xs text-ink-subtle">
+                          {project.indexLabel}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className={`inline-block shrink-0 overflow-hidden transition-all duration-300 ease-out ${
+                            isSelected
+                              ? 'w-5 opacity-100'
+                              : 'w-0 opacity-0 group-hover:w-5 group-hover:opacity-100'
+                          }`}
+                        >
+                          &#8594;
+                        </span>
+                        <span className="truncate whitespace-nowrap text-xl lowercase type-wide-bold tracking-tight sm:text-[23px]">
+                          {localized.title}
+                        </span>
                       </span>
-                      <span className="truncate whitespace-nowrap text-lg lowercase type-wide-bold tracking-tight sm:text-[22px]">
-                        {localized.title}
-                      </span>
-                    </span>
 
-                    <span className="shrink-0 whitespace-nowrap text-right text-sm type-body text-ink sm:text-[15px]">
-                      {localized.category}
-                    </span>
+                      <span className="shrink-0 whitespace-nowrap text-right text-xs type-body text-ink-subtle sm:text-sm">
+                        {localized.category}
+                      </span>
+                    </div>
+
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 ps-6">
+                      <span className="text-xs type-body text-ink-subtle">
+                        {project.stack.slice(0, 4).join(' / ')}
+                      </span>
+                      <span className="type-writer text-xs text-ink-subtle">
+                        {localized.credentialBadge}
+                      </span>
+                    </div>
+
+                    {/* Mobile inline summary (since left showcase is desktop-only) */}
+                    <p className="mt-2.5 ps-6 text-sm leading-relaxed type-body text-ink lg:hidden">
+                      {localized.tagline}
+                    </p>
                   </Link>
                 </motion.li>
               );

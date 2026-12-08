@@ -31,7 +31,7 @@ export interface AchievementItem {
   title: Record<Locale, string>;
   period: Record<Locale, string>;
   detail: Record<Locale, string>;
-  credentialUrl?: string;
+  certificateId?: string;
 }
 
 export interface CertificationItem {
@@ -40,7 +40,7 @@ export interface CertificationItem {
   issuer: string;
   date: Record<Locale, string>;
   credentialNote: Record<Locale, string>;
-  url: string;
+  previewPages: readonly string[];
 }
 
 export interface SkillGroup {
@@ -61,12 +61,9 @@ export const PROFILE = {
   brandPrimary: 'danu',
   brandSecondary: 'mochamad danu rizkyarto',
   email: 'Rizkyartodanu@gmail.com',
-  phoneDisplay: '+62 895-3327-93777',
-  phoneHref: 'tel:+62895332793777',
+  photoUrl: '/images/danu-portrait.jpg',
   githubUrl: 'https://github.com/MassDann',
   linkedinUrl: 'https://www.linkedin.com/in/danu-rizkyarto-0619493a8',
-  certificationsFolderUrl:
-    'https://drive.google.com/drive/folders/1ezoM_2iteHsmKr01HOQ2m17rlYX8Vd9E?usp=drive_link',
   location: {
     id: 'Depok, Jawa Barat, Indonesia',
     en: 'Depok, West Java, Indonesia',
@@ -83,8 +80,8 @@ export const PROFILE = {
         en: 'September 2023 – Present',
       },
       degree: {
-        id: 'S1 Teknologi Informasi — Semester 7 (Berjalan)',
-        en: "Bachelor's Degree in Information Technology — 7th Semester (In Progress)",
+        id: 'S1 Teknologi Informasi, Semester 7 (Berjalan)',
+        en: "Bachelor's Degree in Information Technology, 7th Semester (In Progress)",
       },
       detail: {
         id: 'IPK: 3.91 / 4.00',
@@ -109,10 +106,10 @@ export const PROFILE = {
   ] satisfies EducationItem[],
   experience: [
     {
-      organization: 'Kementerian Perindustrian (Ministry of Industry)',
+      organization: 'Kementerian Perindustrian RI (Ditjen Industri Agro)',
       role: {
-        id: 'Web Development Intern — Digital Transformation Office (DTO)',
-        en: 'Web Development Intern — Digital Transformation Office (DTO)',
+        id: 'Web Development Intern (SIMAIN)',
+        en: 'Web Development Intern (SIMAIN)',
       },
       period: {
         id: 'Agustus 2026 – November 2026',
@@ -120,12 +117,12 @@ export const PROFILE = {
       },
       highlights: {
         id: [
-          'Mengembangkan aplikasi web internal untuk Digital Transformation Office (DTO) guna mendukung operasional dan inisiatif transformasi digital kementerian.',
-          'Membangun arsitektur backend dengan Laravel dan antarmuka frontend menggunakan React.',
+          'Mengembangkan aplikasi web internal SIMAIN untuk Direktorat Jenderal Industri Agro guna pemantauan statistik industri (PDB, Ekspor–Impor HS Code, Investasi, Konsumsi Energi, IKI, Utilisasi, dan Tenaga Kerja) serta pelaporan kinerja.',
+          'Membangun fitur fullstack dengan Laravel 12, Inertia.js v2, React TypeScript, Tailwind CSS v4, Recharts, TanStack Table, kontrol akses RBAC, serta import/export Excel (PhpSpreadsheet).',
         ],
         en: [
-          'Developed an internal web application for the Digital Transformation Office (DTO) to support internal operations and digital transformation initiatives.',
-          'Built the backend using Laravel and the frontend interface using React.',
+          'Developed SIMAIN, an internal web platform for the Directorate General of Agro Industry covering industrial statistics (GDP, HS-code trade, investments, energy, IKI, utilization, workforce) and performance reporting.',
+          'Engineered fullstack modules with Laravel 12, Inertia.js v2, React TypeScript, Tailwind CSS v4, Recharts, TanStack Table, RBAC access control, and PhpSpreadsheet Excel pipelines.',
         ],
       },
     },
@@ -218,8 +215,8 @@ export const PROFILE = {
     {
       id: 'kemenperin-magang-2026',
       title: {
-        id: 'Sertifikat Magang — Direktorat Jenderal Industri Agro',
-        en: 'Internship Certificate — Directorate General of Agro Industry',
+        id: 'Sertifikat Magang, Direktorat Jenderal Industri Agro',
+        en: 'Internship Certificate, Directorate General of Agro Industry',
       },
       issuer: 'Kementerian Perindustrian Republik Indonesia',
       date: { id: '19 November 2026', en: '19 November 2026' },
@@ -227,13 +224,13 @@ export const PROFILE = {
         id: 'No. 265/IA.1/HM/XI/2026 (Periode 18 Agu – 18 Nov 2026)',
         en: 'No. 265/IA.1/HM/XI/2026 (Term 18 Aug – 18 Nov 2026)',
       },
-      url: 'https://drive.google.com/file/d/1iuIlYU-rzIkcjlDOken-H0UFPEeQfDAK/view',
+      previewPages: ['/certificates/kemenperin-magang-2026.webp'],
     },
     {
       id: 'btn-jakim-2026',
       title: {
-        id: 'Volunteer Certificate of Appreciation — BTN Jakarta International Marathon 2026',
-        en: 'Volunteer Certificate of Appreciation — BTN Jakarta International Marathon 2026',
+        id: 'Volunteer Certificate of Appreciation: BTN Jakarta International Marathon 2026',
+        en: 'Volunteer Certificate of Appreciation: BTN Jakarta International Marathon 2026',
       },
       issuer: 'Bank BTN / Pemprov DKI Jakarta / World Athletics Elite Label',
       date: { id: '13–14 Juni 2026', en: '13–14 June 2026' },
@@ -241,13 +238,13 @@ export const PROFILE = {
         id: 'Monumen Nasional – Gelora Bung Karno',
         en: 'National Monument – Gelora Bung Karno',
       },
-      url: 'https://drive.google.com/file/d/1Wv4oqwEmOxdhZRD4wv9yLs_Jgw0uM_Jn/view',
+      previewPages: ['/certificates/btn-jakim-2026.webp'],
     },
     {
       id: 'opencv-bootcamp-2026',
       title: {
-        id: 'OpenCV Bootcamp — Certificate of Excellence',
-        en: 'OpenCV Bootcamp — Certificate of Excellence',
+        id: 'OpenCV Bootcamp: Certificate of Excellence',
+        en: 'OpenCV Bootcamp: Certificate of Excellence',
       },
       issuer: 'OpenCV University (OpenCV.org)',
       date: { id: '5 April 2026', en: '5 April 2026' },
@@ -255,13 +252,13 @@ export const PROFILE = {
         id: 'Nilai 100% | ID: 53ec372d37f54fb9817d1b13f7f44a08',
         en: 'Grade Earned: 100% | ID: 53ec372d37f54fb9817d1b13f7f44a08',
       },
-      url: 'https://drive.google.com/file/d/1iXXonnRokc6WZQXLLIRJ40bxxYWUNt9J/view',
+      previewPages: ['/certificates/opencv-bootcamp-2026.webp'],
     },
     {
       id: 'himti-psdm-2025',
       title: {
-        id: 'Piagam Penghargaan — Kadiv PSDM DPC Margonda HIMTI UBSI',
-        en: 'Certificate of Appreciation — Head of HRD (PSDM), HIMTI UBSI Margonda',
+        id: 'Piagam Penghargaan: Kadiv PSDM DPC Margonda HIMTI UBSI',
+        en: 'Certificate of Appreciation: Head of HRD (PSDM), HIMTI UBSI Margonda',
       },
       issuer: 'Himpunan Mahasiswa Teknologi Informasi (HIMTI) UBSI',
       date: { id: 'Periode 2025', en: '2025 Term' },
@@ -269,13 +266,13 @@ export const PROFILE = {
         id: 'Kepala Divisi Pengembangan Sumber Daya Manusia',
         en: 'Head of Human Resource Development Division',
       },
-      url: 'https://drive.google.com/file/d/1_zsRaOCM_R1TwUV7bBwefZE_nVDA0DQy/view',
+      previewPages: ['/certificates/himti-psdm-2025.webp'],
     },
     {
       id: 'haki-trash-point-2025',
       title: {
-        id: 'Surat Pencatatan Ciptaan (HaKI) — Aplikasi Web "Trash Point"',
-        en: 'Indonesian Copyright Registration (HaKI) — "Trash Point" Web Application',
+        id: 'Surat Pencatatan Ciptaan (HaKI): Aplikasi Web "Trash Point"',
+        en: 'Indonesian Copyright Registration (HaKI): "Trash Point" Web Application',
       },
       issuer: 'Kementerian Hukum Republik Indonesia (DJKI)',
       date: { id: '6 Agustus 2025', en: '6 August 2025' },
@@ -283,7 +280,10 @@ export const PROFILE = {
         id: 'Permohonan EC002025106317 | Pencatatan 000946578',
         en: 'Application EC002025106317 | Reg. No. 000946578',
       },
-      url: 'https://drive.google.com/file/d/1NXdnSXfr91YMQyxOogglqL-WCiVkWkaQ/view',
+      previewPages: [
+        '/certificates/haki-trash-point-2025-p1.webp',
+        '/certificates/haki-trash-point-2025-p2.webp',
+      ],
     },
     {
       id: 'it-bootcamp-ubsi-2025',
@@ -291,19 +291,19 @@ export const PROFILE = {
         id: 'IT Bootcamp "Software Development For Industry"',
         en: 'IT Bootcamp "Software Development For Industry"',
       },
-      issuer: 'Fakultas Teknik & Informatika — Universitas Bina Sarana Informatika',
+      issuer: 'Fakultas Teknik & Informatika, Universitas Bina Sarana Informatika',
       date: { id: '24–25 Juni 2025', en: '24–25 June 2025' },
       credentialNote: {
         id: '12,5 Jam (Workshop, Project, Presentasi)',
         en: '12.5 Hours (Workshop, Project, Presentation)',
       },
-      url: 'https://drive.google.com/file/d/1mYP202rlRgk_NwJbm5Z_wz8t4GSvZNgn/view',
+      previewPages: ['/certificates/it-bootcamp-ubsi-2025.webp'],
     },
     {
       id: 'it-camp-hmti-2025',
       title: {
-        id: 'Sertifikat Peserta — IT CAMP HMTI UBSI',
-        en: 'Participant Certificate — IT CAMP HMTI UBSI',
+        id: 'Sertifikat Peserta: IT CAMP HMTI UBSI',
+        en: 'Participant Certificate: IT CAMP HMTI UBSI',
       },
       issuer: 'Himpunan Mahasiswa Teknologi Informasi (HMTI) UBSI',
       date: { id: '21–23 Februari 2025', en: '21–23 February 2025' },
@@ -311,13 +311,13 @@ export const PROFILE = {
         id: 'Pelatihan & Penguatan Kompetensi Mahasiswa TI',
         en: 'IT Student Competency & Community Camp',
       },
-      url: 'https://drive.google.com/file/d/1bZ6AEe3FyWNAOKjPi7tEmNvKEUXpcf2E/view',
+      previewPages: ['/certificates/it-camp-hmti-2025.webp'],
     },
     {
       id: 'dts-cloud-ai-2024',
       title: {
-        id: 'DTS Microcredential — Cloud & AI Applications for Digital Business',
-        en: 'DTS Microcredential — Cloud & AI Applications for Digital Business',
+        id: 'DTS Microcredential: Cloud & AI Applications for Digital Business',
+        en: 'DTS Microcredential: Cloud & AI Applications for Digital Business',
       },
       issuer: 'Kementerian Komunikasi dan Digital (KOMDIGI) & Google Indonesia',
       date: { id: '10 Desember 2024', en: '10 December 2024' },
@@ -325,7 +325,17 @@ export const PROFILE = {
         id: 'Nilai 79,2 (Satisfactory) | No. 1969555850-982',
         en: 'Score 79.2 (Satisfactory) | No. 1969555850-982',
       },
-      url: 'https://drive.google.com/file/d/1XRYXWLqESShbdPBR6p5YQzCYJBQYLnRu/view',
+      previewPages: [
+        '/certificates/dts-cloud-ai-2024-p1.webp',
+        '/certificates/dts-cloud-ai-2024-p2.webp',
+        '/certificates/dts-cloud-ai-2024-p3.webp',
+        '/certificates/dts-cloud-ai-2024-p4.webp',
+        '/certificates/dts-cloud-ai-2024-p5.webp',
+        '/certificates/dts-cloud-ai-2024-p6.webp',
+        '/certificates/dts-cloud-ai-2024-p7.webp',
+        '/certificates/dts-cloud-ai-2024-p8.webp',
+        '/certificates/dts-cloud-ai-2024-p9.webp',
+      ],
     },
     {
       id: 'pcap-python-2024',
@@ -336,30 +346,30 @@ export const PROFILE = {
       issuer: 'Cisco Networking Academy & OpenEDG Python Institute',
       date: { id: '19 Juli 2024', en: '19 July 2024' },
       credentialNote: {
-        id: 'Statement of Achievement — Academy UBSI',
-        en: 'Statement of Achievement — UBSI Academy',
+        id: 'Statement of Achievement (Academy UBSI)',
+        en: 'Statement of Achievement (UBSI Academy)',
       },
-      url: 'https://drive.google.com/file/d/114m61icY0JGimCm0vi_bbIc4kXALpDiA/view',
+      previewPages: ['/certificates/pcap-python-2024.webp'],
     },
     {
       id: 'seminar-entrepreneur-2023',
       title: {
-        id: 'E-Certificate Seminar Wajib Entrepreneur — "Entrepreneurship For a Better Future"',
-        en: 'E-Certificate — Mandatory Entrepreneur Seminar: "Entrepreneurship For a Better Future"',
+        id: 'E-Certificate Seminar Wajib Entrepreneur: "Entrepreneurship For a Better Future"',
+        en: 'E-Certificate Mandatory Entrepreneur Seminar: "Entrepreneurship For a Better Future"',
       },
-      issuer: 'BSI Entrepreneur Center — Universitas Bina Sarana Informatika',
+      issuer: 'BSI Entrepreneur Center, Universitas Bina Sarana Informatika',
       date: { id: '17 November 2023', en: '17 November 2023' },
       credentialNote: {
         id: 'Peserta Seminar Kewirausahaan Digital',
         en: 'Digital Entrepreneurship Seminar Participant',
       },
-      url: 'https://drive.google.com/file/d/1-bREQoARJ5J_GJ_Fy0NYrJ_F5HaSvBD1/view',
+      previewPages: ['/certificates/seminar-entrepreneur-2023.webp'],
     },
     {
       id: 'pkkmb-ormik-2023',
       title: {
         id: 'Sertifikat PKKMB / ORMIK UBSI TA 2023/2024',
-        en: 'PKKMB / Academic Orientation Certificate — UBSI 2023/2024',
+        en: 'PKKMB / Academic Orientation Certificate, UBSI 2023/2024',
       },
       issuer: 'Universitas Bina Sarana Informatika',
       date: { id: '25 September 2023', en: '25 September 2023' },
@@ -367,7 +377,7 @@ export const PROFILE = {
         id: 'No. 115/7.03/UBSI/IX/2023',
         en: 'No. 115/7.03/UBSI/IX/2023',
       },
-      url: 'https://drive.google.com/file/d/1vnyNIkpITnVT7gsEHf0ajG7On_0ZvN2p/view',
+      previewPages: ['/certificates/pkkmb-ormik-2023.webp'],
     },
   ] satisfies CertificationItem[],
   achievements: [
@@ -384,7 +394,7 @@ export const PROFILE = {
         id: 'Aplikasi Edukasi dan Pengelolaan Sampah Berbasis Web terdaftar Hak Cipta Program Komputer Indonesia EC002025106317 (No. 000946578); pemegang hak cipta: Universitas Bina Sarana Informatika.',
         en: 'Web-based waste education and management application registered under Indonesian computer program copyright EC002025106317 (No. 000946578); copyright holder: Bina Sarana Informatika University.',
       },
-      credentialUrl: 'https://drive.google.com/file/d/1NXdnSXfr91YMQyxOogglqL-WCiVkWkaQ/view',
+      certificateId: 'haki-trash-point-2025',
     },
     {
       title: {
@@ -399,7 +409,7 @@ export const PROFILE = {
         id: 'Pelatihan intensif 12,5 jam praktik pengembangan perangkat lunak siap industri (FTI UBSI).',
         en: 'Intensive 12.5-hour hands-on training in industry-ready software engineering practices (FTI UBSI).',
       },
-      credentialUrl: 'https://drive.google.com/file/d/1mYP202rlRgk_NwJbm5Z_wz8t4GSvZNgn/view',
+      certificateId: 'it-bootcamp-ubsi-2025',
     },
   ] satisfies AchievementItem[],
   skillGroups: [
@@ -408,7 +418,7 @@ export const PROFILE = {
         id: 'Pemrograman & Web',
         en: 'Programming & Web',
       },
-      items: ['Python', 'PHP', 'JavaScript', 'Laravel', 'React', 'MySQL'],
+      items: ['Python', 'PHP', 'JavaScript', 'TypeScript', 'Laravel', 'Inertia.js', 'React', 'MySQL'],
     },
     {
       label: {
@@ -441,13 +451,12 @@ export const PROFILE = {
       handle: 'danu-rizkyarto',
       href: 'https://www.linkedin.com/in/danu-rizkyarto-0619493a8',
     },
-    {
-      label: 'Phone',
-      handle: '+62 895-3327-93777',
-      href: 'tel:+62895332793777',
-    },
   ] satisfies SocialChannel[],
 } as const;
+
+export function getCertificationById(id: string): CertificationItem | undefined {
+  return PROFILE.certifications.find((cert) => cert.id === id);
+}
 
 export function parseLocale(rawValue: string | null | undefined): Locale {
   return rawValue === 'en' ? 'en' : 'id';

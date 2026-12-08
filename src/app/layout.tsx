@@ -11,13 +11,13 @@ export const metadata: Metadata = {
     template: `${PROFILE.nickname} | %s`,
   },
   description:
-    'Interactive portfolio of Mochamad Danu Rizkyarto (Danu) — Web Developer (Laravel & React), IT Infrastructure & Data Center specialist, and IT undergraduate (GPA 3.91) based in Depok, Indonesia.',
+    'Portfolio of Mochamad Danu Rizkyarto (Danu), Web Developer (Laravel & React), IT Infrastructure & Data Center technician, and IT undergraduate (GPA 3.91) in Depok, Indonesia.',
   authors: [{ name: PROFILE.fullName, url: PROFILE.githubUrl }],
   creator: PROFILE.fullName,
   openGraph: {
     title: `${PROFILE.nickname} / ${PROFILE.fullName}`,
     description:
-      'Interactive 3D portfolio of Mochamad Danu Rizkyarto (Danu) — Laravel, React, Python, and IT Infrastructure.',
+      'Portfolio of Mochamad Danu Rizkyarto (Danu): Laravel, React, Python, and IT Infrastructure.',
     type: 'website',
     locale: 'id_ID',
   },

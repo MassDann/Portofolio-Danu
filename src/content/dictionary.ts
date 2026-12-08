@@ -11,6 +11,9 @@ export interface UiDictionary {
     contact: string;
     menu: string;
     close: string;
+    menuShort: string;
+    closeShort: string;
+    backLabel: string;
     switchLocaleLabel: string;
     switchToDarkLabel: string;
     switchToLightLabel: string;
@@ -19,13 +22,20 @@ export interface UiDictionary {
   home: {
     prefixFull: string;
     prefixNick: string;
-    subtitleLine1: string;
-    subtitleLine2: string;
+    subtitle: string;
     ctaWork: string;
     ctaAbout: string;
+    featuredHeading: string;
+    viewAllWorkCta: string;
   };
   work: {
     heading: string;
+    subtitle: string;
+    filterAll: string;
+    filterWeb: string;
+    filterResearch: string;
+    filterInfra: string;
+    readCaseStudyCta: string;
     emptyState: string;
     backToWork: string;
     categoryLabel: string;
@@ -48,18 +58,25 @@ export interface UiDictionary {
     publicationsHeading: string;
     achievementsHeading: string;
     certificationsHeading: string;
-    openDriveFolderCta: string;
     viewCertificateLabel: string;
+    previewCloseLabel: string;
+    previewPrevPage: string;
+    previewNextPage: string;
+    previewLoading: string;
+    previewError: string;
     skillsHeading: string;
     languagesHeading: string;
     printResumeCta: string;
     contactCta: string;
-    badgeRingText: string;
   };
   contact: {
     heading: string;
+    availabilityBadge: string;
+    leadCopy: string;
     mailHeading: string;
     socialHeading: string;
+    locationHeading: string;
+    timezoneLabel: string;
     copyEmailCta: string;
     copiedFeedback: string;
     copyFailedFeedback: string;
@@ -75,7 +92,7 @@ export interface UiDictionary {
 export const DICTIONARY: Record<Locale, UiDictionary> = {
   id: {
     preloader: {
-      status: 'Materializing shapes ...',
+      status: 'Memuat portofolio...',
     },
     nav: {
       home: 'beranda',
@@ -84,22 +101,32 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       contact: 'kontak',
       menu: 'Buka menu navigasi',
       close: 'Tutup menu navigasi',
+      menuShort: 'menu',
+      closeShort: 'tutup',
+      backLabel: 'kembali',
       switchLocaleLabel: 'Ganti bahasa ke Bahasa Inggris',
       switchToDarkLabel: 'Aktifkan mode gelap',
       switchToLightLabel: 'Aktifkan mode terang',
-      footerCredit: 'Dirancang dan dikodekan oleh Danu',
+      footerCredit: 'Dibuat oleh Danu',
     },
     home: {
       prefixFull: 'HAI, SAYA ',
       prefixNick: 'BIASA DIPANGGIL ',
-      subtitleLine1: 'Pengembang Web (Laravel & React), Infrastruktur TI',
-      subtitleLine2: '& mahasiswa Teknologi Informasi (IPK 3.91)',
-      ctaWork: 'lihat karya saya',
-      ctaAbout: 'lebih lanjut tentang saya',
+      subtitle: 'Pengembang Web (Laravel & React) & Infrastruktur TI · Depok, Indonesia',
+      ctaWork: 'karya terpilih',
+      ctaAbout: 'profil & cv',
+      featuredHeading: 'KARYA UNGGULAN',
+      viewAllWorkCta: 'lihat semua karya',
     },
     work: {
       heading: 'KARYA',
-      emptyState: 'Daftar karya sedang diperbarui.',
+      subtitle: 'Pengembangan web, perangkat lunak terdaftar HKI, riset ML terbitan jurnal, dan infrastruktur TI.',
+      filterAll: 'semua',
+      filterWeb: 'web',
+      filterResearch: 'riset',
+      filterInfra: 'infrastruktur',
+      readCaseStudyCta: 'baca studi kasus',
+      emptyState: 'Tidak ada karya pada kategori ini.',
       backToWork: 'kembali ke karya',
       categoryLabel: 'KATEGORI',
       yearLabel: 'TAHUN',
@@ -116,29 +143,37 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       introParagraph:
         'Halo, saya Mochamad Danu Rizkyarto (biasa dipanggil Danu), mahasiswa S1 Teknologi Informasi semester 7 di Universitas Bina Sarana Informatika (IPK 3.91/4.00) berbasis di Depok, Jawa Barat.',
       detailParagraph:
-        'Berpengalaman mengembangkan aplikasi web internal dengan Laravel dan React saat magang di Digital Transformation Office (DTO) Kementerian Perindustrian, serta memiliki pengalaman lapangan di infrastruktur TI, jaringan LAN, dukungan fiber optik, sistem CCTV, dan data center. Tersertifikasi Python (PCAP) dan OpenCV (100%).',
+        'Berpengalaman mengembangkan aplikasi web internal SIMAIN (Laravel 12, Inertia.js, React TypeScript) untuk Direktorat Jenderal Industri Agro, Kementerian Perindustrian RI, serta memiliki pengalaman lapangan di infrastruktur TI, jaringan LAN, dukungan fiber optik, sistem CCTV, dan data center. Tersertifikasi Python (PCAP) dan OpenCV (100%).',
       experienceHeading: 'PENGALAMAN PROFESIONAL',
       educationHeading: 'PENDIDIKAN',
       leadershipHeading: 'ORGANISASI & RELAWAN',
       publicationsHeading: 'PUBLIKASI ILMIAH',
       achievementsHeading: 'PENCAPAIAN & HKI',
       certificationsHeading: 'SERTIFIKASI & DOKUMEN',
-      openDriveFolderCta: 'buka folder drive',
-      viewCertificateLabel: 'lihat',
+      viewCertificateLabel: 'pratinjau',
+      previewCloseLabel: 'tutup',
+      previewPrevPage: 'halaman sebelumnya',
+      previewNextPage: 'halaman berikutnya',
+      previewLoading: 'memuat pratinjau sertifikat...',
+      previewError: 'pratinjau sertifikat gagal dimuat.',
       skillsHeading: 'KEAHLIAN TEKNIS',
       languagesHeading: 'BAHASA',
       printResumeCta: 'cetak / simpan cv',
       contactCta: 'hubungi saya',
-      badgeRingText: '• laravel & react • it infra • python • depok ',
     },
     contact: {
       heading: 'KONTAK',
-      mailHeading: 'MAIL',
+      availabilityBadge: 'depok, id · terbuka untuk kolaborasi',
+      leadCopy:
+        'Tertarik berdiskusi tentang pengembangan web, infrastruktur TI, atau peluang kerja? Hubungi saya langsung melalui surel.',
+      mailHeading: 'SUREL UTAMA',
       socialHeading: 'KANAL & SOSIAL',
-      copyEmailCta: 'salin',
-      copiedFeedback: 'surel disalin',
-      copyFailedFeedback: 'klik tautan surel langsung',
-      locationNote: 'Depok, Jawa Barat, Indonesia — +62 895-3327-93777',
+      locationHeading: 'DOMISILI',
+      timezoneLabel: 'WIB (UTC+7)',
+      copyEmailCta: 'salin surel',
+      copiedFeedback: 'surel tersalin',
+      copyFailedFeedback: 'klik alamat surel langsung',
+      locationNote: 'Depok, Jawa Barat, Indonesia',
     },
     notFound: {
       heading: 'HALAMAN TIDAK DITEMUKAN',
@@ -148,7 +183,7 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
   },
   en: {
     preloader: {
-      status: 'Materializing shapes ...',
+      status: 'Loading portfolio...',
     },
     nav: {
       home: 'home',
@@ -157,22 +192,32 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       contact: 'contact',
       menu: 'Open navigation menu',
       close: 'Close navigation menu',
+      menuShort: 'menu',
+      closeShort: 'close',
+      backLabel: 'back',
       switchLocaleLabel: 'Switch language to Bahasa Indonesia',
       switchToDarkLabel: 'Switch to dark theme',
       switchToLightLabel: 'Switch to light theme',
-      footerCredit: 'Designed and coded by Danu',
+      footerCredit: 'Built by Danu',
     },
     home: {
       prefixFull: "HEY, I'M ",
       prefixNick: 'BUT YOU CAN CALL ME ',
-      subtitleLine1: 'Web Developer (Laravel & React), IT Infrastructure',
-      subtitleLine2: '& Information Technology undergraduate (GPA 3.91)',
-      ctaWork: 'see my projects',
-      ctaAbout: 'more about me',
+      subtitle: 'Web Developer (Laravel & React) & IT Infrastructure · Depok, Indonesia',
+      ctaWork: 'selected work',
+      ctaAbout: 'about & cv',
+      featuredHeading: 'FEATURED WORK',
+      viewAllWorkCta: 'view all work',
     },
     work: {
       heading: 'WORK',
-      emptyState: 'Selected works are currently being updated.',
+      subtitle: 'Web engineering, registered software copyright, peer-reviewed ML research, and IT infrastructure.',
+      filterAll: 'all',
+      filterWeb: 'web',
+      filterResearch: 'research',
+      filterInfra: 'infrastructure',
+      readCaseStudyCta: 'read case study',
+      emptyState: 'No projects in this category yet.',
       backToWork: 'back to work',
       categoryLabel: 'CATEGORY',
       yearLabel: 'YEAR',
@@ -189,29 +234,37 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       introParagraph:
         "Hello, I'm Mochamad Danu Rizkyarto (Danu), a seventh-semester Information Technology undergraduate at Bina Sarana Informatika University (GPA 3.91/4.00) based in Depok, West Java, Indonesia.",
       detailParagraph:
-        'Experienced in building internal web applications with Laravel and React as an intern at the Ministry of Industry Digital Transformation Office (DTO), backed by hands-on field work in IT infrastructure, LAN deployment, fiber-optic support, CCTV systems, and data center operations. Certified in Python (PCAP) and OpenCV (100%).',
+        'Experienced in developing SIMAIN, an internal web platform (Laravel 12, Inertia.js, React TypeScript) for the Directorate General of Agro Industry at Indonesia’s Ministry of Industry, backed by hands-on field work in IT infrastructure, LAN deployment, fiber-optic support, CCTV systems, and data center operations. Certified in Python (PCAP) and OpenCV (100%).',
       experienceHeading: 'PROFESSIONAL EXPERIENCE',
       educationHeading: 'EDUCATION',
       leadershipHeading: 'ORGANIZATION & VOLUNTEER',
       publicationsHeading: 'PUBLICATIONS',
       achievementsHeading: 'ACHIEVEMENTS & COPYRIGHT',
       certificationsHeading: 'CERTIFICATIONS & CREDENTIALS',
-      openDriveFolderCta: 'open drive folder',
-      viewCertificateLabel: 'view',
+      viewCertificateLabel: 'preview',
+      previewCloseLabel: 'close',
+      previewPrevPage: 'previous page',
+      previewNextPage: 'next page',
+      previewLoading: 'loading certificate preview...',
+      previewError: 'failed to load certificate preview.',
       skillsHeading: 'TECHNICAL SKILLS',
       languagesHeading: 'LANGUAGES',
       printResumeCta: 'print / save resume',
       contactCta: 'get in touch',
-      badgeRingText: '• laravel & react • it infra • python • depok ',
     },
     contact: {
       heading: 'CONTACT',
-      mailHeading: 'MAIL',
+      availabilityBadge: 'depok, id · open for opportunities',
+      leadCopy:
+        'Interested in web engineering, IT infrastructure, or new opportunities? Reach out directly via email.',
+      mailHeading: 'DIRECT EMAIL',
       socialHeading: 'CHANNELS & SOCIALS',
-      copyEmailCta: 'copy',
+      locationHeading: 'BASED IN',
+      timezoneLabel: 'WIB (UTC+7)',
+      copyEmailCta: 'copy email',
       copiedFeedback: 'email copied',
       copyFailedFeedback: 'use the direct mail link',
-      locationNote: 'Depok, West Java, Indonesia — +62 895-3327-93777',
+      locationNote: 'Depok, West Java, Indonesia',
     },
     notFound: {
       heading: 'PAGE NOT FOUND',

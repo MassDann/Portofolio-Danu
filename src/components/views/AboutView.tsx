@@ -5,48 +5,12 @@ import Link from 'next/link';
 import { motion } from 'motion/react';
 import { PROFILE } from '@/content/profile';
 import { usePortfolio } from '@/context/portfolio-context';
-
-function RotatingBadge({ ringText }: { ringText: string }) {
-  return (
-    <div
-      aria-hidden="true"
-      className="relative flex h-[152px] w-[152px] items-center justify-center rounded-full"
-    >
-      <svg
-        viewBox="0 0 160 160"
-        className="spin-badge absolute inset-0 h-full w-full text-ink"
-      >
-        <defs>
-          <path
-            id="about-badge-circle"
-            d="M 80, 80 m -58, 0 a 58,58 0 1,1 116,0 a 58,58 0 1,1 -116,0"
-          />
-        </defs>
-        <text
-          fill="currentColor"
-          fontSize="12.2"
-          letterSpacing="1.4"
-          className="type-body lowercase"
-        >
-          <textPath href="#about-badge-circle">{ringText}</textPath>
-        </text>
-      </svg>
-
-      <div
-        className="flex h-[84px] w-[84px] items-center justify-center rounded-full shadow-inner"
-        style={{
-          background:
-            'radial-gradient(circle at 30% 30%, #e3e87d 0%, #86be9e 52%, #94a8b8 100%)',
-        }}
-      >
-        <span className="type-wide-bold text-sm uppercase text-[#334139]">DR</span>
-      </div>
-    </div>
-  );
-}
+import { BackLink } from '@/components/shell/BackLink';
+import { SiteFooter } from '@/components/shell/SiteFooter';
+import { LanyardCard } from '@/components/views/LanyardCard';
 
 export function AboutView() {
-  const { locale, dict, prefersReducedMotion } = usePortfolio();
+  const { locale, dict, prefersReducedMotion, openCertificatePreview } = usePortfolio();
 
   return (
     <section aria-labelledby="about-heading" className="min-h-dvh w-full">
@@ -55,8 +19,10 @@ export function AboutView() {
         initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
-        className="max-w-[780px] px-6 pt-36 pb-28 sm:px-12 lg:ml-[14vw] lg:mr-[30vw] lg:px-0 lg:pt-52"
+        className="max-w-[780px] px-6 pt-20 pb-28 sm:px-12 md:pt-24 lg:ml-[max(14vw,176px)] lg:mr-[30vw] lg:px-0 lg:pt-[44px]"
       >
+        <BackLink href="/" label={dict.nav.backLabel} className="mb-3" />
+        <LanyardCard variant="mobile" />
         <h1
           id="about-heading"
           className="border-b-2 border-ink pb-3 text-4xl uppercase type-wide-bold leading-none text-ink sm:text-[48px]"
@@ -199,7 +165,7 @@ export function AboutView() {
                 <li key={org.organization}>
                   <p className="type-wide-bold">{org.organization}</p>
                   <p className="type-writer text-xs text-ink-subtle">
-                    {org.role[locale]} &mdash; {org.period[locale]}
+                    {org.role[locale]} · {org.period[locale]}
                   </p>
                   <p className="mt-1 text-ink-subtle">{org.summary[locale]}</p>
                 </li>
@@ -219,16 +185,15 @@ export function AboutView() {
                     {item.period[locale]}
                   </p>
                   <p className="mt-1 text-ink-subtle">{item.detail[locale]}</p>
-                  {item.credentialUrl && (
-                    <a
-                      href={item.credentialUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="type-wide-medium mt-1.5 inline-flex items-center gap-1 text-sm lowercase underline underline-offset-4"
+                  {item.certificateId && (
+                    <button
+                      type="button"
+                      onClick={() => openCertificatePreview(item.certificateId!)}
+                      className="type-wide-medium mt-1.5 inline-flex min-h-10 items-center gap-1.5 text-sm lowercase underline underline-offset-4 transition-opacity hover:opacity-75"
                     >
-                      <span aria-hidden="true">&#8599;</span>
+                      <span aria-hidden="true">&#8594;</span>
                       <span>{dict.about.viewCertificateLabel}</span>
-                    </a>
+                    </button>
                   )}
                 </li>
               ))}
@@ -236,44 +201,31 @@ export function AboutView() {
           </div>
         </div>
 
-        {/* Verified Certifications & Credentials Ledger (Google Drive) */}
+        {/* Verified Certifications & Credentials Ledger (Preview-Only Local Assets) */}
         <div className="mt-14 border-t-[1.5px] border-ink pt-7">
-          <div className="flex flex-wrap items-baseline justify-between gap-4 border-b-[1.5px] border-ink pb-3">
-            <div className="flex items-baseline gap-3">
-              <h2 className="text-lg uppercase type-wide-bold text-ink sm:text-[20px]">
-                {dict.about.certificationsHeading}
-              </h2>
-              <span className="type-writer text-sm text-ink-subtle">
-                {PROFILE.certifications.length}
-              </span>
-            </div>
-
-            <a
-              href={PROFILE.certificationsFolderUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="type-wide-medium inline-flex min-h-10 items-center gap-1.5 text-sm lowercase text-ink underline underline-offset-4 transition-opacity hover:opacity-75 no-print"
-            >
-              <span aria-hidden="true">&#8599;</span>
-              <span>{dict.about.openDriveFolderCta}</span>
-            </a>
+          <div className="flex items-baseline justify-between gap-4 border-b-[1.5px] border-ink pb-3">
+            <h2 className="text-lg uppercase type-wide-bold text-ink sm:text-[20px]">
+              {dict.about.certificationsHeading}
+            </h2>
+            <span className="type-writer text-sm text-ink-subtle">
+              {PROFILE.certifications.length}
+            </span>
           </div>
 
           <ul className="divide-y divide-ink/45 border-b border-ink/45">
             {PROFILE.certifications.map((cert) => (
               <li key={cert.id}>
-                <a
-                  href={cert.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col justify-between gap-2 py-4 text-ink transition-opacity hover:opacity-80 sm:flex-row sm:items-baseline sm:gap-6"
+                <button
+                  type="button"
+                  onClick={() => openCertificatePreview(cert.id)}
+                  className="group flex w-full flex-col justify-between gap-2 py-4 text-left text-ink transition-opacity hover:opacity-80 sm:flex-row sm:items-baseline sm:gap-6"
                 >
                   <div className="min-w-0">
                     <p className="text-sm type-wide-bold leading-snug text-ink sm:text-[15px]">
                       {cert.title[locale]}
                     </p>
                     <p className="mt-0.5 text-xs type-body text-ink-subtle sm:text-sm">
-                      {cert.issuer} &mdash; {cert.credentialNote[locale]}
+                      {cert.issuer} ({cert.credentialNote[locale]})
                     </p>
                   </div>
 
@@ -281,70 +233,20 @@ export function AboutView() {
                     <span className="type-writer text-xs text-ink-subtle">
                       {cert.date[locale]}
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className="text-sm transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    >
-                      &#8599;
+                    <span className="type-wide-medium text-xs lowercase underline underline-offset-4">
+                      {dict.about.viewCertificateLabel}
                     </span>
                   </div>
-                </a>
+                </button>
               </li>
             ))}
           </ul>
         </div>
+
+        <SiteFooter className="mt-16" />
       </motion.div>
 
-      {/* Flush top-right duotone panel (rounded bottom-left 48px only) + rotating circular badge */}
-      <aside
-        aria-label={PROFILE.fullName}
-        className="fixed top-0 right-0 z-10 hidden h-[64vh] w-[24vw] max-w-[360px] lg:block no-print"
-      >
-        <div
-          className="relative h-full w-full overflow-hidden rounded-bl-[48px]"
-          style={{
-            background:
-              'linear-gradient(155deg, #86be9e 0%, #44594d 58%, #28362e 100%)',
-          }}
-        >
-          <svg
-            viewBox="0 0 360 600"
-            preserveAspectRatio="xMidYMid slice"
-            aria-hidden="true"
-            className="h-full w-full opacity-90"
-          >
-            <circle cx="290" cy="120" r="150" fill="#ec8a68" fillOpacity="0.42" />
-            <circle cx="90" cy="480" r="185" fill="#e3e87d" fillOpacity="0.3" />
-            <path
-              d="M95 160 C95 100, 175 100, 175 160 V360 C175 430, 75 430, 75 360 C75 290, 175 290, 175 360"
-              stroke="#f0f2ec"
-              strokeOpacity="0.35"
-              strokeWidth="26"
-              strokeLinecap="round"
-              fill="none"
-            />
-            <path
-              d="M225 410 V275 C225 225, 295 225, 295 275"
-              stroke="#f0f2ec"
-              strokeOpacity="0.3"
-              strokeWidth="26"
-              strokeLinecap="round"
-              fill="none"
-            />
-          </svg>
-
-          <div className="absolute inset-x-8 bottom-8 text-right text-[#f0f2ec]">
-            <p className="type-wide-bold text-xl uppercase tracking-tight">
-              {PROFILE.displayName}
-            </p>
-            <p className="type-body text-xs opacity-85">{PROFILE.location[locale]}</p>
-          </div>
-        </div>
-
-        <div className="pointer-events-none absolute top-24 left-0 -translate-x-1/2">
-          <RotatingBadge ringText={dict.about.badgeRingText} />
-        </div>
-      </aside>
+      <LanyardCard variant="desktop" />
     </section>
   );
 }

@@ -44,6 +44,9 @@ interface PortfolioContextValue {
   setHeroHover: (mode: HeroHoverMode) => void;
   accentOverride: AccentOverride | null;
   setAccentOverride: (override: AccentOverride | null) => void;
+  activeCertificateId: string | null;
+  openCertificatePreview: (certificateId: string) => void;
+  closeCertificatePreview: () => void;
 }
 
 const PortfolioContext = createContext<PortfolioContextValue | null>(null);
@@ -134,6 +137,10 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     path: string;
     override: AccentOverride;
   } | null>(null);
+  const [scopedCertificate, setScopedCertificate] = useState<{
+    path: string;
+    id: string;
+  } | null>(null);
 
   const isMenuOpen = menuOpenOnPath === pathname;
   const isSceneReady = sceneReadySignal || prefersReducedMotion;
@@ -144,6 +151,10 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   const accentOverride =
     scopedAccent && scopedAccent.path === pathname
       ? scopedAccent.override
+      : null;
+  const activeCertificateId =
+    scopedCertificate && scopedCertificate.path === pathname
+      ? scopedCertificate.id
       : null;
 
   useEffect(() => {
@@ -214,6 +225,17 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     [pathname],
   );
 
+  const openCertificatePreview = useCallback(
+    (certificateId: string) => {
+      setScopedCertificate({ path: pathname, id: certificateId });
+    },
+    [pathname],
+  );
+
+  const closeCertificatePreview = useCallback(() => {
+    setScopedCertificate(null);
+  }, []);
+
   const value = useMemo<PortfolioContextValue>(
     () => ({
       locale,
@@ -232,6 +254,9 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       setHeroHover,
       accentOverride,
       setAccentOverride,
+      activeCertificateId,
+      openCertificatePreview,
+      closeCertificatePreview,
     }),
     [
       locale,
@@ -249,6 +274,9 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       setHeroHover,
       accentOverride,
       setAccentOverride,
+      activeCertificateId,
+      openCertificatePreview,
+      closeCertificatePreview,
     ],
   );
 
