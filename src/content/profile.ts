@@ -208,7 +208,7 @@ export const PROFILE = {
     {
       citation:
         'Firdaus, A. W., Danu Rizkyarto, M., & Rachma Putri, R. (2026). Perbandingan Linear Regression, K-NN, dan Naive Bayes untuk Prediksi Kategori BMI. Jurnal Media Informatika, 7(1), 1–7.',
-      doiUrl: 'https://doi.org/10.55338/jumin.v7i1.7842',
+      doiUrl: 'https://ejournal.sisfokomtek.org/index.php/jumin/article/view/7842',
       year: '2026',
     },
   ] satisfies PublicationItem[],

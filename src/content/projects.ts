@@ -139,7 +139,7 @@ export const PROJECTS: readonly PortfolioProject[] = [
     secondaryHex: '#e3e87d',
     artworkTheme: 'periwinkle',
     stack: ['Python', 'Linear Regression', 'K-NN', 'Naive Bayes', 'Data Science'],
-    liveUrl: 'https://doi.org/10.55338/jumin.v7i1.7842',
+    liveUrl: 'https://ejournal.sisfokomtek.org/index.php/jumin/article/view/7842',
     copy: {
       id: {
         title: 'prediksi kategori bmi',
@@ -157,7 +157,7 @@ export const PROJECTS: readonly PortfolioProject[] = [
         outcome:
           'Hasil evaluasi komparatif diterbitkan pada Jurnal Media Informatika Vol. 7(1) tahun 2026.',
         role: 'Co-author & Python Researcher',
-        proofLabel: 'buka jurnal doi',
+        proofLabel: 'buka jurnal',
       },
       en: {
         title: 'bmi ml comparison',
@@ -175,7 +175,7 @@ export const PROJECTS: readonly PortfolioProject[] = [
         outcome:
           'Published reproducible comparative evaluation findings in Jurnal Media Informatika in 2026.',
         role: 'Co-author & Python Researcher',
-        proofLabel: 'open doi paper',
+        proofLabel: 'open journal',
       },
     },
   },

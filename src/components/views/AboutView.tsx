@@ -136,7 +136,7 @@ export function AboutView() {
 
         {/* Publications, Achievements & Leadership */}
         <div className="mt-12 grid grid-cols-1 gap-10 border-t-[1.5px] border-ink pt-7 sm:grid-cols-2">
-          <div>
+          <div className="min-w-0">
             <h2 className="text-lg uppercase type-wide-bold text-ink sm:text-[20px]">
               {dict.about.publicationsHeading}
             </h2>
@@ -148,10 +148,10 @@ export function AboutView() {
                     href={pub.doiUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="type-wide-medium mt-1.5 inline-flex items-center gap-1 text-sm underline underline-offset-4"
+                    className="type-wide-medium mt-1.5 inline-flex min-h-10 items-center gap-1.5 text-sm lowercase underline underline-offset-4 transition-opacity hover:opacity-75"
                   >
                     <span aria-hidden="true">&#8599;</span>
-                    <span>{pub.doiUrl.replace(/^https?:\/\//, '')}</span>
+                    <span>{dict.about.viewCertificateLabel}</span>
                   </a>
                 </li>
               ))}
