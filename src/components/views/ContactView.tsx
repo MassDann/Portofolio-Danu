@@ -29,9 +29,9 @@ export function ContactView() {
       className="mx-auto min-h-dvh w-full max-w-[920px] px-6 pt-20 pb-24 sm:px-12 md:pt-24 lg:px-0 lg:pt-28 xl:pt-[44px]"
     >
       <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
       >
         <BackLink href="/" label={dict.nav.backLabel} className="mb-3" />
 
@@ -122,8 +122,8 @@ export function ContactView() {
                     <span className="type-writer text-xs text-ink-subtle">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
-                    <span className="text-lg lowercase type-wide-bold sm:text-xl">
-                      {social.label.toLowerCase()}
+                    <span className="text-lg type-wide-bold sm:text-xl">
+                      {social.label}
                     </span>
                   </span>
 

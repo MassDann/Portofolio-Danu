@@ -92,10 +92,14 @@ test('PROFILE and DICTIONARY contain verified CV identity without placeholder to
   assert.ok(PROFILE.experience.length >= 3);
   assert.ok(PROFILE.education.length >= 2);
   assert.ok(PROFILE.publications.length >= 1);
-  assert.equal(PROFILE.certifications.length, 11);
+  assert.equal(PROFILE.certifications.length, 7);
+  assert.equal(PROFILE.socials[0]?.handle, '@MassDann');
   const publicDir = path.resolve(process.cwd(), 'public');
   const portraitPath = path.join(publicDir, PROFILE.photoUrl.replace(/^\//, ''));
   assert.equal(fs.existsSync(portraitPath), true, `Missing portrait image: ${portraitPath}`);
+  const cvPath = path.join(publicDir, PROFILE.cvUrl.replace(/^\//, ''));
+  assert.equal(fs.existsSync(cvPath), true, `Missing CV PDF file: ${cvPath}`);
+  assert.equal(fs.readFileSync(cvPath).subarray(0, 5).toString('ascii'), '%PDF-', 'Invalid CV PDF header');
   const referencedPreviewFiles = new Set<string>();
 
   const assertPreviewWebp = (url: string) => {

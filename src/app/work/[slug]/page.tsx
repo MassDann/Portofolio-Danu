@@ -13,6 +13,13 @@ export function generateStaticParams() {
   }));
 }
 
+const TAB_TITLES: Record<string, string> = {
+  'simain-kemenperin': 'SIMAIN Kemenperin',
+  'trash-point-web-app': 'Trash Point',
+  'prediksi-bmi-machine-learning': 'Prediksi Kategori BMI',
+  'infrastruktur-datacenter-lan': 'Infrastruktur & Data Center',
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -21,12 +28,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) {
-    return { title: 'Not Found' };
+    return { title: 'Halaman Tidak Ditemukan' };
   }
 
   return {
-    title: project.copy.en.title,
-    description: project.copy.en.summary,
+    title: TAB_TITLES[project.slug] ?? project.copy.id.title,
+    description: project.copy.id.summary,
   };
 }
 

@@ -7,17 +7,17 @@ import { PortfolioShell } from '@/components/shell/PortfolioShell';
 
 export const metadata: Metadata = {
   title: {
-    default: `${PROFILE.nickname} / ${PROFILE.fullName}`,
-    template: `${PROFILE.nickname} | %s`,
+    default: `${PROFILE.displayName} | Web Developer & Infrastruktur TI`,
+    template: `%s | ${PROFILE.displayName}`,
   },
   description:
-    'Portfolio of Mochamad Danu Rizkyarto (Danu), Web Developer (Laravel & React), IT Infrastructure & Data Center technician, and IT undergraduate (GPA 3.91) in Depok, Indonesia.',
+    'Portofolio Mochamad Danu Rizkyarto (Danu): Pengembang Web Fullstack (Laravel & React), Infrastruktur TI & Data Center, dan mahasiswa S1 Teknologi Informasi (IPK 3.91) di Depok, Indonesia.',
   authors: [{ name: PROFILE.fullName, url: PROFILE.githubUrl }],
   creator: PROFILE.fullName,
   openGraph: {
-    title: `${PROFILE.nickname} / ${PROFILE.fullName}`,
+    title: `${PROFILE.displayName} | Web Developer & Infrastruktur TI`,
     description:
-      'Portfolio of Mochamad Danu Rizkyarto (Danu): Laravel, React, Python, and IT Infrastructure.',
+      'Portofolio Mochamad Danu Rizkyarto (Danu): Laravel, React, Python, dan Infrastruktur TI.',
     type: 'website',
     locale: 'id_ID',
   },

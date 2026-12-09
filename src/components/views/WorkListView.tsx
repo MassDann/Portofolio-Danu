@@ -201,11 +201,11 @@ export function WorkListView() {
               return (
                 <motion.li
                   key={project.slug}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
-                    delay: prefersReducedMotion ? 0 : 0.05 * index,
-                    duration: 0.36,
+                    delay: prefersReducedMotion ? 0 : 0.02 * index,
+                    duration: 0.18,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   onMouseEnter={() => activateProject(project)}

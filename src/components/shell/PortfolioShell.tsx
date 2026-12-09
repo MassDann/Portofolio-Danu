@@ -22,7 +22,7 @@ function ShellViewport({ children }: { children: React.ReactNode }) {
       <main
         id="main-content"
         aria-hidden={isMenuOpen || undefined}
-        className="relative z-10 min-h-dvh w-full transition-opacity duration-300"
+        className="relative z-10 min-h-dvh w-full transition-opacity duration-150"
         style={{
           opacity: isMenuOpen ? 0 : 1,
           pointerEvents: isMenuOpen ? 'none' : 'auto',

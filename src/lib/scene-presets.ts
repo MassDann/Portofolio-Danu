@@ -205,7 +205,7 @@ const PRESETS: Record<FormationKey, ScenePreset> = {
   work: {
     key: 'work',
     cameraPosition: [0, 0, 8.6],
-    blurPx: 52,
+    blurPx: 26,
     canvasOpacity: 0.92,
     primaryAccent: '#86be9e',
     secondaryAccent: '#e3e87d',
@@ -221,7 +221,7 @@ const PRESETS: Record<FormationKey, ScenePreset> = {
   workDetail: {
     key: 'workDetail',
     cameraPosition: [0, 0, 8.8],
-    blurPx: 56,
+    blurPx: 28,
     canvasOpacity: 0.7,
     primaryAccent: '#86be9e',
     secondaryAccent: '#decbb0',
@@ -237,7 +237,7 @@ const PRESETS: Record<FormationKey, ScenePreset> = {
   about: {
     key: 'about',
     cameraPosition: [0, 0, 8.6],
-    blurPx: 48,
+    blurPx: 24,
     canvasOpacity: 0.9,
     primaryAccent: '#86be9e',
     secondaryAccent: '#94a8b8',
@@ -253,7 +253,7 @@ const PRESETS: Record<FormationKey, ScenePreset> = {
   contact: {
     key: 'contact',
     cameraPosition: [0, 0, 8.6],
-    blurPx: 50,
+    blurPx: 25,
     canvasOpacity: 0.9,
     primaryAccent: '#ec8a68',
     secondaryAccent: '#e3e87d',

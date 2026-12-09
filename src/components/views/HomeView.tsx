@@ -44,14 +44,14 @@ export function HomeView() {
     prefersReducedMotion
       ? {}
       : {
-          initial: { opacity: 0, y: 18 },
-          animate: { opacity: 1, y: 0 },
-          transition: {
-            delay,
-            duration: 0.5,
-            ease: [0.22, 1, 0.36, 1] as const,
-          },
-        };
+        initial: { opacity: 0, y: 8 },
+        animate: { opacity: 1, y: 0 },
+        transition: {
+          delay,
+          duration: 0.2,
+          ease: [0.22, 1, 0.36, 1] as const,
+        },
+      };
 
   return (
     <div className="w-full">
@@ -65,7 +65,7 @@ export function HomeView() {
         <div className="mx-auto my-auto w-full max-w-[1080px] py-8">
           <motion.h1
             id="home-hero-heading"
-            {...motionProps(0.06)}
+            {...motionProps(0)}
             className="text-[24px] uppercase leading-[1.34] tracking-[0.03em] sm:text-[30px] md:text-[36px] lg:text-[42px] xl:text-[46px]"
           >
             <span className="block md:whitespace-nowrap">
@@ -99,15 +99,20 @@ export function HomeView() {
             </span>
           </motion.h1>
 
-          <motion.p
-            {...motionProps(0.16)}
-            className="mx-auto mt-6 max-w-xl text-sm leading-relaxed type-body text-ink-subtle sm:text-base md:text-[17px]"
+          <motion.div
+            {...motionProps(0.04)}
+            className="mx-auto mt-6 max-w-2xl space-y-1.5"
           >
-            {dict.home.subtitle}
-          </motion.p>
+            <p className="text-sm leading-relaxed type-wide-medium text-ink sm:text-base md:text-[18px]">
+              {dict.home.subtitle}
+            </p>
+            <p className="type-writer text-xs text-ink-subtle sm:text-[13px]">
+              {dict.home.valueLine}
+            </p>
+          </motion.div>
 
           <motion.div
-            {...motionProps(0.24)}
+            {...motionProps(0.08)}
             className="mt-9 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-ink sm:gap-x-14"
           >
             <Link
@@ -226,6 +231,52 @@ export function HomeView() {
             );
           })}
         </div>
+
+        {/* Skills & Technical Capabilities Section */}
+        <section
+          aria-labelledby="home-skills-heading"
+          className="mt-20 border-t-2 border-ink pt-8"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <h2
+              id="home-skills-heading"
+              className="text-xl uppercase type-wide-bold leading-none text-ink sm:text-[26px]"
+            >
+              {dict.home.skillsHeading}
+            </h2>
+            <span className="type-writer text-xs text-ink-subtle">
+              {PROFILE.skillGroups.length} {locale === 'id' ? 'bidang utama' : 'core areas'}
+            </span>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {PROFILE.skillGroups.map((group, idx) => (
+              <div
+                key={group.label.en}
+                className="border-t border-ink/30 pt-4"
+              >
+                <div className="flex items-baseline gap-2">
+                  <span className="type-writer text-[11px] text-ink-subtle">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="text-sm type-wide-bold text-ink">
+                    {group.label[locale]}
+                  </h3>
+                </div>
+                <ul className="mt-3 flex flex-wrap gap-1.5">
+                  {group.items.map((skill) => (
+                    <li
+                      key={skill}
+                      className="rounded-full border border-ink/30 bg-page/75 px-2.5 py-0.5 text-xs type-body text-ink"
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
 
         <SiteFooter className="mt-20" />
       </section>

@@ -16,9 +16,9 @@ export function AboutView() {
     <section aria-labelledby="about-heading" className="min-h-dvh w-full">
       {/* Left editorial CV column */}
       <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
         className="max-w-[780px] px-6 pt-20 pb-28 sm:px-12 md:pt-24 lg:ml-[max(14vw,176px)] lg:mr-[30vw] lg:px-0 lg:pt-[44px]"
       >
         <BackLink href="/" label={dict.nav.backLabel} className="mb-3" />
@@ -36,9 +36,9 @@ export function AboutView() {
         </div>
 
         <div className="mt-7 flex flex-wrap items-center gap-8 no-print">
-          <button
-            type="button"
-            onClick={() => window.print()}
+          <a
+            href={PROFILE.cvUrl}
+            download="CV-Mochamad-Danu-Rizkyarto.pdf"
             className="group type-wide-medium inline-flex min-h-11 items-center gap-2 text-lg lowercase text-ink sm:text-[20px]"
           >
             <span
@@ -48,7 +48,7 @@ export function AboutView() {
               &#8595;
             </span>
             <span>{dict.about.printResumeCta}</span>
-          </button>
+          </a>
 
           <Link
             href="/contact"

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import { PROFILE } from '@/content/profile';
 import { usePortfolio } from '@/context/portfolio-context';
@@ -124,6 +124,7 @@ function getServerScrolledSnapshot(): boolean {
 
 export function EditorialFrame() {
   const pathname = usePathname();
+  const router = useRouter();
   const isScrolled = useSyncExternalStore(
     subscribeScroll,
     getScrolledSnapshot,
@@ -144,6 +145,18 @@ export function EditorialFrame() {
   const isHome = pathname === '/';
   const showUtilityControls = isHome || isMenuOpen;
   const showScrolledBar = isScrolled && !isMenuOpen;
+
+  useEffect(() => {
+    const routesToPrefetch = ['/', '/work', '/about', '/contact'];
+    const timer = window.setTimeout(() => {
+      for (const route of routesToPrefetch) {
+        if (route !== pathname) {
+          router.prefetch(route);
+        }
+      }
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [pathname, router]);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -178,11 +191,10 @@ export function EditorialFrame() {
       </a>
 
       <header
-        className={`fixed inset-x-0 z-40 px-6 transition-all duration-300 sm:px-12 md:px-20 lg:px-24 no-print ${
-          showScrolledBar
-            ? 'pointer-events-auto top-0 border-b border-ink/15 bg-page/90 py-2.5 backdrop-blur-md'
-            : 'pointer-events-none top-5 md:top-8 lg:top-10'
-        }`}
+        className={`fixed inset-x-0 z-40 px-6 transition-all duration-300 sm:px-12 md:px-20 lg:px-24 no-print ${showScrolledBar
+          ? 'pointer-events-auto top-0 border-b border-ink/15 bg-page/90 py-2.5 backdrop-blur-md'
+          : 'pointer-events-none top-5 md:top-8 lg:top-10'
+          }`}
         style={{
           mixBlendMode: showScrolledBar
             ? 'normal'
@@ -194,28 +206,15 @@ export function EditorialFrame() {
             href="/"
             onClick={() => setIsMenuOpen(false)}
             aria-label={PROFILE.fullName}
-            className="pointer-events-auto inline-flex min-h-11 items-center gap-4 text-ink"
+            className="pointer-events-auto inline-flex min-h-11 items-center text-ink"
           >
             <BubblyMonogramLogo />
-            <span className="hidden overflow-hidden sm:inline-block">
-              <span
-                className="inline-block text-[20px] lowercase tracking-tight transition-transform duration-500 ease-out"
-                style={{
-                  transform: isMenuOpen ? 'translateY(0)' : 'translateY(120%)',
-                }}
-              >
-                <span className="type-wide-medium">{PROFILE.brandPrimary}</span>
-                <span>/</span>
-                <span className="type-body">{PROFILE.brandSecondary}</span>
-              </span>
-            </span>
           </Link>
 
           <div className="pointer-events-auto flex items-center gap-4 sm:gap-6 text-ink">
             <div
-              className={`flex items-center gap-4 overflow-hidden sm:gap-5 ${
-                showUtilityControls ? 'pointer-events-auto' : 'pointer-events-none'
-              }`}
+              className={`flex items-center gap-4 overflow-hidden sm:gap-5 ${showUtilityControls ? 'pointer-events-auto' : 'pointer-events-none'
+                }`}
             >
               <button
                 type="button"
@@ -276,7 +275,7 @@ export function EditorialFrame() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{
-              duration: prefersReducedMotion ? 0.1 : 0.35,
+              duration: prefersReducedMotion ? 0.08 : 0.18,
               ease: [0.22, 1, 0.36, 1],
             }}
             className="fixed inset-0 z-30 flex items-center px-6 sm:px-12 md:px-0 no-print"
@@ -289,11 +288,11 @@ export function EditorialFrame() {
                     return (
                       <motion.li
                         key={item.href}
-                        initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+                        initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{
-                          delay: prefersReducedMotion ? 0 : 0.05 * idx,
-                          duration: 0.4,
+                          delay: prefersReducedMotion ? 0 : 0.02 * idx,
+                          duration: 0.18,
                           ease: [0.22, 1, 0.36, 1],
                         }}
                       >
@@ -320,11 +319,11 @@ export function EditorialFrame() {
               </nav>
 
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
-                  delay: prefersReducedMotion ? 0 : 0.22,
-                  duration: 0.38,
+                  delay: prefersReducedMotion ? 0 : 0.08,
+                  duration: 0.18,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="mt-7 flex flex-wrap items-center gap-6 ps-7 text-ink"
@@ -339,10 +338,12 @@ export function EditorialFrame() {
                         ? 'noopener noreferrer'
                         : undefined
                     }
-                    className="type-wide-medium inline-flex min-h-11 items-center gap-1.5 text-lg lowercase transition-opacity hover:opacity-75"
+                    className="type-wide-medium inline-flex min-h-11 items-center gap-1.5 text-lg transition-opacity hover:opacity-75"
                   >
                     <span aria-hidden="true">&#8599;</span>
-                    <span>{social.label.toLowerCase()}</span>
+                    <span>
+                      {social.label} {social.handle}
+                    </span>
                   </a>
                 ))}
               </motion.div>

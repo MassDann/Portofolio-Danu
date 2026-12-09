@@ -62,6 +62,7 @@ export const PROFILE = {
   brandSecondary: 'mochamad danu rizkyarto',
   email: 'Rizkyartodanu@gmail.com',
   photoUrl: '/images/danu-portrait.jpg',
+  cvUrl: '/cv/CV-Mochamad-Danu-Rizkyarto.pdf',
   githubUrl: 'https://github.com/MassDann',
   linkedinUrl: 'https://www.linkedin.com/in/danu-rizkyarto-0619493a8',
   location: {
@@ -227,20 +228,6 @@ export const PROFILE = {
       previewPages: ['/certificates/kemenperin-magang-2026.webp'],
     },
     {
-      id: 'btn-jakim-2026',
-      title: {
-        id: 'Volunteer Certificate of Appreciation: BTN Jakarta International Marathon 2026',
-        en: 'Volunteer Certificate of Appreciation: BTN Jakarta International Marathon 2026',
-      },
-      issuer: 'Bank BTN / Pemprov DKI Jakarta / World Athletics Elite Label',
-      date: { id: '13–14 Juni 2026', en: '13–14 June 2026' },
-      credentialNote: {
-        id: 'Monumen Nasional – Gelora Bung Karno',
-        en: 'National Monument – Gelora Bung Karno',
-      },
-      previewPages: ['/certificates/btn-jakim-2026.webp'],
-    },
-    {
       id: 'opencv-bootcamp-2026',
       title: {
         id: 'OpenCV Bootcamp: Certificate of Excellence',
@@ -300,20 +287,6 @@ export const PROFILE = {
       previewPages: ['/certificates/it-bootcamp-ubsi-2025.webp'],
     },
     {
-      id: 'it-camp-hmti-2025',
-      title: {
-        id: 'Sertifikat Peserta: IT CAMP HMTI UBSI',
-        en: 'Participant Certificate: IT CAMP HMTI UBSI',
-      },
-      issuer: 'Himpunan Mahasiswa Teknologi Informasi (HMTI) UBSI',
-      date: { id: '21–23 Februari 2025', en: '21–23 February 2025' },
-      credentialNote: {
-        id: 'Pelatihan & Penguatan Kompetensi Mahasiswa TI',
-        en: 'IT Student Competency & Community Camp',
-      },
-      previewPages: ['/certificates/it-camp-hmti-2025.webp'],
-    },
-    {
       id: 'dts-cloud-ai-2024',
       title: {
         id: 'DTS Microcredential: Cloud & AI Applications for Digital Business',
@@ -350,34 +323,6 @@ export const PROFILE = {
         en: 'Statement of Achievement (UBSI Academy)',
       },
       previewPages: ['/certificates/pcap-python-2024.webp'],
-    },
-    {
-      id: 'seminar-entrepreneur-2023',
-      title: {
-        id: 'E-Certificate Seminar Wajib Entrepreneur: "Entrepreneurship For a Better Future"',
-        en: 'E-Certificate Mandatory Entrepreneur Seminar: "Entrepreneurship For a Better Future"',
-      },
-      issuer: 'BSI Entrepreneur Center, Universitas Bina Sarana Informatika',
-      date: { id: '17 November 2023', en: '17 November 2023' },
-      credentialNote: {
-        id: 'Peserta Seminar Kewirausahaan Digital',
-        en: 'Digital Entrepreneurship Seminar Participant',
-      },
-      previewPages: ['/certificates/seminar-entrepreneur-2023.webp'],
-    },
-    {
-      id: 'pkkmb-ormik-2023',
-      title: {
-        id: 'Sertifikat PKKMB / ORMIK UBSI TA 2023/2024',
-        en: 'PKKMB / Academic Orientation Certificate, UBSI 2023/2024',
-      },
-      issuer: 'Universitas Bina Sarana Informatika',
-      date: { id: '25 September 2023', en: '25 September 2023' },
-      credentialNote: {
-        id: 'No. 115/7.03/UBSI/IX/2023',
-        en: 'No. 115/7.03/UBSI/IX/2023',
-      },
-      previewPages: ['/certificates/pkkmb-ormik-2023.webp'],
     },
   ] satisfies CertificationItem[],
   achievements: [
@@ -418,7 +363,32 @@ export const PROFILE = {
         id: 'Pemrograman & Web',
         en: 'Programming & Web',
       },
-      items: ['Python', 'PHP', 'JavaScript', 'TypeScript', 'Laravel', 'Inertia.js', 'React', 'MySQL'],
+      items: [
+        'TypeScript',
+        'JavaScript',
+        'React',
+        'Next.js',
+        'PHP',
+        'Laravel 12',
+        'Inertia.js',
+        'Tailwind CSS',
+        'MySQL',
+        'REST API',
+        'RBAC',
+      ],
+    },
+    {
+      label: {
+        id: 'Data, AI & Riset',
+        en: 'Data, AI & Research',
+      },
+      items: [
+        'Python',
+        'OpenCV',
+        'Machine Learning (K-NN, Naive Bayes, Linear Regression)',
+        'Cloud & AI (DTS)',
+        'PhpSpreadsheet',
+      ],
     },
     {
       label: {
@@ -428,16 +398,24 @@ export const PROFILE = {
       items: [
         'LAN Installation & Troubleshooting',
         'Fiber Optics (Basic)',
-        'CCTV Systems',
         'Server Racks',
+        'CCTV Systems',
+        'POS Hardware & IT Support',
       ],
     },
     {
       label: {
-        id: 'Perangkat & Tools',
-        en: 'Tools',
+        id: 'Perangkat & Alur Kerja',
+        en: 'Tools & Workflow',
       },
-      items: ['Git', 'VS Code', 'Microsoft Office', 'NetBeans', 'Arduino IDE'],
+      items: [
+        'Git & GitHub',
+        'VS Code',
+        'Recharts',
+        'TanStack Table',
+        'Arduino IDE',
+        'Microsoft Office',
+      ],
     },
   ] satisfies SkillGroup[],
   socials: [

@@ -113,9 +113,9 @@ function getBodySnapshot(): HTMLElement {
 function createSeamlessRoundedTubeGeometry(
   curve: THREE.CatmullRomCurve3,
   radius: number,
-  tubularSegments = 76,
-  radialSegments = 36,
-  capRings = 14,
+  tubularSegments = 56,
+  radialSegments = 26,
+  capRings = 10,
 ): THREE.BufferGeometry {
   const frames = curve.computeFrenetFrames(tubularSegments, false);
   const totalRings = capRings + (tubularSegments + 1) + capRings;
@@ -674,19 +674,19 @@ function ShiftingSceneCluster({
     const camX = THREE.MathUtils.damp(
       state.camera.position.x,
       preset.cameraPosition[0],
-      3.4,
+      5.5,
       dt,
     );
     const camY = THREE.MathUtils.damp(
       state.camera.position.y,
       preset.cameraPosition[1],
-      3.4,
+      5.5,
       dt,
     );
     const camZ = THREE.MathUtils.damp(
       state.camera.position.z,
       preset.cameraPosition[2],
-      3.4,
+      5.5,
       dt,
     );
     state.camera.position.set(camX, camY, camZ);
@@ -787,9 +787,10 @@ export function PersistentShapeStage() {
       style={{
         filter: activePreset.blurPx > 0 ? `blur(${activePreset.blurPx}px)` : 'blur(0px)',
         opacity: activePreset.canvasOpacity,
-        transform: activePreset.blurPx > 0 ? 'scale(1.08)' : 'scale(1)',
+        transform: activePreset.blurPx > 0 ? 'scale(1.06)' : 'scale(1)',
+        willChange: 'opacity, transform',
         transition:
-          'filter 650ms cubic-bezier(0.22, 1, 0.36, 1), opacity 550ms ease, transform 650ms cubic-bezier(0.22, 1, 0.36, 1)',
+          'filter 240ms ease-out, opacity 220ms ease-out, transform 260ms ease-out',
       }}
     >
       {webglAvailable === true && (
@@ -798,7 +799,7 @@ export function PersistentShapeStage() {
           fallback={<StaticPastelFallback preset={activePreset} theme={theme} />}
         >
           <Canvas
-            dpr={[1, 1.75]}
+            dpr={[1, 1.35]}
             eventSource={eventRoot ?? undefined}
             eventPrefix="client"
             camera={{ position: [0, 0, 8.6], fov: 42 }}

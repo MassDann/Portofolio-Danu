@@ -18,15 +18,19 @@ export interface UiDictionary {
     switchToDarkLabel: string;
     switchToLightLabel: string;
     footerCredit: string;
+    footerClosingLabel: string;
+    footerChannelsHeading: string;
   };
   home: {
     prefixFull: string;
     prefixNick: string;
     subtitle: string;
+    valueLine: string;
     ctaWork: string;
     ctaAbout: string;
     featuredHeading: string;
     viewAllWorkCta: string;
+    skillsHeading: string;
   };
   work: {
     heading: string;
@@ -62,6 +66,8 @@ export interface UiDictionary {
     previewCloseLabel: string;
     previewPrevPage: string;
     previewNextPage: string;
+    previewZoomIn: string;
+    previewZoomOut: string;
     previewLoading: string;
     previewError: string;
     skillsHeading: string;
@@ -108,15 +114,19 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       switchToDarkLabel: 'Aktifkan mode gelap',
       switchToLightLabel: 'Aktifkan mode terang',
       footerCredit: 'Dibuat oleh Danu',
+      footerClosingLabel: 'TERBUKA UNTUK KOLABORASI & PELUANG KERJA',
+      footerChannelsHeading: 'KANAL',
     },
     home: {
       prefixFull: 'HAI, SAYA ',
       prefixNick: 'BIASA DIPANGGIL ',
-      subtitle: 'Pengembang Web (Laravel & React) & Infrastruktur TI · Depok, Indonesia',
+      subtitle: 'Pengembang Web Fullstack (Laravel & React) dan Infrastruktur TI',
+      valueLine: 'Pengembang SIMAIN Kemenperin RI · Pemegang HKI · IPK 3.91/4.00',
       ctaWork: 'karya terpilih',
       ctaAbout: 'profil & cv',
       featuredHeading: 'KARYA UNGGULAN',
       viewAllWorkCta: 'lihat semua karya',
+      skillsHeading: 'KEAHLIAN & TEKNOLOGI',
     },
     work: {
       heading: 'KARYA',
@@ -154,11 +164,13 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       previewCloseLabel: 'tutup',
       previewPrevPage: 'halaman sebelumnya',
       previewNextPage: 'halaman berikutnya',
+      previewZoomIn: 'perbesar',
+      previewZoomOut: 'perkecil',
       previewLoading: 'memuat pratinjau sertifikat...',
       previewError: 'pratinjau sertifikat gagal dimuat.',
       skillsHeading: 'KEAHLIAN TEKNIS',
       languagesHeading: 'BAHASA',
-      printResumeCta: 'cetak / simpan cv',
+      printResumeCta: 'unduh cv (pdf)',
       contactCta: 'hubungi saya',
     },
     contact: {
@@ -199,15 +211,19 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       switchToDarkLabel: 'Switch to dark theme',
       switchToLightLabel: 'Switch to light theme',
       footerCredit: 'Built by Danu',
+      footerClosingLabel: 'OPEN FOR COLLABORATION & NEW ROLES',
+      footerChannelsHeading: 'CHANNELS',
     },
     home: {
       prefixFull: "HEY, I'M ",
       prefixNick: 'BUT YOU CAN CALL ME ',
-      subtitle: 'Web Developer (Laravel & React) & IT Infrastructure · Depok, Indonesia',
+      subtitle: 'Fullstack Web Developer (Laravel & React) & IT Infrastructure',
+      valueLine: 'SIMAIN Kemenperin RI Developer · Registered Copyright · GPA 3.91/4.00',
       ctaWork: 'selected work',
       ctaAbout: 'about & cv',
       featuredHeading: 'FEATURED WORK',
       viewAllWorkCta: 'view all work',
+      skillsHeading: 'SKILLS & TECHNOLOGIES',
     },
     work: {
       heading: 'WORK',
@@ -245,11 +261,13 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       previewCloseLabel: 'close',
       previewPrevPage: 'previous page',
       previewNextPage: 'next page',
+      previewZoomIn: 'zoom in',
+      previewZoomOut: 'zoom out',
       previewLoading: 'loading certificate preview...',
       previewError: 'failed to load certificate preview.',
       skillsHeading: 'TECHNICAL SKILLS',
       languagesHeading: 'LANGUAGES',
-      printResumeCta: 'print / save resume',
+      printResumeCta: 'download cv (pdf)',
       contactCta: 'get in touch',
     },
     contact: {

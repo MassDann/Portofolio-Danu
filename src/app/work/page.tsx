@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { WorkListView } from '@/components/views/WorkListView';
 
 export const metadata: Metadata = {
-  title: 'Work',
+  title: 'Karya',
   description:
-    'Selected web development (Laravel & React), copyright-registered software, machine learning publication, and IT infrastructure projects by Mochamad Danu Rizkyarto.',
+    'Pilihan proyek pengembangan web (Laravel & React), aplikasi terdaftar HKI, publikasi machine learning, dan infrastruktur TI oleh Mochamad Danu Rizkyarto.',
 };
 
 export default function WorkPage() {

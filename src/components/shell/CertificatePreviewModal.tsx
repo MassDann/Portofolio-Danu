@@ -35,11 +35,13 @@ function drawWatermark(ctx: CanvasRenderingContext2D, width: number, height: num
 function ProtectedCertificateCanvas({
   src,
   alt,
+  zoomed,
   loadingText,
   errorText,
 }: {
   src: string;
   alt: string;
+  zoomed: boolean;
   loadingText: string;
   errorText: string;
 }) {
@@ -62,6 +64,8 @@ function ProtectedCertificateCanvas({
         setStatus('error');
         return;
       }
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       drawWatermark(ctx, canvas.width, canvas.height);
@@ -100,9 +104,9 @@ function ProtectedCertificateCanvas({
         role="img"
         aria-label={alt}
         draggable={false}
-        className={`pointer-events-none max-h-[68vh] w-auto max-w-full rounded-[12px] border border-ink/25 bg-white shadow-sm transition-opacity duration-300 ${
-          status === 'ready' ? 'opacity-100' : 'opacity-0 absolute'
-        }`}
+        className={`pointer-events-none rounded-[12px] border border-ink/25 bg-white shadow-sm transition-all duration-300 ${
+          zoomed ? 'w-[150%] max-w-none' : 'max-h-[75vh] w-auto max-w-full'
+        } ${status === 'ready' ? 'opacity-100' : 'opacity-0 absolute'}`}
       />
 
       {/* Transparent protective shield to block long-press/context-save on touch & desktop */}
@@ -125,6 +129,7 @@ function CertificatePreviewDialog({
 }) {
   const { locale, dict, prefersReducedMotion } = usePortfolio();
   const [pageIndex, setPageIndex] = useState(0);
+  const [zoomed, setZoomed] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const totalPages = certificate.previewPages.length;
@@ -180,7 +185,7 @@ function CertificatePreviewDialog({
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={prefersReducedMotion ? undefined : { opacity: 0, y: 10, scale: 0.98 }}
         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        className="relative flex max-h-[92dvh] w-full max-w-[980px] flex-col overflow-hidden rounded-[24px] border-2 border-ink bg-page text-ink shadow-2xl"
+        className="relative flex max-h-[94dvh] w-full max-w-[1120px] flex-col overflow-hidden rounded-[24px] border-2 border-ink bg-page text-ink shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         {/* Header bar */}
@@ -197,24 +202,35 @@ function CertificatePreviewDialog({
             </p>
           </div>
 
-          <button
-            ref={closeButtonRef}
-            type="button"
-            onClick={onClose}
-            aria-label={dict.about.previewCloseLabel}
-            className="type-wide-medium inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-ink/45 px-4 text-sm lowercase text-ink transition-colors hover:bg-ink hover:text-page"
-          >
-            {dict.about.previewCloseLabel} &times;
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setZoomed((prev) => !prev)}
+              className="type-wide-medium inline-flex min-h-11 items-center justify-center rounded-full border border-ink/45 px-3.5 text-xs lowercase text-ink transition-colors hover:border-ink sm:text-sm"
+            >
+              {zoomed ? dict.about.previewZoomOut : dict.about.previewZoomIn}
+            </button>
+
+            <button
+              ref={closeButtonRef}
+              type="button"
+              onClick={onClose}
+              aria-label={dict.about.previewCloseLabel}
+              className="type-wide-medium inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-ink/45 px-4 text-sm lowercase text-ink transition-colors hover:bg-ink hover:text-page"
+            >
+              {dict.about.previewCloseLabel} &times;
+            </button>
+          </div>
         </div>
 
         {/* Protected preview viewport */}
-        <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-7 sm:py-6">
+        <div className="flex-1 overflow-auto px-4 py-5 sm:px-7 sm:py-6">
           {currentSrc && (
             <ProtectedCertificateCanvas
               key={currentSrc}
               src={currentSrc}
               alt={title}
+              zoomed={zoomed}
               loadingText={dict.about.previewLoading}
               errorText={dict.about.previewError}
             />

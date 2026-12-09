@@ -35,9 +35,9 @@ export function ProjectDetailView({
     >
       {/* Top flush hero cover rounded ONLY on bottom two corners (48px) */}
       <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: -6 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
         className="h-[320px] w-full overflow-hidden rounded-b-[48px] sm:h-[440px] md:h-[520px]"
       >
         <ProjectArtwork
@@ -48,9 +48,9 @@ export function ProjectDetailView({
       </motion.div>
 
       <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ delay: 0.04, duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
         className="mt-7"
       >
         <BackLink href="/work" label={dict.work.backToWork} className="mb-3" />

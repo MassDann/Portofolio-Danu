@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { HomeView } from '@/components/views/HomeView';
 
 export const metadata: Metadata = {
-  title: 'Danu Rizkyarto | Web Developer & IT Infrastructure',
+  title: {
+    absolute: 'Danu Rizkyarto | Web Developer & Infrastruktur TI',
+  },
 };
 
 export default function HomePage() {
