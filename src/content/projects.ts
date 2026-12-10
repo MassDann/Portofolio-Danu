@@ -24,6 +24,7 @@ export interface PortfolioProject {
   accentHex: string;
   secondaryHex: string;
   artworkTheme: ProjectArtworkTheme;
+  previewImage?: string;
   stack: string[];
   liveUrl?: string;
   certificateId?: string;
@@ -40,6 +41,7 @@ export const PROJECTS: readonly PortfolioProject[] = [
     accentHex: '#0E4D3C',
     secondaryHex: '#E8A33D',
     artworkTheme: 'slate',
+    previewImage: '/images/projects/simain-kemenperin.png',
     stack: ['Laravel 12', 'Inertia.js v2', 'React & TypeScript', 'Tailwind CSS v4', 'Recharts', 'PhpSpreadsheet'],
     certificateId: 'kemenperin-magang-2026',
     copy: {
@@ -89,8 +91,10 @@ export const PROJECTS: readonly PortfolioProject[] = [
     accentHex: '#133F32',
     secondaryHex: '#E8A33D',
     artworkTheme: 'teal',
+    previewImage: '/images/projects/trash-point.png',
     stack: ['PHP', 'Laravel', 'JavaScript', 'MySQL', 'Web App'],
     certificateId: 'haki-trash-point-2025',
+    repoUrl: 'https://github.com/MassDann/TrashPoint',
     copy: {
       id: {
         title: 'trash point',
@@ -138,6 +142,7 @@ export const PROJECTS: readonly PortfolioProject[] = [
     accentHex: '#17231E',
     secondaryHex: '#E8A33D',
     artworkTheme: 'periwinkle',
+    previewImage: '/images/projects/prediksi-bmi-jumin.png',
     stack: ['Python', 'Linear Regression', 'K-NN', 'Naive Bayes', 'Data Science'],
     liveUrl: 'https://ejournal.sisfokomtek.org/index.php/jumin/article/view/7842',
     copy: {

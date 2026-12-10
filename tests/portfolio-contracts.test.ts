@@ -131,6 +131,10 @@ test('PROFILE and DICTIONARY contain verified CV identity without placeholder to
     }
   }
   for (const project of PROJECTS) {
+    if (project.previewImage) {
+      const previewImgPath = path.join(publicDir, project.previewImage.replace(/^\//, ''));
+      assert.equal(fs.existsSync(previewImgPath), true, `Missing project preview image: ${previewImgPath}`);
+    }
     if (project.certificateId) {
       assert.ok(
         getCertificationById(project.certificateId),

@@ -54,6 +54,14 @@ export function SiteFooter({ className = '' }: { className?: string }) {
             >
               {copied ? dict.contact.copiedFeedback : dict.contact.copyEmailCta}
             </button>
+            <a
+              href={PROFILE.cvUrl}
+              download="CV-Mochamad-Danu-Rizkyarto.pdf"
+              className="type-wide-medium inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-card px-3.5 text-xs lowercase text-brand transition-colors hover:border-accent"
+            >
+              <span aria-hidden="true" className="text-accent-ink">&#8595;</span>
+              <span>{dict.about.printResumeCta}</span>
+            </a>
             <span className="type-writer text-[11px] text-ink-subtle">
               {PROFILE.location[locale]}
             </span>

@@ -28,8 +28,11 @@ export interface UiDictionary {
     valueLine: string;
     ctaWork: string;
     ctaAbout: string;
+    ctaCv: string;
     featuredHeading: string;
     viewAllWorkCta: string;
+    experienceHeading: string;
+    viewFullProfileCta: string;
     skillsHeading: string;
   };
   work: {
@@ -123,9 +126,12 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       subtitle: 'Pengembang Web Fullstack (Laravel & React) dan Infrastruktur TI',
       valueLine: 'Pengembang SIMAIN Kemenperin RI · Pemegang HKI · IPK 3.91/4.00',
       ctaWork: 'karya terpilih',
-      ctaAbout: 'profil & cv',
+      ctaAbout: 'profil',
+      ctaCv: 'unduh cv (pdf)',
       featuredHeading: 'KARYA UNGGULAN',
       viewAllWorkCta: 'lihat semua karya',
+      experienceHeading: 'PENGALAMAN',
+      viewFullProfileCta: 'lihat riwayat lengkap',
       skillsHeading: 'KEAHLIAN & TEKNOLOGI',
     },
     work: {
@@ -220,9 +226,12 @@ export const DICTIONARY: Record<Locale, UiDictionary> = {
       subtitle: 'Fullstack Web Developer (Laravel & React) & IT Infrastructure',
       valueLine: 'SIMAIN Kemenperin RI Developer · Registered Copyright · GPA 3.91/4.00',
       ctaWork: 'selected work',
-      ctaAbout: 'about & cv',
+      ctaAbout: 'about',
+      ctaCv: 'download cv (pdf)',
       featuredHeading: 'FEATURED WORK',
       viewAllWorkCta: 'view all work',
+      experienceHeading: 'EXPERIENCE',
+      viewFullProfileCta: 'view full profile',
       skillsHeading: 'SKILLS & TECHNOLOGIES',
     },
     work: {

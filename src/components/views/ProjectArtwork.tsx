@@ -53,6 +53,53 @@ export function ProjectArtwork({
 
   const p = palettes[project.artworkTheme];
 
+  if (project.previewImage) {
+    return (
+      <div
+        className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#0F1713] select-none"
+        style={{
+          padding: compact ? '16px 20px' : '28px 36px',
+        }}
+      >
+        {/* Real project screenshot */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={project.previewImage}
+          alt={title}
+          draggable={false}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+
+        {/* Subtle editorial scrim for crisp badge/title legibility without hiding the UI */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0F1713]/55 via-transparent to-[#0F1713]/70"
+        />
+
+        {/* Top row: project index & credential stamp */}
+        <div className="relative z-10 flex items-center justify-between gap-3">
+          <span className="type-writer rounded-full border border-[#F7F3EA]/25 bg-[#0F1713]/70 px-2.5 py-0.5 text-xs text-[#F7F3EA] backdrop-blur-xs">
+            {project.indexLabel} / {project.year}
+          </span>
+          {badge && (
+            <span className="rounded-full border border-[#F7F3EA]/25 bg-[#0F1713]/70 px-3 py-0.5 text-[10px] uppercase tracking-wider type-body text-[#F7F3EA] backdrop-blur-xs">
+              {badge}
+            </span>
+          )}
+        </div>
+
+        {/* Bottom display headline (shown only on full hero cover so compact cards stay clean) */}
+        {showCenterTitle && !compact && (
+          <div className="relative z-10 max-w-[85%]">
+            <p className="uppercase type-wide-bold text-3xl leading-[1.08] tracking-tight text-[#F7F3EA] drop-shadow-sm sm:text-5xl">
+              {title}
+            </p>
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div
       className="relative flex h-full w-full flex-col justify-between overflow-hidden select-none"

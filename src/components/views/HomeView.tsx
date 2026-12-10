@@ -140,6 +140,20 @@ export function HomeView() {
               </span>
               <span>{dict.home.ctaAbout}</span>
             </Link>
+
+            <a
+              href={PROFILE.cvUrl}
+              download="CV-Mochamad-Danu-Rizkyarto.pdf"
+              className="group type-wide-medium inline-flex min-h-11 items-center gap-2 border-b-[1.5px] border-line pb-0.5 text-lg lowercase whitespace-nowrap text-ink transition-colors hover:border-accent sm:text-[20px]"
+            >
+              <span
+                aria-hidden="true"
+                className="inline-block text-accent-ink transition-transform duration-300 group-hover:translate-y-0.5"
+              >
+                &#8595;
+              </span>
+              <span>{dict.home.ctaCv}</span>
+            </a>
           </motion.div>
         </div>
       </section>
@@ -231,6 +245,59 @@ export function HomeView() {
             );
           })}
         </div>
+
+        {/* Compact Experience Summary Section */}
+        <section
+          aria-labelledby="home-experience-heading"
+          className="mt-20 border-t-2 border-brand pt-8"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <h2
+              id="home-experience-heading"
+              className="text-xl uppercase type-wide-bold leading-none text-brand sm:text-[26px]"
+            >
+              {dict.home.experienceHeading}
+            </h2>
+            <Link
+              href="/about"
+              className="group type-wide-medium inline-flex min-h-9 items-center gap-1.5 text-sm lowercase text-ink-subtle transition-colors hover:text-brand"
+            >
+              <span>{dict.home.viewFullProfileCta}</span>
+              <span
+                aria-hidden="true"
+                className="inline-block text-accent-ink transition-transform duration-300 group-hover:translate-x-1"
+              >
+                &#8594;
+              </span>
+            </Link>
+          </div>
+
+          <ol className="mt-5 divide-y divide-line border-t border-b border-line">
+            {PROFILE.experience.map((exp, idx) => (
+              <li
+                key={`${exp.organization}-${exp.period.en}`}
+                className="flex flex-col justify-between gap-1.5 py-4 sm:flex-row sm:items-baseline sm:gap-6"
+              >
+                <div className="flex min-w-0 items-baseline gap-3.5">
+                  <span className="type-writer shrink-0 text-xs text-accent-ink">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm type-wide-bold text-ink sm:text-base">
+                      {exp.organization}
+                    </p>
+                    <p className="text-xs type-body text-ink-subtle sm:text-sm">
+                      {exp.role[locale]}
+                    </p>
+                  </div>
+                </div>
+                <span className="type-writer shrink-0 pl-7 text-xs text-ink-subtle sm:pl-0 sm:text-right">
+                  {exp.period[locale]}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         {/* Skills & Technical Capabilities Section */}
         <section
