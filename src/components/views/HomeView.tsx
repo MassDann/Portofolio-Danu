@@ -117,11 +117,11 @@ export function HomeView() {
           >
             <Link
               href="/work"
-              className="group type-wide-medium inline-flex min-h-11 items-center gap-2.5 border-b-[1.5px] border-ink/40 pb-0.5 text-lg lowercase whitespace-nowrap transition-colors hover:border-ink sm:text-[20px]"
+              className="group type-wide-medium inline-flex min-h-11 items-center gap-2.5 border-b-2 border-accent pb-0.5 text-lg lowercase whitespace-nowrap text-brand transition-colors hover:text-ink sm:text-[20px]"
             >
               <span
                 aria-hidden="true"
-                className="inline-block transition-transform duration-300 group-hover:translate-x-1"
+                className="inline-block text-accent-ink transition-transform duration-300 group-hover:translate-x-1"
               >
                 &#8594;
               </span>
@@ -130,11 +130,11 @@ export function HomeView() {
 
             <Link
               href="/about"
-              className="group type-wide-medium inline-flex min-h-11 items-center gap-2.5 border-b-[1.5px] border-ink/40 pb-0.5 text-lg lowercase whitespace-nowrap transition-colors hover:border-ink sm:text-[20px]"
+              className="group type-wide-medium inline-flex min-h-11 items-center gap-2.5 border-b-[1.5px] border-line pb-0.5 text-lg lowercase whitespace-nowrap text-ink transition-colors hover:border-accent sm:text-[20px]"
             >
               <span
                 aria-hidden="true"
-                className="inline-block transition-transform duration-300 group-hover:translate-x-1"
+                className="inline-block text-brand transition-transform duration-300 group-hover:translate-x-1 group-hover:text-accent-ink"
               >
                 &#8594;
               </span>
@@ -150,24 +150,24 @@ export function HomeView() {
         aria-labelledby="featured-work-heading"
         className="mx-auto w-full max-w-[1060px] px-6 pt-12 pb-20 sm:px-12 lg:px-8"
       >
-        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b-2 border-ink pb-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b-2 border-brand pb-3">
           <h2
             id="featured-work-heading"
-            className="text-2xl uppercase type-wide-bold leading-none text-ink sm:text-[32px]"
+            className="text-2xl uppercase type-wide-bold leading-none text-brand sm:text-[32px]"
           >
             {dict.home.featuredHeading}
           </h2>
 
           <Link
             href="/work"
-            className="group type-wide-medium inline-flex min-h-10 items-center gap-2 text-sm lowercase text-ink-subtle transition-colors hover:text-ink sm:text-base"
+            className="group type-wide-medium inline-flex min-h-10 items-center gap-2 text-sm lowercase text-ink-subtle transition-colors hover:text-brand sm:text-base"
           >
             <span>
               {dict.home.viewAllWorkCta} ({PROJECTS.length})
             </span>
             <span
               aria-hidden="true"
-              className="inline-block transition-transform duration-300 group-hover:translate-x-1"
+              className="inline-block text-accent-ink transition-transform duration-300 group-hover:translate-x-1"
             >
               &#8594;
             </span>
@@ -181,7 +181,7 @@ export function HomeView() {
               <Link
                 key={project.slug}
                 href={`/work/${project.slug}`}
-                className="group flex flex-col overflow-hidden rounded-[24px] border border-ink/25 bg-page/82 backdrop-blur-md transition-colors hover:border-ink/60"
+                className="surface-card group flex flex-col overflow-hidden rounded-[24px] border border-line bg-card transition-colors hover:border-accent"
               >
                 <div className="h-[176px] w-full shrink-0 overflow-hidden">
                   <ProjectArtwork
@@ -212,11 +212,11 @@ export function HomeView() {
                     </p>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-ink/20 pt-3.5">
+                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-line pt-3.5">
                     <span className="truncate type-writer text-[11px] text-ink-subtle">
                       {project.stack.slice(0, 3).join(' · ')}
                     </span>
-                    <span className="type-wide-medium inline-flex shrink-0 items-center gap-1 text-xs lowercase text-ink">
+                    <span className="type-wide-medium inline-flex shrink-0 items-center gap-1 text-xs lowercase text-brand group-hover:text-accent-ink">
                       <span>{dict.work.readCaseStudyCta}</span>
                       <span
                         aria-hidden="true"
@@ -235,12 +235,12 @@ export function HomeView() {
         {/* Skills & Technical Capabilities Section */}
         <section
           aria-labelledby="home-skills-heading"
-          className="mt-20 border-t-2 border-ink pt-8"
+          className="mt-20 border-t-2 border-brand pt-8"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <h2
               id="home-skills-heading"
-              className="text-xl uppercase type-wide-bold leading-none text-ink sm:text-[26px]"
+              className="text-xl uppercase type-wide-bold leading-none text-brand sm:text-[26px]"
             >
               {dict.home.skillsHeading}
             </h2>
@@ -253,13 +253,13 @@ export function HomeView() {
             {PROFILE.skillGroups.map((group, idx) => (
               <div
                 key={group.label.en}
-                className="border-t border-ink/30 pt-4"
+                className="border-t border-line pt-4"
               >
                 <div className="flex items-baseline gap-2">
-                  <span className="type-writer text-[11px] text-ink-subtle">
+                  <span className="type-writer text-[11px] text-accent-ink">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="text-sm type-wide-bold text-ink">
+                  <h3 className="text-sm type-wide-bold text-brand">
                     {group.label[locale]}
                   </h3>
                 </div>
@@ -267,7 +267,7 @@ export function HomeView() {
                   {group.items.map((skill) => (
                     <li
                       key={skill}
-                      className="rounded-full border border-ink/30 bg-page/75 px-2.5 py-0.5 text-xs type-body text-ink"
+                      className="rounded-full border border-line bg-chip px-2.5 py-0.5 text-xs type-body text-ink"
                     >
                       {skill}
                     </li>

@@ -20,7 +20,7 @@ export function SiteFooter({ className = '' }: { className?: string }) {
 
   return (
     <footer
-      className={`no-print w-full border-t-2 border-ink pt-10 pb-10 text-ink ${className}`}
+      className={`no-print w-full border-t-2 border-brand pt-10 pb-10 text-ink ${className}`}
     >
       {/* Balanced 2-column studio footer: direct email left, channels right */}
       <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
@@ -31,12 +31,12 @@ export function SiteFooter({ className = '' }: { className?: string }) {
 
           <a
             href={`mailto:${PROFILE.email}`}
-            className="group mt-3 inline-flex max-w-full items-baseline gap-2 text-xl lowercase type-wide-bold tracking-tight break-all text-ink transition-opacity hover:opacity-75 sm:text-2xl lg:text-[28px]"
+            className="group mt-3 inline-flex max-w-full items-baseline gap-2 text-xl lowercase type-wide-bold tracking-tight break-all text-brand transition-opacity hover:opacity-80 sm:text-2xl lg:text-[28px]"
           >
             <span>{PROFILE.email.toLowerCase()}</span>
             <span
               aria-hidden="true"
-              className="inline-block shrink-0 text-lg transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              className="inline-block shrink-0 text-lg text-accent-ink transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             >
               &#8599;
             </span>
@@ -48,8 +48,8 @@ export function SiteFooter({ className = '' }: { className?: string }) {
               onClick={handleCopyEmail}
               className={`type-wide-medium inline-flex min-h-9 items-center rounded-full border px-3.5 text-xs lowercase transition-colors ${
                 copied
-                  ? 'border-ink bg-ink text-page'
-                  : 'border-ink/40 text-ink-subtle hover:border-ink hover:text-ink'
+                  ? 'border-[#0B4F3A] bg-[#0B4F3A] text-[#F8F6F0]'
+                  : 'border-line bg-chip text-ink hover:border-accent'
               }`}
             >
               {copied ? dict.contact.copiedFeedback : dict.contact.copyEmailCta}
@@ -94,7 +94,7 @@ export function SiteFooter({ className = '' }: { className?: string }) {
       </div>
 
       {/* Minimal bottom copyright row */}
-      <div className="mt-9 flex flex-wrap items-center justify-between gap-2 border-t border-ink/25 pt-5">
+      <div className="mt-9 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-5">
         <p className="type-writer text-xs text-ink-subtle">
           &copy; 2026 {PROFILE.fullName}
         </p>

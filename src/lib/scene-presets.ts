@@ -44,17 +44,16 @@ export interface ScenePreset {
   ];
 }
 
-// Matcha Porcelain & Olive Graphite ceramic glaze gradients (Light Mode)
+// Restrained two-tone palette: Deep Forest Green & Warm Amber only (70/20/10 hierarchy)
 export const LIGHT_GRADIENTS = {
-  eucalyptusMint: ['#86be9e', '#c9ebd8'] as const,
-  sandOat: ['#decbb0', '#f3e9d8'] as const,
-  persimmonCoral: ['#ec8a68', '#f7c5b0'] as const,
-  yuzuLime: ['#e3e87d', '#f3f6be'] as const,
-  mistSlate: ['#94a8b8', '#d3dfe8'] as const,
+  forestDeep: ['#0E4D3C', '#216A55'] as const,
+  forestSoft: ['#165C49', '#2E7A63'] as const,
+  amberWarm: ['#E8A33D', '#F2C06B'] as const,
 } as const;
 
-// Deep Moss Obsidian specular vinyl finish (Dark Mode)
-export const DARK_OBSIDIAN: readonly [string, string] = ['#181e1a', '#29332c'];
+// Dark mode two-tone specular finish: Deep Forest Obsidian & Muted Amber
+export const DARK_OBSIDIAN: readonly [string, string] = ['#142820', '#244A3A'];
+export const DARK_AMBER: readonly [string, string] = ['#5E4018', '#996A27'];
 
 interface ShapeTransform {
   position: [number, number, number];
@@ -81,11 +80,11 @@ function makeShapes(
       rotation: transforms[0].rotation,
       scale: transforms[0].scale,
       opacity: transforms[0].opacity ?? 1,
-      lightColors: LIGHT_GRADIENTS.eucalyptusMint,
+      lightColors: LIGHT_GRADIENTS.forestDeep,
       darkColors: DARK_OBSIDIAN,
       wobbleOffset: 0.72,
       floatSpeed: 0.85,
-      floatAmplitude: transforms[0].floatAmplitude ?? 0.12,
+      floatAmplitude: transforms[0].floatAmplitude ?? 0.1,
     },
     {
       id: 'bubble-r-leg',
@@ -94,11 +93,11 @@ function makeShapes(
       rotation: transforms[1].rotation,
       scale: transforms[1].scale,
       opacity: transforms[1].opacity ?? 1,
-      lightColors: LIGHT_GRADIENTS.sandOat,
-      darkColors: DARK_OBSIDIAN,
+      lightColors: LIGHT_GRADIENTS.amberWarm,
+      darkColors: DARK_AMBER,
       wobbleOffset: 1.05,
       floatSpeed: 1.0,
-      floatAmplitude: transforms[1].floatAmplitude ?? 0.13,
+      floatAmplitude: transforms[1].floatAmplitude ?? 0.1,
     },
     {
       id: 'bubble-r-bowl',
@@ -107,11 +106,11 @@ function makeShapes(
       rotation: transforms[2].rotation,
       scale: transforms[2].scale,
       opacity: transforms[2].opacity ?? 1,
-      lightColors: LIGHT_GRADIENTS.persimmonCoral,
+      lightColors: LIGHT_GRADIENTS.forestSoft,
       darkColors: DARK_OBSIDIAN,
       wobbleOffset: 0.64,
       floatSpeed: 0.82,
-      floatAmplitude: transforms[2].floatAmplitude ?? 0.12,
+      floatAmplitude: transforms[2].floatAmplitude ?? 0.1,
     },
     {
       id: 'bubble-d-bowl',
@@ -120,11 +119,11 @@ function makeShapes(
       rotation: transforms[3].rotation,
       scale: transforms[3].scale,
       opacity: transforms[3].opacity ?? 1,
-      lightColors: LIGHT_GRADIENTS.yuzuLime,
-      darkColors: DARK_OBSIDIAN,
+      lightColors: LIGHT_GRADIENTS.amberWarm,
+      darkColors: DARK_AMBER,
       wobbleOffset: 0.82,
       floatSpeed: 0.78,
-      floatAmplitude: transforms[3].floatAmplitude ?? 0.12,
+      floatAmplitude: transforms[3].floatAmplitude ?? 0.1,
     },
     {
       id: 'bubble-r-stem',
@@ -133,45 +132,45 @@ function makeShapes(
       rotation: transforms[4].rotation,
       scale: transforms[4].scale,
       opacity: transforms[4].opacity ?? 1,
-      lightColors: LIGHT_GRADIENTS.mistSlate,
+      lightColors: LIGHT_GRADIENTS.forestDeep,
       darkColors: DARK_OBSIDIAN,
       wobbleOffset: 0.68,
       floatSpeed: 0.9,
-      floatAmplitude: transforms[4].floatAmplitude ?? 0.13,
+      floatAmplitude: transforms[4].floatAmplitude ?? 0.1,
     },
   ];
 }
 
 const PRESETS: Record<FormationKey, ScenePreset> = {
-  // Default Home: the 5 exact pieces of DR float organically around all 4 corners + top center
+  // Default Home: restrained two-tone shapes framing far outer corners, clear of hero text
   home: {
     key: 'home',
-    cameraPosition: [0, 0, 8.6],
+    cameraPosition: [0, 0, 8.8],
     blurPx: 0,
-    canvasOpacity: 1,
-    primaryAccent: '#86be9e',
-    secondaryAccent: '#ec8a68',
+    canvasOpacity: 0.34,
+    primaryAccent: '#0E4D3C',
+    secondaryAccent: '#E8A33D',
     shapes: makeShapes([
-      // Top-left eucalyptus vertical/diagonal pill rod
-      { position: [-4.85, 2.75, 0.2], rotation: [0.12, 0.18, -0.68], scale: 1.42 },
-      // Top-center warm sand plump rounded capsule pebble
-      { position: [0.0, 3.25, -0.2], rotation: [0.14, 0.22, 1.48], scale: 1.38 },
-      // Top-right persimmon glossy arch
-      { position: [4.65, 2.38, 0.12], rotation: [0.16, -0.26, -2.35], scale: 1.65 },
-      // Bottom-left yuzu sweeping semicircle bowl
-      { position: [-4.32, -2.68, 0.2], rotation: [-0.12, 0.2, 1.18], scale: 1.35 },
-      // Bottom-right mist-slate chunky rod
-      { position: [4.42, -2.55, 0.25], rotation: [0.14, -0.22, 0.52], scale: 1.4 },
+      // Far top-left forest green pill
+      { position: [-5.65, 3.05, -0.3], rotation: [0.12, 0.18, -0.68], scale: 1.22 },
+      // Far top-right subtle amber accent
+      { position: [5.55, 3.1, -0.4], rotation: [0.14, -0.22, 1.35], scale: 1.08 },
+      // Outer right forest arch (pushed well past hero text)
+      { position: [6.05, 0.65, -0.5], rotation: [0.16, -0.26, -2.35], scale: 1.18, opacity: 0.55 },
+      // Far bottom-left warm amber arc
+      { position: [-5.35, -3.1, -0.3], rotation: [-0.12, 0.2, 1.18], scale: 1.15 },
+      // Far bottom-right forest green rod
+      { position: [5.45, -3.0, -0.25], rotation: [0.14, -0.22, 0.52], scale: 1.2 },
     ]),
   },
-  // Hovering "DANU RIZKYARTO" or "DANU" -> all 5 bubbles magnetically swoop & lock into BOLD "DR"
+  // Hovering "DANU RIZKYARTO" or "DANU" -> all 5 shapes swoop into two-tone Forest & Amber "DR"
   monogramDr: {
     key: 'monogramDr',
     cameraPosition: [0, 0, 8.6],
     blurPx: 0,
-    canvasOpacity: 1,
-    primaryAccent: '#86be9e',
-    secondaryAccent: '#ec8a68',
+    canvasOpacity: 0.78,
+    primaryAccent: '#0E4D3C',
+    secondaryAccent: '#E8A33D',
     shapes: makeShapes([
       // D: left vertical stem
       { position: [-3.78, 0.0, 0.35], rotation: [0, 0, 0], scale: 0.94, floatAmplitude: 0.035 },
@@ -190,9 +189,9 @@ const PRESETS: Record<FormationKey, ScenePreset> = {
     key: 'menu',
     cameraPosition: [0, 0, 8.6],
     blurPx: 0,
-    canvasOpacity: 1,
-    primaryAccent: '#86be9e',
-    secondaryAccent: '#94a8b8',
+    canvasOpacity: 0.42,
+    primaryAccent: '#0E4D3C',
+    secondaryAccent: '#E8A33D',
     shapes: makeShapes([
       { position: [-4.55, 1.85, 0.2], rotation: [0.08, 0.18, 0.55], scale: 0.88 },
       { position: [-3.48, 1.12, 0.42], rotation: [0.1, 0.15, 0.9], scale: 0.62 },
@@ -201,14 +200,14 @@ const PRESETS: Record<FormationKey, ScenePreset> = {
       { position: [-3.35, -0.18, 0.12], rotation: [0.06, -0.16, -0.42], scale: 0.86 },
     ]),
   },
-  // /work -> ONLY the eucalyptus-mint shape glows diagonally behind the right project list
+  // /work -> restrained forest green glow behind right project list
   work: {
     key: 'work',
     cameraPosition: [0, 0, 8.6],
     blurPx: 26,
-    canvasOpacity: 0.92,
-    primaryAccent: '#86be9e',
-    secondaryAccent: '#e3e87d',
+    canvasOpacity: 0.26,
+    primaryAccent: '#0E4D3C',
+    secondaryAccent: '#E8A33D',
     shapes: makeShapes([
       { position: [2.55, 0.55, -0.4], rotation: [0.08, 0.16, 0.78], scale: 2.35, opacity: 1 },
       { position: [4.2, 2.2, -1.2], rotation: [0, 0, 0], scale: 1.0, opacity: 0 },
@@ -217,14 +216,14 @@ const PRESETS: Record<FormationKey, ScenePreset> = {
       { position: [2.2, -1.8, -0.8], rotation: [0.1, -0.2, 0.45], scale: 1.2, opacity: 0 },
     ]),
   },
-  // /work/[slug] -> focused soft aura tinted with active project accent
+  // /work/[slug] -> subtle forest & amber aura
   workDetail: {
     key: 'workDetail',
     cameraPosition: [0, 0, 8.8],
     blurPx: 28,
-    canvasOpacity: 0.7,
-    primaryAccent: '#86be9e',
-    secondaryAccent: '#decbb0',
+    canvasOpacity: 0.24,
+    primaryAccent: '#0E4D3C',
+    secondaryAccent: '#E8A33D',
     shapes: makeShapes([
       { position: [-3.1, 1.15, -0.7], rotation: [0.1, 0.18, 0.52], scale: 2.05, opacity: 1 },
       { position: [2.95, -0.95, -0.8], rotation: [0, 0, 0.4], scale: 1.75, opacity: 0.85 },
@@ -233,14 +232,14 @@ const PRESETS: Record<FormationKey, ScenePreset> = {
       { position: [0.5, -2.2, -1.0], rotation: [0.1, -0.1, 0.3], scale: 1.65, opacity: 0.75 },
     ]),
   },
-  // /about -> warm sand pebble above ABOUT + mist-slate glow behind lower bio
+  // /about -> soft amber & forest ambient glow
   about: {
     key: 'about',
     cameraPosition: [0, 0, 8.6],
     blurPx: 24,
-    canvasOpacity: 0.9,
-    primaryAccent: '#86be9e',
-    secondaryAccent: '#94a8b8',
+    canvasOpacity: 0.24,
+    primaryAccent: '#0E4D3C',
+    secondaryAccent: '#E8A33D',
     shapes: makeShapes([
       { position: [-5.6, 3.0, -2.0], rotation: [0.1, 0.2, -0.5], scale: 1.0, opacity: 0 },
       { position: [-1.55, 1.95, -0.3], rotation: [0.1, 0.2, 1.2], scale: 1.45, opacity: 1 },
@@ -249,14 +248,14 @@ const PRESETS: Record<FormationKey, ScenePreset> = {
       { position: [-0.35, -1.85, -0.2], rotation: [0.1, -0.15, 0.45], scale: 2.1, opacity: 1 },
     ]),
   },
-  // /contact -> warm persimmon-coral & yuzu-lime glowing diagonally
+  // /contact -> soft forest & amber diagonal glow
   contact: {
     key: 'contact',
     cameraPosition: [0, 0, 8.6],
     blurPx: 25,
-    canvasOpacity: 0.9,
-    primaryAccent: '#ec8a68',
-    secondaryAccent: '#e3e87d',
+    canvasOpacity: 0.26,
+    primaryAccent: '#0E4D3C',
+    secondaryAccent: '#E8A33D',
     shapes: makeShapes([
       { position: [-6.0, 3.2, -2.2], rotation: [0.1, 0.2, -0.5], scale: 1.0, opacity: 0 },
       { position: [6.0, 3.0, -2.2], rotation: [0, 0, 0], scale: 1.0, opacity: 0 },

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: `%s | ${PROFILE.displayName}`,
   },
   description:
-    'Portofolio Mochamad Danu Rizkyarto (Danu): Pengembang Web Fullstack (Laravel & React), Infrastruktur TI & Data Center, dan mahasiswa S1 Teknologi Informasi (IPK 3.91) di Depok, Indonesia.',
+    'Portofolio Mochamad Danu Rizkyarto (Danu): Pengembang Web Fullstack (Laravel & React) serta Infrastruktur TI & Data Center di Depok, Indonesia.',
   authors: [{ name: PROFILE.fullName, url: PROFILE.githubUrl }],
   creator: PROFILE.fullName,
   openGraph: {
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#f0f2ec',
+  themeColor: '#F8F6F0',
   width: 'device-width',
   initialScale: 1,
 };

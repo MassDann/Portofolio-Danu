@@ -353,11 +353,11 @@ function FirstFrameHandshake({ onReady }: { onReady: () => void }) {
 }
 
 const INITIAL_LIGHT_COLORS: Record<OrganicShapeKind, readonly [string, string]> = {
-  dStem: LIGHT_GRADIENTS.eucalyptusMint,
-  rLeg: LIGHT_GRADIENTS.sandOat,
-  rBowl: LIGHT_GRADIENTS.persimmonCoral,
-  dBowl: LIGHT_GRADIENTS.yuzuLime,
-  rStem: LIGHT_GRADIENTS.mistSlate,
+  dStem: LIGHT_GRADIENTS.forestDeep,
+  rLeg: LIGHT_GRADIENTS.amberWarm,
+  rBowl: LIGHT_GRADIENTS.forestSoft,
+  dBowl: LIGHT_GRADIENTS.amberWarm,
+  rStem: LIGHT_GRADIENTS.forestDeep,
 };
 
 const GEOMETRY_CACHE = new Map<OrganicShapeKind, THREE.BufferGeometry>();
@@ -721,9 +721,10 @@ function ShiftingSceneCluster({
   );
 }
 
-function StaticPastelFallback({ preset, theme }: { preset: ScenePreset; theme: ThemeMode }) {
-  const orb1 = theme === 'dark' ? '#29332c' : preset.primaryAccent;
-  const orb2 = theme === 'dark' ? '#1f2922' : preset.secondaryAccent;
+function StaticPastelFallback({ theme }: { theme: ThemeMode }) {
+  const orb1 = theme === 'dark' ? '#142820' : '#0B4F3A';
+  const orb2 = theme === 'dark' ? '#5E4018' : '#E8A33D';
+  const orbOpacityClass = theme === 'dark' ? 'opacity-20' : 'opacity-10';
 
   return (
     <div
@@ -731,11 +732,11 @@ function StaticPastelFallback({ preset, theme }: { preset: ScenePreset; theme: T
       className="pointer-events-none fixed inset-0 overflow-hidden no-print"
     >
       <div
-        className="absolute -left-16 -top-16 h-80 w-80 rounded-full opacity-55 blur-3xl transition-colors duration-700"
+        className={`absolute -left-16 -top-16 h-80 w-80 rounded-full blur-3xl transition-colors duration-500 ${orbOpacityClass}`}
         style={{ background: orb1 }}
       />
       <div
-        className="absolute -bottom-20 -right-12 h-96 w-96 rounded-full opacity-55 blur-3xl transition-colors duration-700"
+        className={`absolute -bottom-20 -right-12 h-96 w-96 rounded-full blur-3xl transition-colors duration-500 ${orbOpacityClass}`}
         style={{ background: orb2 }}
       />
     </div>
@@ -777,8 +778,17 @@ export function PersistentShapeStage() {
   const useProjectTint = !isMenuOpen && pathname.startsWith('/work/') && Boolean(accentOverride);
 
   if (webglAvailable === false) {
-    return <StaticPastelFallback preset={activePreset} theme={theme} />;
+    return <StaticPastelFallback theme={theme} />;
   }
+
+  const effectiveCanvasOpacity =
+    theme === 'light'
+      ? activePreset.key === 'monogramDr'
+        ? 0.72
+        : activePreset.key === 'menu'
+          ? 0.22
+          : 0.11
+      : activePreset.canvasOpacity;
 
   return (
     <div
@@ -786,7 +796,7 @@ export function PersistentShapeStage() {
       className="fixed inset-0 z-0 overflow-hidden no-print"
       style={{
         filter: activePreset.blurPx > 0 ? `blur(${activePreset.blurPx}px)` : 'blur(0px)',
-        opacity: activePreset.canvasOpacity,
+        opacity: effectiveCanvasOpacity,
         transform: activePreset.blurPx > 0 ? 'scale(1.06)' : 'scale(1)',
         willChange: 'opacity, transform',
         transition:
@@ -796,7 +806,7 @@ export function PersistentShapeStage() {
       {webglAvailable === true && (
         <WebGLErrorBoundary
           onErrorReady={markSceneReady}
-          fallback={<StaticPastelFallback preset={activePreset} theme={theme} />}
+          fallback={<StaticPastelFallback theme={theme} />}
         >
           <Canvas
             dpr={[1, 1.35]}

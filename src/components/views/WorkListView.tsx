@@ -63,7 +63,7 @@ export function WorkListView() {
       {activeProject && activeCopy && (
         <aside
           aria-label={activeCopy.title}
-          className="fixed bottom-0 left-0 top-[104px] z-20 hidden h-[calc(100dvh-104px)] w-[45vw] max-w-[650px] flex-col overflow-hidden rounded-tr-[48px] border-t-[1.5px] border-r-[1.5px] border-ink/25 bg-page/90 backdrop-blur-md lg:flex"
+          className="surface-card fixed bottom-0 left-0 top-[104px] z-20 hidden h-[calc(100dvh-104px)] w-[45vw] max-w-[650px] flex-col overflow-hidden rounded-tr-[48px] border-t-[1.5px] border-r-[1.5px] border-line bg-card lg:flex"
         >
           {/* Upper graphic spec poster */}
           <div className="h-[38%] w-full shrink-0 overflow-hidden">
@@ -87,7 +87,7 @@ export function WorkListView() {
                   <li key={item} className="flex items-start gap-2.5">
                     <span
                       aria-hidden="true"
-                      className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink/55"
+                      className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"
                     />
                     <span>{item}</span>
                   </li>
@@ -98,7 +98,7 @@ export function WorkListView() {
                 {activeProject.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-ink/35 px-2.5 py-0.5 text-[11px] type-body text-ink"
+                    className="rounded-full border border-line bg-chip px-2.5 py-0.5 text-[11px] type-body text-ink"
                   >
                     {tech}
                   </span>
@@ -106,10 +106,10 @@ export function WorkListView() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-ink/30 pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
               <Link
                 href={`/work/${activeProject.slug}`}
-                className="group type-wide-medium inline-flex min-h-10 items-center gap-2 text-base lowercase text-ink"
+                className="group type-wide-medium inline-flex min-h-10 items-center gap-2 text-base lowercase text-brand transition-colors hover:text-accent-ink"
               >
                 <span
                   aria-hidden="true"
@@ -148,14 +148,14 @@ export function WorkListView() {
       {/* Right editorial index & filter rail */}
       <div className="px-6 pt-20 pb-24 sm:px-12 md:pt-24 lg:ml-[48vw] lg:mr-14 lg:px-0 lg:pt-[44px] xl:mr-[120px]">
         <BackLink href="/" label={dict.nav.backLabel} className="mb-3" />
-        <div className="flex items-baseline justify-between border-b-2 border-ink pb-3">
+        <div className="flex items-baseline justify-between border-b-2 border-brand pb-3">
           <h1
             id="work-heading"
-            className="text-4xl uppercase type-wide-bold leading-none text-ink sm:text-[48px]"
+            className="text-4xl uppercase type-wide-bold leading-none text-brand sm:text-[48px]"
           >
             {dict.work.heading}
           </h1>
-          <span className="type-writer text-2xl text-ink">
+          <span className="type-writer text-2xl text-accent-ink">
             {filteredProjects.length}
           </span>
         </div>
@@ -168,7 +168,7 @@ export function WorkListView() {
         <div
           role="group"
           aria-label="Filter projects by category"
-          className="mt-5 flex flex-wrap items-center gap-5 border-b border-ink/40 pb-3"
+          className="mt-5 flex flex-wrap items-center gap-5 border-b border-line pb-3"
         >
           {filters.map((filter) => {
             const isCurrent = activeFilter === filter.key;
@@ -180,8 +180,8 @@ export function WorkListView() {
                 onClick={() => handleFilterChange(filter.key)}
                 className={`min-h-10 text-sm lowercase transition-all ${
                   isCurrent
-                    ? 'type-wide-bold text-ink underline decoration-2 underline-offset-8'
-                    : 'type-body text-ink-subtle hover:text-ink'
+                    ? 'type-wide-bold text-brand underline decoration-accent decoration-2 underline-offset-8'
+                    : 'type-body text-ink-subtle hover:text-brand'
                 }`}
               >
                 {filter.label}
@@ -193,7 +193,7 @@ export function WorkListView() {
         {filteredProjects.length === 0 ? (
           <p className="py-10 text-base text-ink-subtle">{dict.work.emptyState}</p>
         ) : (
-          <ul className="divide-y-[1.5px] divide-ink border-b-[1.5px] border-ink">
+          <ul className="divide-y divide-line border-b border-line">
             {filteredProjects.map((project, index) => {
               const localized = project.copy[locale];
               const isSelected = activeProject?.slug === project.slug;

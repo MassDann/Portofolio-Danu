@@ -36,10 +36,10 @@ export function ContactView() {
         <BackLink href="/" label={dict.nav.backLabel} className="mb-3" />
 
         {/* Editorial Title Bar */}
-        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b-2 border-ink pb-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b-2 border-brand pb-3">
           <h1
             id="contact-heading"
-            className="text-4xl uppercase type-wide-bold leading-none text-ink sm:text-[48px]"
+            className="text-4xl uppercase type-wide-bold leading-none text-brand sm:text-[48px]"
           >
             {dict.contact.heading}
           </h1>
@@ -53,7 +53,7 @@ export function ContactView() {
         </p>
 
         {/* Primary Direct Email Focal Row */}
-        <div className="mt-9 border-t-[1.5px] border-ink pt-7 pb-8">
+        <div className="mt-9 border-t-[1.5px] border-line pt-7 pb-8">
           <p className="type-writer text-xs uppercase text-ink-subtle">
             {dict.contact.mailHeading}
           </p>
@@ -61,12 +61,12 @@ export function ContactView() {
           <div className="mt-3 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
             <a
               href={`mailto:${PROFILE.email}`}
-              className="group inline-flex min-h-11 items-baseline gap-2.5 text-2xl lowercase type-wide-bold tracking-tight break-all text-ink transition-opacity hover:opacity-80 sm:text-3xl md:text-[38px]"
+              className="group inline-flex min-h-11 items-baseline gap-2.5 text-2xl lowercase type-wide-bold tracking-tight break-all text-brand transition-opacity hover:opacity-80 sm:text-3xl md:text-[38px]"
             >
               <span>{PROFILE.email.toLowerCase()}</span>
               <span
                 aria-hidden="true"
-                className="inline-block text-xl transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:text-2xl"
+                className="inline-block text-xl text-accent-ink transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:text-2xl"
               >
                 &#8599;
               </span>
@@ -78,8 +78,8 @@ export function ContactView() {
                 onClick={handleCopyEmail}
                 className={`type-wide-medium inline-flex min-h-11 items-center justify-center rounded-full border-[1.5px] px-5 text-sm lowercase transition-colors ${
                   copyState === 'copied'
-                    ? 'border-ink bg-ink text-page'
-                    : 'border-ink/55 text-ink hover:border-ink hover:bg-ink hover:text-page'
+                    ? 'border-[#0B4F3A] bg-[#0B4F3A] text-[#F8F6F0]'
+                    : 'border-brand text-brand hover:bg-[#0B4F3A] hover:text-[#F8F6F0]'
                 }`}
               >
                 {copyState === 'copied'
@@ -108,8 +108,8 @@ export function ContactView() {
         </div>
 
         {/* Structured Channels & Location Ledger */}
-        <div className="border-t-[1.5px] border-ink">
-          <ul className="divide-y divide-ink/45 border-b border-ink/45">
+        <div className="border-t-[1.5px] border-line">
+          <ul className="divide-y divide-line border-b border-line">
             {PROFILE.socials.map((social, idx) => (
               <li key={social.label}>
                 <a

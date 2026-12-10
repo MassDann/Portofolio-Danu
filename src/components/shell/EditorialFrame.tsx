@@ -192,7 +192,7 @@ export function EditorialFrame() {
 
       <header
         className={`fixed inset-x-0 z-40 px-6 transition-all duration-300 sm:px-12 md:px-20 lg:px-24 no-print ${showScrolledBar
-          ? 'pointer-events-auto top-0 border-b border-ink/15 bg-page/90 py-2.5 backdrop-blur-md'
+          ? 'pointer-events-auto top-0 border-b border-line bg-page/92 py-2.5 backdrop-blur-md'
           : 'pointer-events-none top-5 md:top-8 lg:top-10'
           }`}
         style={{

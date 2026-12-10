@@ -25,7 +25,7 @@ export function AboutView() {
         <LanyardCard variant="mobile" />
         <h1
           id="about-heading"
-          className="border-b-2 border-ink pb-3 text-4xl uppercase type-wide-bold leading-none text-ink sm:text-[48px]"
+          className="border-b-2 border-brand pb-3 text-4xl uppercase type-wide-bold leading-none text-brand sm:text-[48px]"
         >
           {dict.about.heading}
         </h1>
@@ -35,15 +35,15 @@ export function AboutView() {
           <p>{dict.about.detailParagraph}</p>
         </div>
 
-        <div className="mt-7 flex flex-wrap items-center gap-8 no-print">
+        <div className="mt-7 flex flex-wrap items-center gap-6 no-print">
           <a
             href={PROFILE.cvUrl}
             download="CV-Mochamad-Danu-Rizkyarto.pdf"
-            className="group type-wide-medium inline-flex min-h-11 items-center gap-2 text-lg lowercase text-ink sm:text-[20px]"
+            className="group type-wide-medium inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0B4F3A] px-5 py-2.5 text-sm lowercase text-[#F8F6F0] transition-opacity hover:opacity-90 sm:text-base"
           >
             <span
               aria-hidden="true"
-              className="inline-block transition-transform duration-300 group-hover:translate-y-1"
+              className="inline-block text-accent transition-transform duration-300 group-hover:translate-y-0.5"
             >
               &#8595;
             </span>
@@ -52,11 +52,11 @@ export function AboutView() {
 
           <Link
             href="/contact"
-            className="group type-wide-medium inline-flex min-h-11 items-center gap-2 text-lg lowercase text-ink sm:text-[20px]"
+            className="group type-wide-medium inline-flex min-h-11 items-center gap-2 text-base lowercase text-ink transition-colors hover:text-brand sm:text-lg"
           >
             <span
               aria-hidden="true"
-              className="inline-block transition-transform duration-300 group-hover:translate-x-1"
+              className="inline-block text-accent-ink transition-transform duration-300 group-hover:translate-x-1"
             >
               &#8594;
             </span>
@@ -65,8 +65,8 @@ export function AboutView() {
         </div>
 
         {/* Professional Experience */}
-        <div className="mt-14 border-t-[1.5px] border-ink pt-7">
-          <h2 className="text-lg uppercase type-wide-bold text-ink sm:text-[20px]">
+        <div className="mt-14 border-t-[1.5px] border-line pt-7">
+          <h2 className="text-lg uppercase type-wide-bold text-brand sm:text-[20px]">
             {dict.about.experienceHeading}
           </h2>
           <ol className="mt-5 space-y-7">
@@ -94,9 +94,9 @@ export function AboutView() {
         </div>
 
         {/* Education & Technical Skills */}
-        <div className="mt-12 grid grid-cols-1 gap-10 border-t-[1.5px] border-ink pt-7 sm:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-10 border-t-[1.5px] border-line pt-7 sm:grid-cols-2">
           <div>
-            <h2 className="text-lg uppercase type-wide-bold text-ink sm:text-[20px]">
+            <h2 className="text-lg uppercase type-wide-bold text-brand sm:text-[20px]">
               {dict.about.educationHeading}
             </h2>
             <ul className="mt-4 space-y-5 text-sm type-body text-ink sm:text-[15px]">
@@ -114,14 +114,23 @@ export function AboutView() {
           </div>
 
           <div>
-            <h2 className="text-lg uppercase type-wide-bold text-ink sm:text-[20px]">
+            <h2 className="text-lg uppercase type-wide-bold text-brand sm:text-[20px]">
               {dict.about.skillsHeading}
             </h2>
             <dl className="mt-4 space-y-4 text-sm type-body text-ink sm:text-[15px]">
               {PROFILE.skillGroups.map((group) => (
                 <div key={group.label.en}>
                   <dt className="type-wide-bold text-ink">{group.label[locale]}</dt>
-                  <dd className="mt-1 text-ink-subtle">{group.items.join(', ')}</dd>
+                  <dd className="mt-1.5 flex flex-wrap gap-1.5">
+                    {group.items.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-full border border-line bg-chip px-2.5 py-0.5 text-xs text-ink"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </dd>
                 </div>
               ))}
               <div>
@@ -135,9 +144,9 @@ export function AboutView() {
         </div>
 
         {/* Publications, Achievements & Leadership */}
-        <div className="mt-12 grid grid-cols-1 gap-10 border-t-[1.5px] border-ink pt-7 sm:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-10 border-t-[1.5px] border-line pt-7 sm:grid-cols-2">
           <div className="min-w-0">
-            <h2 className="text-lg uppercase type-wide-bold text-ink sm:text-[20px]">
+            <h2 className="text-lg uppercase type-wide-bold text-brand sm:text-[20px]">
               {dict.about.publicationsHeading}
             </h2>
             <ul className="mt-4 space-y-4 text-sm leading-relaxed type-body text-ink sm:text-[15px]">
@@ -157,7 +166,7 @@ export function AboutView() {
               ))}
             </ul>
 
-            <h2 className="mt-8 text-lg uppercase type-wide-bold text-ink sm:text-[20px]">
+            <h2 className="mt-8 text-lg uppercase type-wide-bold text-brand sm:text-[20px]">
               {dict.about.leadershipHeading}
             </h2>
             <ul className="mt-3 space-y-4 text-sm leading-relaxed type-body text-ink sm:text-[15px]">
@@ -174,7 +183,7 @@ export function AboutView() {
           </div>
 
           <div>
-            <h2 className="text-lg uppercase type-wide-bold text-ink sm:text-[20px]">
+            <h2 className="text-lg uppercase type-wide-bold text-brand sm:text-[20px]">
               {dict.about.achievementsHeading}
             </h2>
             <ul className="mt-4 space-y-4 text-sm leading-relaxed type-body text-ink sm:text-[15px]">
@@ -202,17 +211,17 @@ export function AboutView() {
         </div>
 
         {/* Verified Certifications & Credentials Ledger (Preview-Only Local Assets) */}
-        <div className="mt-14 border-t-[1.5px] border-ink pt-7">
-          <div className="flex items-baseline justify-between gap-4 border-b-[1.5px] border-ink pb-3">
-            <h2 className="text-lg uppercase type-wide-bold text-ink sm:text-[20px]">
+        <div className="mt-14 border-t-[1.5px] border-line pt-7">
+          <div className="flex items-baseline justify-between gap-4 border-b-[1.5px] border-brand pb-3">
+            <h2 className="text-lg uppercase type-wide-bold text-brand sm:text-[20px]">
               {dict.about.certificationsHeading}
             </h2>
-            <span className="type-writer text-sm text-ink-subtle">
+            <span className="type-writer text-sm text-accent-ink">
               {PROFILE.certifications.length}
             </span>
           </div>
 
-          <ul className="divide-y divide-ink/45 border-b border-ink/45">
+          <ul className="divide-y divide-line border-b border-line">
             {PROFILE.certifications.map((cert) => (
               <li key={cert.id}>
                 <button

@@ -185,7 +185,7 @@ function CertificatePreviewDialog({
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={prefersReducedMotion ? undefined : { opacity: 0, y: 10, scale: 0.98 }}
         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        className="relative flex max-h-[94dvh] w-full max-w-[1120px] flex-col overflow-hidden rounded-[24px] border-2 border-ink bg-page text-ink shadow-2xl"
+        className="surface-card relative flex max-h-[94dvh] w-full max-w-[1120px] flex-col overflow-hidden rounded-[24px] border-2 border-line bg-card text-ink"
         onClick={(event) => event.stopPropagation()}
       >
         {/* Header bar */}

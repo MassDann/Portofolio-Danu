@@ -34,14 +34,14 @@ function PixelHeart({ filled = true }: { filled?: boolean }) {
     >
       <path
         d="M1 0H3V1H4V2H5V1H6V0H8V1H9V4H8V5H7V6H6V7H5V8H4V7H3V6H2V5H1V4H0V1H1V0Z"
-        fill={filled ? '#ec8a68' : '#3a4a41'}
+        fill={filled ? '#E8A33D' : '#283830'}
       />
-      {filled && <rect x="1" y="1" width="1" height="1" fill="#f5c6b3" />}
+      {filled && <rect x="1" y="1" width="1" height="1" fill="#F7D59C" />}
     </svg>
   );
 }
 
-function PixelSparkle({ size = 12, color = '#e3e87d' }: { size?: number; color?: string }) {
+function PixelSparkle({ size = 12, color = '#E8A33D' }: { size?: number; color?: string }) {
   return (
     <svg
       width={size}
@@ -82,8 +82,8 @@ function PixelLevelBar() {
   const segments = [true, true, true, true, true, true, false];
   return (
     <div className="flex items-center gap-1.5" aria-hidden="true">
-      <span className="type-writer text-[8px] tracking-wider text-[#e3e87d]">XP</span>
-      <div className="flex items-center gap-[2px] rounded-[3px] border border-[#86be9e]/50 bg-[#121915] p-[2px]">
+      <span className="type-writer text-[8px] tracking-wider text-[#E8A33D]">XP</span>
+      <div className="flex items-center gap-[2px] rounded-[3px] border border-[#DCE8DD]/35 bg-[#121C17] p-[2px]">
         {segments.map((filled, index) => (
           <span
             key={index}
@@ -91,9 +91,9 @@ function PixelLevelBar() {
             style={{
               backgroundColor: filled
                 ? index >= 4
-                  ? '#e3e87d'
-                  : '#86be9e'
-                : 'rgba(134, 190, 158, 0.18)',
+                  ? '#E8A33D'
+                  : '#3C8A6D'
+                : 'rgba(220, 232, 221, 0.16)',
             }}
           />
         ))}
@@ -118,8 +118,8 @@ function PixelTerminalIcon() {
         fill="#86be9e"
       />
       {/* >_ prompt inside pixel screen */}
-      <path d="M2 3H3V4H4V5H3V6H2V5H3V4H2V3Z" fill="#e3e87d" />
-      <rect x="5" y="5" width="3" height="1" fill="#ec8a68" />
+      <path d="M2 3H3V4H4V5H3V6H2V5H3V4H2V3Z" fill="#E8A33D" />
+      <rect x="5" y="5" width="3" height="1" fill="#DCE8DD" />
     </svg>
   );
 }

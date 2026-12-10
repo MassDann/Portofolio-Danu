@@ -56,7 +56,7 @@ export function ProjectDetailView({
         <BackLink href="/work" label={dict.work.backToWork} className="mb-3" />
         <h1
           id="project-title"
-          className="border-b-2 border-ink pb-3 text-3xl uppercase type-wide-bold leading-none text-ink sm:text-[48px]"
+          className="border-b-2 border-brand pb-3 text-3xl uppercase type-wide-bold leading-none text-brand sm:text-[48px]"
         >
           {localized.title}
         </h1>
@@ -155,7 +155,7 @@ export function ProjectDetailView({
         </div>
 
         {/* Bottom navigation row */}
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t-2 border-ink pt-6 text-ink">
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t-2 border-line pt-6 text-ink">
           <Link
             href="/work"
             className="group type-wide-medium inline-flex min-h-11 items-center gap-2 text-lg lowercase"
