@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#F8F6F0',
+  themeColor: '#0F1713',
   width: 'device-width',
   initialScale: 1,
 };
@@ -36,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" data-theme="light">
+    <html lang="id" data-theme="dark">
       <body className="antialiased">
         <PortfolioShell>{children}</PortfolioShell>
       </body>

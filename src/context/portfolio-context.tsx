@@ -85,14 +85,14 @@ function getThemeSnapshot(): ThemeMode {
   try {
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (stored === 'dark' || stored === 'light') return stored;
-    return 'light';
+    return 'dark';
   } catch {
-    return 'light';
+    return 'dark';
   }
 }
 
 function getServerThemeSnapshot(): ThemeMode {
-  return 'light';
+  return 'dark';
 }
 
 function subscribeReducedMotion(onStoreChange: () => void): () => void {
