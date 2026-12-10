@@ -67,6 +67,11 @@ export function ProjectArtwork({
           src={project.previewImage}
           alt={title}
           draggable={false}
+          style={
+            project.previewPosition
+              ? { objectPosition: project.previewPosition }
+              : undefined
+          }
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
         />
 

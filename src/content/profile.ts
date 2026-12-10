@@ -244,10 +244,10 @@ export const PROFILE = {
     {
       id: 'himti-psdm-2025',
       title: {
-        id: 'Piagam Penghargaan: Kadiv PSDM DPC Margonda HIMTI UBSI',
-        en: 'Certificate of Appreciation: Head of HRD (PSDM), HIMTI UBSI Margonda',
+        id: 'Piagam Penghargaan: Kadiv PSDM DPC Margonda HMTI UBSI',
+        en: 'Certificate of Appreciation: Head of HRD (PSDM), HMTI UBSI Margonda',
       },
-      issuer: 'Himpunan Mahasiswa Teknologi Informasi (HIMTI) UBSI',
+      issuer: 'Himpunan Mahasiswa Teknologi Informasi (HMTI) UBSI',
       date: { id: 'Periode 2025', en: '2025 Term' },
       credentialNote: {
         id: 'Kepala Divisi Pengembangan Sumber Daya Manusia',

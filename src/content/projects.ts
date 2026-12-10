@@ -25,6 +25,7 @@ export interface PortfolioProject {
   secondaryHex: string;
   artworkTheme: ProjectArtworkTheme;
   previewImage?: string;
+  previewPosition?: string;
   stack: string[];
   liveUrl?: string;
   certificateId?: string;
@@ -192,40 +193,42 @@ export const PROJECTS: readonly PortfolioProject[] = [
     accentHex: '#0E4D3C',
     secondaryHex: '#DCE8DD',
     artworkTheme: 'coral',
-    stack: ['LAN Infrastructure', 'Fiber Optics', 'Server Racks', 'CCTV', 'POS Systems'],
+    previewImage: '/images/projects/infrastruktur-datacenter.jpg',
+    previewPosition: '50% 42%',
+    stack: ['LAN Infrastructure', 'Fiber Optics', 'Server Racks', 'CCTV'],
     copy: {
       id: {
         title: 'infrastruktur & data center',
         category: 'IT Infrastructure',
-        credentialBadge: 'Primatata & Superindo',
+        credentialBadge: 'PT Primatata Solusindo',
         tagline: 'Implementasi jaringan LAN, fiber optik, server rack, dan sistem CCTV.',
         summary:
-          'Menangani pekerjaan lapangan sebagai IT Infrastructure & Data Center Technician di PT Primatata Solusindo (2022–2023) dan magang Teknik Komputer & Jaringan di Superindo (2020), mencakup instalasi jaringan fisik, data center, CCTV, hingga perawatan kasir POS.',
+          'Menangani pekerjaan lapangan sebagai IT Infrastructure & Data Center Technician di PT Primatata Solusindo (2022–2023), mencakup instalasi jaringan fisik LAN, penarikan jalur fiber optik, pemasangan rak server di ruang data center, serta instalasi sistem CCTV.',
         highlights: [
-          'Instalasi LAN, terminasi/uji kabel, dukungan backbone fiber optik & rak server',
-          'Perawatan CCTV, komputer POS, dan troubleshooting cepat untuk tekan downtime',
+          'Instalasi LAN, terminasi/uji kabel, dukungan backbone fiber optik, dan rak server',
+          'Pemasangan sistem CCTV dan troubleshooting perangkat keras/jaringan untuk tekan downtime',
         ],
         challenge:
           'Menjaga keandalan konektivitas jaringan lokal dan backbone serta mendiagnosis gangguan perangkat keras secepat mungkin guna menekan downtime operasional klien.',
         outcome:
-          'Berhasil menuntaskan instalasi infrastruktur LAN, terminasi & pengujian kabel, pemasangan rak server, dukungan jalur fiber optik, serta perawatan sistem CCTV dan POS di berbagai lokasi.',
+          'Berhasil menuntaskan instalasi infrastruktur LAN, terminasi dan pengujian kabel, pemasangan rak server, dukungan jalur fiber optik, serta pemasangan sistem CCTV di berbagai lokasi klien.',
         role: 'IT Infrastructure & Data Center Technician',
       },
       en: {
         title: 'it infra & data center',
         category: 'IT Infrastructure',
-        credentialBadge: 'Primatata & Superindo',
+        credentialBadge: 'PT Primatata Solusindo',
         tagline: 'Hands-on LAN deployment, fiber-optic support, server racks, and CCTV.',
         summary:
-          'Hands-on field engineering as an IT Infrastructure & Data Center Technician at PT Primatata Solusindo (2022–2023) and Computer & Network Engineering Intern at Superindo (2020), covering enterprise LAN, server racks, CCTV, and POS maintenance.',
+          'Hands-on field engineering as an IT Infrastructure & Data Center Technician at PT Primatata Solusindo (2022–2023), covering enterprise LAN deployment, fiber-optic backbone cabling, server rack installation, and CCTV systems.',
         highlights: [
-          'LAN deployment, cable termination/testing, fiber-optic support & server racks',
-          'CCTV surveillance, POS servicing, and rapid fault isolation to cut downtime',
+          'LAN deployment, cable termination/testing, fiber-optic support, and server racks',
+          'CCTV installation and rapid hardware/network fault isolation to cut downtime',
         ],
         challenge:
           'Ensuring resilient physical network connectivity and rapid hardware/network fault isolation to minimize operational downtime across client sites.',
         outcome:
-          'Delivered end-to-end LAN cabling and termination, fiber-optic backbone support, server rack installations, and uninterrupted CCTV & POS operations.',
+          'Delivered end-to-end LAN cabling and termination, fiber-optic backbone support, server rack installations, and reliable CCTV deployments across client sites.',
         role: 'IT Infrastructure & Data Center Technician',
       },
     },

@@ -21,7 +21,7 @@ Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Three.js
   1. **SIMAIN Kemenperin** - Internal analytics and industrial statistics web platform for the Directorate General of Agro Industry, Ministry of Industry RI (Laravel 12, Inertia.js v2, React TypeScript, Tailwind CSS v4, Recharts, TanStack Table, Spatie RBAC, PhpSpreadsheet).
   2. **Trash Point** - Registered Indonesian Computer Program Copyright (`EC002025106317` / Reg. No. `000946578`) web application for waste education and management.
   3. **Prediksi Kategori BMI** - Published comparative machine learning study (Linear Regression, K-NN, Naive Bayes) in *Jurnal Media Informatika* Vol. 7(1), 2026.
-  4. **Infrastruktur & Data Center** - Field engineering across LAN cabling, fiber-optic support, server racks, CCTV, and POS systems at PT Primatata Solusindo and Superindo.
+  4. **Infrastruktur & Data Center** - Field engineering across LAN cabling, fiber-optic support, server racks, and CCTV systems at PT Primatata Solusindo.
 - `/work/[slug]` - Static-generated case study detail pages covering challenge, role, stack, outcome, and proof links.
 - `/about` - Interactive lanyard badge, real PDF CV download, professional experience, education, scientific publication, copyright achievements, and 7 curated certificates with canvas preview.
 - `/contact` - Direct email (`Rizkyartodanu@gmail.com`) with one-click copy, GitHub (`@MassDann`), and LinkedIn.
